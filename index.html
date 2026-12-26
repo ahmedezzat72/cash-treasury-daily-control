@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeDay — رقابة الخزينة اليومية للفروع | SAMPLE</title>
+<meta name="description" content="نظام رقابة خزينة يومية للفروع: عدّ فئات، مقبوضات ومدفوعات، تحويلات للبنك والخزنة الرئيسية، عجز وفائض، قائمة إغلاق يومي وفحوصات صفرية. بيانات SAMPLE خيالية.">
+<style>
+:root{
+  --ink:#10231c; --emerald:#064e3b; --emerald2:#0a6b50; --deep:#04231b;
+  --gold:#c9a227; --gold2:#e8c766; --ivory:#f7f2e4; --paper:#fffdf6;
+  --muted:#5c6b62; --line:#ddd3b8; --red:#b42318; --red-bg:#fdecea;
+  --green:#067647; --green-bg:#e6f4ea; --amber:#b54708; --amber-bg:#fef0c7;
+  --blue:#175cd3; --radius:16px; --shadow:0 10px 30px rgba(4,35,27,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow-x:hidden;line-height:1.65}
+a{color:var(--emerald2)}
+button,input,select,textarea{font:inherit}
+button,.btn{min-height:44px;padding:.55rem 1rem;border-radius:12px;border:1px solid var(--emerald);
+  background:var(--emerald);color:#fff;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:.4rem;justify-content:center;text-decoration:none}
+button:hover,.btn:hover{background:var(--emerald2)}
+button.ghost,.btn.ghost{background:transparent;color:var(--emerald)}
+button.gold{background:var(--gold);border-color:var(--gold);color:#241a00}
+button.danger{background:#fff;border-color:var(--red);color:var(--red)}
+button.small{min-height:44px;padding:.35rem .7rem;font-size:.9rem}
+input,select,textarea{min-height:44px;padding:.5rem .7rem;border:1px solid #b9ac84;border-radius:12px;background:#fff;width:100%;color:var(--ink)}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:.3rem}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 1rem 3rem}
+.hero{background:radial-gradient(900px 420px at 85% -10%,#0d7a5c 0%,transparent 60%),linear-gradient(135deg,var(--deep),var(--emerald) 65%,#0b5c46);
+  color:#fdf8e7;padding:2.2rem 0 1.6rem;border-bottom:4px solid var(--gold)}
+.hero .wrap{padding-bottom:0}
+.eyebrow{letter-spacing:.14em;font-size:.8rem;color:var(--gold2);font-weight:800}
+h1{margin:.2rem 0 .4rem;font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.25}
+.hero p{max-width:820px;margin:.3rem 0;color:#e9e2c8}
+.badge{display:inline-block;background:var(--gold);color:#241a00;font-weight:900;border-radius:999px;padding:.15rem .8rem;font-size:.85rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.hero-actions .btn{border-color:var(--gold2)}
+.formula{background:rgba(255,255,255,.08);border:1px solid rgba(232,199,102,.55);border-radius:var(--radius);
+  padding:.8rem 1rem;margin-top:1.1rem;font-weight:800;text-align:center;font-size:clamp(.95rem,2.4vw,1.15rem)}
+nav.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0}
+nav.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1.1rem;margin:1rem 0;min-width:0}
+h2{margin:.1rem 0 .6rem;color:var(--emerald);font-size:1.35rem}
+h3{margin:.8rem 0 .4rem;color:var(--emerald)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.grid{display:grid;gap:1rem}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.kpi{background:linear-gradient(160deg,#fff,var(--ivory));border:1px solid var(--line);border-top:4px solid var(--gold);
+  border-radius:14px;padding:.85rem;min-width:0}
+.kpi .v{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:900;color:var(--emerald);overflow-wrap:anywhere}
+.kpi .l{color:var(--muted);font-weight:700;font-size:.9rem}
+.kpi.bad{border-top-color:var(--red)} .kpi.bad .v{color:var(--red)}
+.kpi.good{border-top-color:var(--green)} .kpi.good .v{color:var(--green)}
+.filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:760px;background:#fff}
+th,td{padding:.55rem .65rem;border-bottom:1px solid #eee3c4;text-align:right;vertical-align:top;white-space:nowrap}
+th{background:var(--emerald);color:#fff;font-size:.9rem}
+td.wrap-cell{white-space:normal;min-width:160px}
+tr.selected td{background:#fdf3d3}
+.pill{display:inline-block;border-radius:999px;padding:.1rem .65rem;font-weight:800;font-size:.85rem}
+.pill.ok{background:var(--green-bg);color:var(--green)} .pill.short{background:var(--red-bg);color:var(--red)}
+.pill.surplus{background:var(--amber-bg);color:var(--amber)} .pill.info{background:#e8f0e9;color:var(--emerald)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+.neg{color:var(--red);font-weight:800}.pos{color:var(--amber);font-weight:800}.zero{color:var(--green);font-weight:800}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.bar-row{display:grid;grid-template-columns:minmax(96px,150px) 1fr minmax(84px,auto);gap:.6rem;align-items:center;margin:.45rem 0}
+.bar-track{background:#ece2c6;border-radius:999px;height:22px;overflow:hidden;min-width:0}
+.bar{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--emerald2),var(--emerald));min-width:2px}
+.bar.counted{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.bar.pay{background:linear-gradient(90deg,#e5734d,#b42318)}
+.bar.trans{background:linear-gradient(90deg,#5b8def,var(--blue))}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-weight:700;font-size:.9rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:.3rem}
+.check-item{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem;border:1px solid var(--line);border-radius:12px;margin:.45rem 0;background:#fff}
+.check-item input{width:26px;height:26px;min-height:26px;flex:0 0 auto;margin-top:.2rem;accent-color:var(--emerald)}
+.alert{border-radius:12px;padding:.7rem .9rem;margin:.5rem 0;font-weight:700}
+.alert.red{background:var(--red-bg);color:var(--red)} .alert.amber{background:var(--amber-bg);color:var(--amber)}
+.alert.green{background:var(--green-bg);color:var(--green)}
+.denom-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.denom{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem;text-align:center}
+.denom .face{font-size:1.3rem;font-weight:900;color:var(--emerald)}
+footer{color:var(--muted);padding:1.5rem 0 2.5rem;text-align:center}
+.toast{position:fixed;inset-inline:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));background:var(--deep);color:#fdf8e7;
+  border:1px solid var(--gold);border-radius:14px;padding:.8rem 1rem;z-index:50;display:none;box-shadow:var(--shadow)}
+.toast.show{display:block}
+@media (max-width:820px){ .bar-row{grid-template-columns:minmax(80px,120px) 1fr minmax(70px,auto)} }
+@media (max-width:640px){
+  input,select,textarea{font-size:16px}
+  .wrap{padding:0 .7rem 2rem} section.card{padding:.85rem}
+  .bar-row{grid-template-columns:1fr;gap:.2rem}
+  table{min-width:680px}
+}
+@media (pointer:coarse){ input,select,textarea{font-size:16px} button,.btn{min-height:48px} }
+@media print{
+  body{background:#fff;padding:0} .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  .hero p{color:#333} nav.toc,.toolbar,.no-print,form,.toast{display:none!important}
+  section.card{box-shadow:none;border:1px solid #999;break-inside:avoid}
+  .table-scroll{overflow:visible} table{min-width:0;font-size:11px}
+  th{background:#eee;color:#000}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">SAFEDAY · DAILY TREASURY CONTROL</div>
+    <h1>🔐 خزنة اليوم — رقابة الخزينة اليومية للفروع</h1>
+    <p><span class="badge">SAMPLE — بيانات خيالية بالكامل</span></p>
+    <p>إغلاق يومي لكل فرع على حدة: رصيد افتتاحي، مقبوضات ومدفوعات، تحويلات للبنك أو الخزنة الرئيسية،
+       عدّ فئات النقدية، عجز أو فائض ظاهر فورًا، وقائمة إغلاق يعتمدها المشرف — بفحوصات صفرية تثبت أن لا جنيه ضاع بين الورق والخزنة.</p>
+    <div class="formula">الافتتاحي + المقبوضات − المدفوعات − التحويلات = المتوقع في الخزنة ← يُقارن بالمعدود فعليًا</div>
+    <div class="hero-actions">
+      <a class="btn gold" href="#closings">ابدأ من إغلاقات اليوم</a>
+      <a class="btn ghost" style="color:#fdf8e7" href="https://ahmedezzat72.github.io/" target="_blank" rel="noopener">ملف Ahmed Ezzat Ahmed</a>
+      <a class="btn ghost" style="color:#fdf8e7" href="https://github.com/ahmedezzat72" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<nav class="toc" aria-label="أقسام النظام">
+  <a href="#kpis">المؤشرات</a><a href="#closings">الإغلاقات اليومية</a><a href="#count">عدّ الفئات</a>
+  <a href="#checklist">قائمة الإغلاق</a><a href="#txns">حركات الخزينة</a><a href="#checks">الفحوصات الصفرية</a><a href="#data">البيانات</a>
+</nav>
+
+<section class="card" id="filters">
+  <h2>🎛️ فلاتر الفرع واليوم</h2>
+  <p class="muted small">الفلاتر تحدّث المؤشرات والرسوم والجداول معًا. الفحوصات الصفرية والتنبيهات تعمل دائمًا على كامل البيانات حتى لا يختفي عجز خلف فلتر.</p>
+  <div class="grid filters">
+    <div><label for="fBranch">الفرع</label><select id="fBranch"><option value="">كل الفروع</option></select></div>
+    <div><label for="fDate">اليوم</label><select id="fDate"><option value="">كل الأيام</option></select></div>
+    <div><label for="fStatus">حالة الإغلاق</label>
+      <select id="fStatus"><option value="">كل الحالات</option><option value="exact">مطابق تمامًا</option>
+      <option value="shortage">عجز</option><option value="surplus">فائض</option><option value="incomplete">قائمة إغلاق ناقصة</option></select></div>
+    <div><label for="fType">نوع الحركة</label>
+      <select id="fType"><option value="">كل الأنواع</option><option>مقبوضات</option><option>مدفوعات</option><option>تحويلات صادرة</option></select></div>
+    <div><label for="fSearch">بحث (مرجع / فئة / ملحوظة)</label><input id="fSearch" type="search" placeholder="مثال: إيداع"></div>
+  </div>
+</section>
+
+<section class="card" id="kpis">
+  <h2>📊 مؤشرات الفترة المفلترة</h2>
+  <div class="grid kpis" id="kpiGrid"></div>
+  <div class="grid two" style="margin-top:1rem">
+    <div>
+      <h3>المتوقع مقابل المعدود — لكل إغلاق</h3>
+      <div class="legend"><span><span class="sw" style="background:var(--emerald)"></span>متوقع</span>
+      <span><span class="sw" style="background:var(--gold)"></span>معدود</span></div>
+      <div id="chartClosings"></div>
+    </div>
+    <div>
+      <h3>تدفقات كل فرع</h3>
+      <div class="legend"><span><span class="sw" style="background:var(--emerald)"></span>مقبوضات</span>
+      <span><span class="sw" style="background:#b42318"></span>مدفوعات</span>
+      <span><span class="sw" style="background:var(--blue)"></span>تحويلات صادرة</span></div>
+      <div id="chartBranches"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="closings">
+  <h2>🧾 الإغلاقات اليومية للفروع</h2>
+  <p class="muted small">كل صف = فرع × يوم. اختر صفًا لعدّ فئاته ومراجعة قائمة إغلاقه بالأسفل. الفرق = المعدود − المتوقع (سالب = عجز، موجب = فائض).</p>
+  <div class="table-scroll"><table id="closingTable">
+    <thead><tr><th>الفرع</th><th>اليوم</th><th>أمين الخزينة</th><th>افتتاحي</th><th>مقبوضات</th><th>مدفوعات</th>
+    <th>تحويلات</th><th>متوقع</th><th>معدود</th><th>الفرق</th><th>الحالة</th><th>قائمة الإغلاق</th><th class="no-print">إجراءات</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <form id="closingForm" class="no-print">
+    <h3 id="closingFormTitle">➕ إغلاق يومي جديد</h3>
+    <input type="hidden" id="cId">
+    <div class="grid form-grid">
+      <div><label for="cBranch">الفرع</label><select id="cBranch" required></select></div>
+      <div><label for="cDate">اليوم</label><input id="cDate" type="date" required></div>
+      <div><label for="cOpening">الرصيد الافتتاحي (ج)</label><input id="cOpening" type="number" min="0" step="0.5" required></div>
+      <div><label for="cCustodian">أمين الخزينة</label><input id="cCustodian" type="text" placeholder="أمين خزينة — SAMPLE"></div>
+      <div><label for="cNote">ملحوظة</label><input id="cNote" type="text" placeholder="ملحوظة SAMPLE"></div>
+    </div>
+    <div class="toolbar"><button type="submit">حفظ الإغلاق</button>
+    <button type="button" class="ghost" id="cCancel">إلغاء التعديل</button></div>
+    <p class="muted small">إغلاق جديد يبدأ بعدّ فئات صفري وقائمة غير مكتملة — عدّ الفئات من قسم «عدّ الفئات» بعد الحفظ. لا يتكرر فرع × يوم.</p>
+  </form>
+</section>
+
+<section class="card" id="count">
+  <h2>💵 عدّ فئات النقدية</h2>
+  <p id="countTitle" class="muted"></p>
+  <div class="grid denom-grid" id="denomGrid"></div>
+  <div id="countSummary" style="margin-top:1rem"></div>
+</section>
+
+<section class="card" id="checklist">
+  <h2>✅ قائمة الإغلاق اليومي</h2>
+  <p id="checklistTitle" class="muted"></p>
+  <div id="checklistItems"></div>
+  <div id="checklistSummary"></div>
+</section>
+
+<section class="card" id="txns">
+  <h2>🔁 حركات الخزينة — مقبوضات / مدفوعات / تحويلات</h2>
+  <p class="muted small">التحويلات الصادرة = إيداع بنكي أو تحويل للخزنة الرئيسية، وتُخصم من المتوقع. التحويل الوارد يُسجَّل ضمن المقبوضات بفئته.</p>
+  <div class="table-scroll"><table id="txnTable">
+    <thead><tr><th>اليوم</th><th>الفرع</th><th>النوع</th><th>الفئة</th><th>المبلغ (ج)</th><th>المرجع</th><th>ملحوظة</th><th class="no-print">إجراءات</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <form id="txnForm" class="no-print">
+    <h3 id="txnFormTitle">➕ حركة خزينة جديدة</h3>
+    <input type="hidden" id="tId">
+    <div class="grid form-grid">
+      <div><label for="tDate">اليوم</label><input id="tDate" type="date" required></div>
+      <div><label for="tBranch">الفرع</label><select id="tBranch" required></select></div>
+      <div><label for="tType">النوع</label><select id="tType"><option>مقبوضات</option><option>مدفوعات</option><option>تحويلات صادرة</option></select></div>
+      <div><label for="tCategory">الفئة</label><input id="tCategory" type="text" required placeholder="مبيعات نقدية SAMPLE"></div>
+      <div><label for="tAmount">المبلغ (ج)</label><input id="tAmount" type="number" min="0.5" step="0.5" required></div>
+      <div><label for="tRef">المرجع</label><input id="tRef" type="text" placeholder="REC-000 SAMPLE"></div>
+      <div><label for="tNote">ملحوظة</label><input id="tNote" type="text" placeholder="SAMPLE"></div>
+    </div>
+    <div class="toolbar"><button type="submit">حفظ الحركة</button>
+    <button type="button" class="ghost" id="tCancel">إلغاء التعديل</button></div>
+  </form>
+</section>
+
+<section class="card" id="checks">
+  <h2>🛡️ تنبيهات الرقابة والفحوصات الصفرية</h2>
+  <div id="alerts"></div>
+  <h3>فحوصات يجب أن تظهر 0.00 دائمًا (على كامل البيانات)</h3>
+  <div class="table-scroll"><table id="checkTable" style="min-width:560px">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الحالة</th></tr></thead><tbody></tbody>
+  </table></div>
+</section>
+
+<section class="card no-print" id="data">
+  <h2>🗂️ البيانات — CSV وطباعة وحفظ محلي</h2>
+  <p class="muted">تعديلاتك تُحفظ في متصفحك فقط (localStorage) ولا تغادر جهازك. تصدير CSV يشمل كل حركات الخزينة،
+     والاستيراد <strong>يضيف</strong> الحركات الواردة (نفس أعمدة التصدير) دون حذف الموجود.</p>
+  <div class="toolbar">
+    <button id="btnExport" type="button">⬇️ تصدير الحركات CSV</button>
+    <label class="btn ghost" for="fileImport" style="margin:0">⬆️ استيراد حركات CSV</label>
+    <input id="fileImport" type="file" accept=".csv,text/csv" hidden>
+    <button id="btnPrint" type="button" class="gold">🖨️ طباعة التقرير</button>
+    <button id="btnReset" type="button" class="ghost">↩️ استعادة بيانات SAMPLE</button>
+    <button id="btnClear" type="button" class="danger">🗑️ مسح كل البيانات</button>
+  </div>
+  <p class="small muted">أعمدة CSV: <span dir="ltr">id,date,branch,type,category,amount,reference,note</span> — الفرع برمزه (B1/B2/B3) أو اسمه، والنوع: مقبوضات / مدفوعات / تحويلات صادرة.</p>
+</section>
+
+<section class="card">
+  <h2>ℹ️ النطاق الصادق</h2>
+  <p>نظام <strong>صمّمه محاسب</strong> (منطق الإغلاق اليومي والرقابة والفحوصات) كعرض ويب تفاعلي ومصنف Excel مرافق،
+     وبُني <strong>بمساعدة أدوات ذكاء اصطناعي</strong> في كتابة الكود. كل الأسماء والأرقام <strong>SAMPLE خيالية</strong> —
+     لا فروع أو بنوك أو أشخاص حقيقيون. هذا نموذج رقابة يومية تعليمي، لا نظام خزينة مصرفي، ولا يغني عن اعتماد المشرف
+     ومراجعة المحاسب للفروق قبل أي قيد تسوية. لا تُدخل بيانات نقدية حقيقية في نسخة العرض العامة.</p>
+  <p class="muted">Ahmed Ezzat Ahmed — محاسب، Cairo &amp; Remote ·
+     <a href="https://ahmedezzat72.github.io/" target="_blank" rel="noopener">الملف الشخصي</a> ·
+     <a href="https://github.com/ahmedezzat72" target="_blank" rel="noopener">GitHub</a></p>
+</section>
+</main>
+<footer>SafeDay — رقابة الخزينة اليومية للفروع · SAMPLE · ملف واحد بلا مكتبات خارجية</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const BRANCHES = {B1:"فرع النيل — SAMPLE", B2:"فرع الجامعة — SAMPLE", B3:"فرع السوق — SAMPLE"};
+const DENOMS = [200,100,50,20,10,5,1,0.5];
+const CHECK_ITEMS = [
+  "عدّ فئات النقدية بحضور أمين الخزينة",
+  "مطابقة إيصالات المقبوضات والمدفوعات مع الحركات المسجلة",
+  "إرفاق إشعار الإيداع البنكي / التحويل للخزنة الرئيسية",
+  "اعتماد المشرف على الإغلاق وعلى أي عجز أو فائض",
+  "إغلاق الخزنة وتسليم المفتاح / الختم للمسؤول التالي"
+];
+const LS_KEY = "safeday-cash-treasury-v1";
+const $ = id => document.getElementById(id);
+const fmt = n => (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uidSeq = 1000;
+const uid = p => p + (++uidSeq) + "-" + Date.now().toString(36);
+
+/* ---- SAMPLE seed: 3 branches x 3 days. Expected = opening + receipts - payments - transfers.
+   Net difference 0.00; two shortages (-50), two surpluses (+50), five exact. ---- */
+function seedDenoms(counted){
+  // small bundle = 100 (20x2 + 10x3 + 5x4 + 1x5 + 0.5x10); rest split 200/100/50. Sums exactly to counted.
+  let rest = counted - 100;
+  const n200 = Math.floor(rest*0.68/200); rest -= n200*200;
+  const n100 = Math.floor(rest*0.70/100); rest -= n100*100;
+  return {"200":n200,"100":n100,"50":rest/50,"20":2,"10":3,"5":4,"1":5,"0.5":10};
+}
+function seed(){
+  // [branch,date,opening,counted, r1,r2,p1,p2,transfer, checklistDoneCount, missingItemIndex]
+  const rows = [
+    ["B1","2026-12-21",12000,10200,15200,9300,4100,2200,20000,5,-1],
+    ["B2","2026-12-21", 8000, 7050, 9400,5800,2600,1500,12000,4, 3],
+    ["B3","2026-12-21", 9500, 9100,12300,7500,3400,1800,15000,5,-1],
+    ["B1","2026-12-22",10200, 7650,16600,10200,4800,2600,22000,5,-1],
+    ["B2","2026-12-22", 7050, 6650,10800,6600,2400,1400,14000,5,-1],
+    ["B3","2026-12-22", 9100, 6250,13200,8100,3900,2200,18000,4, 2],
+    ["B1","2026-12-23", 7650, 5850,14300,8800,3700,2200,19000,5,-1],
+    ["B2","2026-12-23", 6650, 6000, 9200,5700,2900,1700,11000,5,-1],
+    ["B3","2026-12-23", 6250, 5050,12550,7700,3450,2000,16000,5,-1]
+  ];
+  const custodians = {B1:"أمين خزينة أ — SAMPLE",B2:"أمين خزينة ب — SAMPLE",B3:"أمين خزينة ج — SAMPLE"};
+  const closings=[], txns=[]; let n=0;
+  rows.forEach((r,i)=>{
+    const [branch,date,opening,counted,r1,r2,p1,p2,tr,,missing]=r;
+    closings.push({id:"C"+(i+1),branch,date,opening,custodian:custodians[branch],
+      note:"إغلاق يومي SAMPLE",denoms:seedDenoms(counted),
+      checklist:CHECK_ITEMS.map((_,k)=>k!==missing)});
+    const add=(type,category,amount,ref)=>txns.push({id:"T"+(++n),date,branch,type,category,amount,ref,note:"SAMPLE"});
+    add("مقبوضات","مبيعات نقدية SAMPLE",r1,"REC-"+(101+i*5));
+    add("مقبوضات","تحصيل عملاء SAMPLE",r2,"REC-"+(102+i*5));
+    add("مدفوعات","مصروفات تشغيل SAMPLE",p1,"PAY-"+(201+i*5));
+    add("مدفوعات","مشتريات نقدية SAMPLE",p2,"PAY-"+(202+i*5));
+    add("تحويلات صادرة", i%3===1 ? "تحويل للخزنة الرئيسية SAMPLE" : "إيداع بنكي SAMPLE", tr, "TRF-"+(301+i*5));
+  });
+  return {closings,txns,selectedId:"C1"};
+}
+let state = load();
+function load(){
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const s=JSON.parse(raw);
+    if(s && Array.isArray(s.closings) && Array.isArray(s.txns)) return s; } }catch(e){}
+  return seed();
+}
+function save(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch(e){} }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),3400); }
+
+/* ---- core math ---- */
+const countedOf = c => DENOMS.reduce((s,d)=>s + d*(Number(c.denoms[String(d)])||0),0);
+function flowsOf(c, txns){
+  const f={receipts:0,payments:0,transfers:0};
+  (txns||state.txns).forEach(t=>{ if(t.branch===c.branch && t.date===c.date){
+    if(t.type==="مقبوضات") f.receipts+=t.amount;
+    else if(t.type==="مدفوعات") f.payments+=t.amount;
+    else if(t.type==="تحويلات صادرة") f.transfers+=t.amount; }});
+  return f;
+}
+function closingCalc(c){
+  const f=flowsOf(c), expected=c.opening+f.receipts-f.payments-f.transfers,
+        counted=countedOf(c), diff=counted-expected,
+        done=c.checklist.filter(Boolean).length;
+  return {...f,expected,counted,diff,done,
+    status: Math.abs(diff)<0.005 ? "exact" : (diff<0 ? "shortage" : "surplus")};
+}
+const statusPill = s => s==="exact" ? '<span class="pill ok">مطابق ✓</span>'
+  : s==="shortage" ? '<span class="pill short">عجز</span>' : '<span class="pill surplus">فائض</span>';
+const diffHtml = d => `<span class="num ${Math.abs(d)<0.005?"zero":d<0?"neg":"pos"}">${fmt(d)}</span>`;
+
+function filters(){ return {branch:$("fBranch").value,date:$("fDate").value,
+  status:$("fStatus").value,type:$("fType").value,q:$("fSearch").value.trim().toLowerCase()}; }
+function filteredClosings(){
+  const f=filters();
+  return state.closings.filter(c=>{
+    if(f.branch && c.branch!==f.branch) return false;
+    if(f.date && c.date!==f.date) return false;
+    const k=closingCalc(c);
+    if(f.status==="incomplete") return k.done<CHECK_ITEMS.length;
+    if(f.status && k.status!==f.status) return false;
+    return true;
+  }).sort((a,b)=>a.date.localeCompare(b.date)||a.branch.localeCompare(b.branch));
+}
+function filteredTxns(){
+  const f=filters();
+  return state.txns.filter(t=>{
+    if(f.branch && t.branch!==f.branch) return false;
+    if(f.date && t.date!==f.date) return false;
+    if(f.type && t.type!==f.type) return false;
+    if(f.q && !(t.category+" "+t.ref+" "+t.note+" "+(BRANCHES[t.branch]||"")).toLowerCase().includes(f.q)) return false;
+    return true;
+  }).sort((a,b)=>a.date.localeCompare(b.date)||a.branch.localeCompare(b.branch)||a.id.localeCompare(b.id));
+}
+
+/* ---- render ---- */
+function render(){
+  save(); renderFilterOptions(); renderKpis(); renderClosings();
+  renderCount(); renderChecklist(); renderTxns(); renderChecks();
+}
+function renderFilterOptions(){
+  const curB=$("fBranch").value, curD=$("fDate").value;
+  $("fBranch").innerHTML='<option value="">كل الفروع</option>'+
+    Object.entries(BRANCHES).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+  $("fBranch").value=curB;
+  const dates=[...new Set(state.closings.map(c=>c.date).concat(state.txns.map(t=>t.date)))].sort();
+  $("fDate").innerHTML='<option value="">كل الأيام</option>'+dates.map(d=>`<option>${d}</option>`).join("");
+  $("fDate").value=dates.includes(curD)?curD:"";
+  ["cBranch","tBranch"].forEach(id=>{ const v=$(id).value;
+    $(id).innerHTML=Object.entries(BRANCHES).map(([k,val])=>`<option value="${k}">${esc(val)}</option>`).join("");
+    if(v) $(id).value=v; });
+}
+function renderKpis(){
+  const cs=filteredClosings(), ts=filteredTxns();
+  const sum=(arr,fn)=>arr.reduce((s,x)=>s+fn(x),0);
+  const receipts=sum(ts,t=>t.type==="مقبوضات"?t.amount:0),
+        payments=sum(ts,t=>t.type==="مدفوعات"?t.amount:0),
+        transfers=sum(ts,t=>t.type==="تحويلات صادرة"?t.amount:0);
+  const calcs=cs.map(closingCalc);
+  const expected=sum(calcs,k=>k.expected), counted=sum(calcs,k=>k.counted),
+        netDiff=counted-expected, gross=sum(calcs,k=>Math.abs(k.diff)),
+        exact=calcs.filter(k=>k.status==="exact").length,
+        shortN=calcs.filter(k=>k.status==="shortage").length,
+        surN=calcs.filter(k=>k.status==="surplus").length,
+        doneItems=sum(calcs,k=>k.done), totalItems=cs.length*CHECK_ITEMS.length;
+  const kpis=[
+    ["مقبوضات الفترة",fmt(receipts)+" ج",""],["مدفوعات الفترة",fmt(payments)+" ج",""],
+    ["تحويلات صادرة (بنك/رئيسية)",fmt(transfers)+" ج",""],
+    ["متوقع في الخزنات",fmt(expected)+" ج",""],["معدود فعليًا",fmt(counted)+" ج",""],
+    ["صافي الفرق (معدود − متوقع)",fmt(netDiff)+" ج",Math.abs(netDiff)<0.005?"good":netDiff<0?"bad":""],
+    ["إجمالي الفروق المطلقة",fmt(gross)+" ج",gross>0.005?"bad":"good"],
+    ["إغلاقات مطابقة",exact+" / "+cs.length,""],
+    ["عجز / فائض",shortN+" / "+surN,(shortN||surN)?"bad":"good"],
+    ["اكتمال قوائم الإغلاق",totalItems?Math.round(doneItems/totalItems*100)+"% ("+doneItems+"/"+totalItems+")":"—",""]
+  ];
+  $("kpiGrid").innerHTML=kpis.map(([l,v,cls])=>
+    `<div class="kpi ${cls}"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join("");
+  // chart: expected vs counted per closing
+  const maxC=Math.max(1,...calcs.flatMap(k=>[k.expected,k.counted]));
+  $("chartClosings").innerHTML=cs.length?cs.map((c,i)=>{const k=calcs[i];return `
+    <div class="bar-row"><span>${esc(BRANCHES[c.branch].split(" — ")[0])} · ${c.date.slice(5)}</span>
+      <span><span class="bar-track" style="display:block"><span class="bar" style="display:block;width:${Math.max(0,k.expected)/maxC*100}%"></span></span>
+      <span class="bar-track" style="display:block;margin-top:3px"><span class="bar counted" style="display:block;width:${Math.max(0,k.counted)/maxC*100}%"></span></span></span>
+      <span class="num">${fmt(k.counted)}</span></div>`;}).join("")
+    :'<p class="muted">لا إغلاقات مطابقة للفلاتر.</p>';
+  // chart: branch flows (filtered txns)
+  const byBranch=Object.keys(BRANCHES).map(b=>({b,
+    r:sum(ts,t=>t.branch===b&&t.type==="مقبوضات"?t.amount:0),
+    p:sum(ts,t=>t.branch===b&&t.type==="مدفوعات"?t.amount:0),
+    tr:sum(ts,t=>t.branch===b&&t.type==="تحويلات صادرة"?t.amount:0)}));
+  const maxB=Math.max(1,...byBranch.flatMap(x=>[x.r,x.p,x.tr]));
+  $("chartBranches").innerHTML=byBranch.map(x=>`
+    <div class="bar-row"><span>${esc(BRANCHES[x.b].split(" — ")[0])}</span>
+      <span>${[["",x.r],["pay",x.p],["trans",x.tr]].map(([cls,v])=>
+        `<span class="bar-track" style="display:block;margin:2px 0"><span class="bar ${cls}" style="display:block;width:${v/maxB*100}%"></span></span>`).join("")}</span>
+      <span class="num">${fmt(x.r)}</span></div>`).join("");
+}
+function renderClosings(){
+  const cs=filteredClosings();
+  $("closingTable").querySelector("tbody").innerHTML=cs.length?cs.map(c=>{const k=closingCalc(c);return `
+    <tr class="${c.id===state.selectedId?"selected":""}">
+      <td>${esc(BRANCHES[c.branch]||c.branch)}</td><td class="num">${c.date}</td>
+      <td class="wrap-cell">${esc(c.custodian)}</td>
+      <td class="num">${fmt(c.opening)}</td><td class="num">${fmt(k.receipts)}</td>
+      <td class="num">${fmt(k.payments)}</td><td class="num">${fmt(k.transfers)}</td>
+      <td class="num"><strong>${fmt(k.expected)}</strong></td><td class="num"><strong>${fmt(k.counted)}</strong></td>
+      <td>${diffHtml(k.diff)}</td><td>${statusPill(k.status)}</td>
+      <td>${k.done}/${CHECK_ITEMS.length} ${k.done<CHECK_ITEMS.length?'<span class="pill surplus">ناقصة</span>':'<span class="pill ok">مكتملة</span>'}</td>
+      <td class="no-print"><button type="button" class="small" data-act="select" data-id="${c.id}">عدّ ومراجعة</button>
+      <button type="button" class="small ghost" data-act="edit-c" data-id="${c.id}">تعديل</button>
+      <button type="button" class="small danger" data-act="del-c" data-id="${c.id}">حذف</button></td></tr>`;}).join("")
+    :'<tr><td colspan="13">لا إغلاقات مطابقة للفلاتر.</td></tr>';
+}
+function selectedClosing(){ return state.closings.find(c=>c.id===state.selectedId) || state.closings[0] || null; }
+function renderCount(){
+  const c=selectedClosing();
+  if(!c){ $("countTitle").textContent="لا يوجد إغلاق محدد."; $("denomGrid").innerHTML=""; $("countSummary").innerHTML=""; return; }
+  state.selectedId=c.id;
+  const k=closingCalc(c);
+  $("countTitle").innerHTML=`الإغلاق المحدد: <strong>${esc(BRANCHES[c.branch]||c.branch)}</strong> · ${c.date} · ${esc(c.custodian)} — عدّل عدد كل فئة وسيتحدث المعدود والفرق فورًا.`;
+  $("denomGrid").innerHTML=DENOMS.map(d=>`
+    <div class="denom"><div class="face num">${d}</div><div class="muted small">جنيه × العدد</div>
+      <label for="den-${d}">عدد فئة ${d}</label>
+      <input id="den-${d}" data-denom="${d}" type="number" min="0" step="1" value="${Number(c.denoms[String(d)])||0}">
+      <div class="num" style="font-weight:800">${fmt(d*(Number(c.denoms[String(d)])||0))} ج</div></div>`).join("");
+  $("countSummary").innerHTML=`
+    <div class="alert ${k.status==="exact"?"green":k.status==="shortage"?"red":"amber"}">
+      المعدود من الفئات: <span class="num">${fmt(k.counted)}</span> ج · المتوقع: <span class="num">${fmt(k.expected)}</span> ج ·
+      الفرق: ${diffHtml(k.diff)} ج — ${k.status==="exact"?"مطابق تمامًا ✓":k.status==="shortage"?"عجز يحتاج تفسيرًا واعتماد مشرف":"فائض يحتاج تفسيرًا واعتماد مشرف"}
+    </div>`;
+  document.querySelectorAll("[data-denom]").forEach(inp=>inp.addEventListener("input",()=>{
+    c.denoms[inp.dataset.denom]=Math.max(0,Math.floor(Number(inp.value)||0)); render();
+    const el=document.querySelector(`[data-denom="${inp.dataset.denom}"]`);
+    if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); }
+  }));
+}
+function renderChecklist(){
+  const c=selectedClosing();
+  if(!c){ $("checklistTitle").textContent="لا يوجد إغلاق محدد."; $("checklistItems").innerHTML=""; $("checklistSummary").innerHTML=""; return; }
+  const k=closingCalc(c);
+  $("checklistTitle").innerHTML=`قائمة إغلاق: <strong>${esc(BRANCHES[c.branch]||c.branch)}</strong> · ${c.date}`;
+  $("checklistItems").innerHTML=CHECK_ITEMS.map((item,i)=>`
+    <label class="check-item"><input type="checkbox" data-check="${i}" ${c.checklist[i]?"checked":""}>
+    <span>${esc(item)}</span></label>`).join("");
+  $("checklistSummary").innerHTML=`<p><strong>${k.done} / ${CHECK_ITEMS.length}</strong> بنود مكتملة
+    ${k.done<CHECK_ITEMS.length?'<span class="pill surplus">الإغلاق غير مكتمل الاعتماد</span>':'<span class="pill ok">قائمة مكتملة ✓</span>'}</p>`;
+  document.querySelectorAll("[data-check]").forEach(cb=>cb.addEventListener("change",()=>{
+    c.checklist[Number(cb.dataset.check)]=cb.checked; render(); }));
+}
+function renderTxns(){
+  const ts=filteredTxns();
+  $("txnTable").querySelector("tbody").innerHTML=ts.length?ts.map(t=>`
+    <tr><td class="num">${t.date}</td><td>${esc(BRANCHES[t.branch]||t.branch)}</td>
+      <td><span class="pill ${t.type==="مقبوضات"?"ok":t.type==="مدفوعات"?"short":"info"}">${esc(t.type)}</span></td>
+      <td class="wrap-cell">${esc(t.category)}</td><td class="num">${fmt(t.amount)}</td>
+      <td class="num">${esc(t.ref)}</td><td class="wrap-cell">${esc(t.note)}</td>
+      <td class="no-print"><button type="button" class="small ghost" data-act="edit-t" data-id="${t.id}">تعديل</button>
+      <button type="button" class="small danger" data-act="del-t" data-id="${t.id}">حذف</button></td></tr>`).join("")
+    :'<tr><td colspan="8">لا حركات مطابقة للفلاتر.</td></tr>';
+}
+function zeroChecks(){
+  const cs=state.closings, calcs=cs.map(closingCalc);
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const expFromFormula=sum(cs,(c,i)=>c.opening+calcs[i].receipts-calcs[i].payments-calcs[i].transfers);
+  const orphan=sum(state.txns,t=>cs.some(c=>c.branch===t.branch&&c.date===t.date)?0:t.amount);
+  const keys=cs.map(c=>c.branch+"|"+c.date);
+  const dupes=keys.length-new Set(keys).size;
+  // continuity: opening of each branch-day vs counted of previous day for same branch
+  let continuity=0;
+  Object.keys(BRANCHES).forEach(b=>{
+    const list=cs.filter(c=>c.branch===b).sort((a,b2)=>a.date.localeCompare(b2.date));
+    for(let i=1;i<list.length;i++) continuity+=Math.abs(list[i].opening-countedOf(list[i-1]));
+  });
+  // period flow: first openings + receipts - payments - transfers + net diff - last counted
+  const dates=[...new Set(cs.map(c=>c.date))].sort();
+  const firstOpen=sum(cs,c=>c.date===dates[0]?c.opening:0);
+  const lastCounted=sum(cs,c=>c.date===dates[dates.length-1]?countedOf(c):0);
+  const netDiff=sum(calcs,k=>k.diff);
+  const flow=cs.length? firstOpen
+    + sum(state.txns,t=>t.type==="مقبوضات"?t.amount:0)
+    - sum(state.txns,t=>t.type==="مدفوعات"?t.amount:0)
+    - sum(state.txns,t=>t.type==="تحويلات صادرة"?t.amount:0)
+    + netDiff - lastCounted : 0;
+  return [
+    ["المتوقع = افتتاحي + مقبوضات − مدفوعات − تحويلات (كل الإغلاقات)", sum(calcs,k=>k.expected)-expFromFormula],
+    ["المعدود = مجموع عدّ الفئات", sum(calcs,k=>k.counted)-sum(cs,c=>countedOf(c))],
+    ["صافي الفروق = المعدود − المتوقع", netDiff-(sum(calcs,k=>k.counted)-sum(calcs,k=>k.expected))],
+    ["استمرارية الافتتاحي: افتتاحي اليوم = معدود أمس لكل فرع (مجموع الفجوات)", continuity],
+    ["حركة الفترة: أول افتتاحي + مقبوضات − مدفوعات − تحويلات + صافي الفروق − آخر معدود", flow],
+    ["حركات بلا إغلاق مطابق (فرع × يوم)", orphan],
+    ["إغلاقات مكررة (فرع × يوم)", dupes]
+  ];
+}
+function renderChecks(){
+  const cs=state.closings;
+  const alerts=[];
+  cs.forEach(c=>{ const k=closingCalc(c);
+    if(k.status==="shortage") alerts.push(["red",`عجز ${fmt(-k.diff)} ج — ${BRANCHES[c.branch]} · ${c.date}: يُفسَّر ويُعتمد من المشرف قبل أي تسوية.`]);
+    if(k.status==="surplus") alerts.push(["amber",`فائض ${fmt(k.diff)} ج — ${BRANCHES[c.branch]} · ${c.date}: يُفسَّر ويُعتمد من المشرف قبل أي تسوية.`]);
+    if(k.done<CHECK_ITEMS.length) alerts.push(["amber",`قائمة إغلاق ناقصة (${k.done}/${CHECK_ITEMS.length}) — ${BRANCHES[c.branch]} · ${c.date}.`]);
+  });
+  $("alerts").innerHTML=alerts.length?alerts.map(([cls,m])=>`<div class="alert ${cls}">${esc(m)}</div>`).join("")
+    :'<div class="alert green">لا تنبيهات: كل الإغلاقات مطابقة وقوائمها مكتملة ✓</div>';
+  $("checkTable").querySelector("tbody").innerHTML=zeroChecks().map(([name,v])=>`
+    <tr><td class="wrap-cell">${esc(name)}</td><td>${diffHtml(v)}</td>
+    <td>${Math.abs(v)<0.005?'<span class="pill ok">0.00 ✓</span>':'<span class="pill short">راجع</span>'}</td></tr>`).join("");
+}
+
+/* ---- actions ---- */
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-act]"); if(!btn) return;
+  const {act,id}=btn.dataset;
+  if(act==="select"){ state.selectedId=id; render();
+    document.getElementById("count").scrollIntoView({behavior:"smooth"}); }
+  if(act==="edit-c"){ const c=state.closings.find(x=>x.id===id); if(!c) return;
+    $("cId").value=c.id; $("cBranch").value=c.branch; $("cDate").value=c.date;
+    $("cOpening").value=c.opening; $("cCustodian").value=c.custodian; $("cNote").value=c.note;
+    $("closingFormTitle").textContent="✏️ تعديل إغلاق — "+(BRANCHES[c.branch]||c.branch)+" · "+c.date;
+    $("closingForm").scrollIntoView({behavior:"smooth"}); }
+  if(act==="del-c"){ if(!confirm("حذف هذا الإغلاق؟ حركاته ستبقى وستظهر كحركات بلا إغلاق في الفحوصات.")) return;
+    state.closings=state.closings.filter(x=>x.id!==id);
+    if(state.selectedId===id) state.selectedId=(state.closings[0]||{}).id||null;
+    render(); toast("حُذف الإغلاق."); }
+  if(act==="edit-t"){ const t=state.txns.find(x=>x.id===id); if(!t) return;
+    $("tId").value=t.id; $("tDate").value=t.date; $("tBranch").value=t.branch; $("tType").value=t.type;
+    $("tCategory").value=t.category; $("tAmount").value=t.amount; $("tRef").value=t.ref; $("tNote").value=t.note;
+    $("txnFormTitle").textContent="✏️ تعديل حركة — "+t.ref;
+    $("txnForm").scrollIntoView({behavior:"smooth"}); }
+  if(act==="del-t"){ if(!confirm("حذف هذه الحركة؟")) return;
+    state.txns=state.txns.filter(x=>x.id!==id); render(); toast("حُذفت الحركة."); }
+});
+$("closingForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const id=$("cId").value, branch=$("cBranch").value, date=$("cDate").value;
+  if(state.closings.some(c=>c.branch===branch&&c.date===date&&c.id!==id)){
+    toast("يوجد إغلاق لهذا الفرع في هذا اليوم بالفعل — عدّله بدل تكراره."); return; }
+  const data={branch,date,opening:Number($("cOpening").value)||0,
+    custodian:$("cCustodian").value.trim()||"أمين خزينة — SAMPLE",note:$("cNote").value.trim()};
+  if(id){ Object.assign(state.closings.find(c=>c.id===id),data); toast("حُفظ تعديل الإغلاق."); }
+  else{ const c={id:uid("C"),...data,denoms:Object.fromEntries(DENOMS.map(d=>[String(d),0])),
+      checklist:CHECK_ITEMS.map(()=>false)};
+    state.closings.push(c); state.selectedId=c.id; toast("أُضيف الإغلاق — عدّ فئاته الآن بالأسفل."); }
+  e.target.reset(); $("cId").value=""; $("closingFormTitle").textContent="➕ إغلاق يومي جديد"; render();
+});
+$("cCancel").addEventListener("click",()=>{ $("closingForm").reset(); $("cId").value="";
+  $("closingFormTitle").textContent="➕ إغلاق يومي جديد"; });
+$("txnForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const amount=Number($("tAmount").value);
+  if(!(amount>0)){ toast("المبلغ يجب أن يكون أكبر من صفر."); return; }
+  const data={date:$("tDate").value,branch:$("tBranch").value,type:$("tType").value,
+    category:$("tCategory").value.trim(),amount,ref:$("tRef").value.trim()||"—",note:$("tNote").value.trim()};
+  const id=$("tId").value;
+  if(id){ Object.assign(state.txns.find(t=>t.id===id),data); toast("حُفظ تعديل الحركة."); }
+  else{ state.txns.push({id:uid("T"),...data}); toast("أُضيفت الحركة."); }
+  e.target.reset(); $("tId").value=""; $("txnFormTitle").textContent="➕ حركة خزينة جديدة"; render();
+});
+$("tCancel").addEventListener("click",()=>{ $("txnForm").reset(); $("tId").value="";
+  $("txnFormTitle").textContent="➕ حركة خزينة جديدة"; });
+["fBranch","fDate","fStatus","fType"].forEach(id=>$(id).addEventListener("change",render));
+$("fSearch").addEventListener("input",render);
+
+/* ---- CSV ---- */
+const csvCell=v=>{ v=String(v??""); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+$("btnExport").addEventListener("click",()=>{
+  const lines=[["id","date","branch","type","category","amount","reference","note"].join(",")]
+    .concat(state.txns.map(t=>[t.id,t.date,t.branch,t.type,t.category,t.amount,t.ref,t.note].map(csvCell).join(",")));
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="cash-treasury-transactions-SAMPLE.csv"; a.click(); URL.revokeObjectURL(a.href);
+  toast("صُدّرت "+state.txns.length+" حركة CSV.");
+});
+function parseCSV(text){
+  const rows=[]; let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++){ const ch=text[i];
+    if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else quoted=false; } else cell+=ch; }
+    else if(ch==='"') quoted=true;
+    else if(ch===","){ row.push(cell); cell=""; }
+    else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&text[i+1]==="\n") i++;
+      row.push(cell); cell=""; if(row.some(c=>c.trim()!=="")) rows.push(row); row=[]; }
+    else cell+=ch; }
+  row.push(cell); if(row.some(c=>c.trim()!=="")) rows.push(row);
+  return rows;
+}
+$("fileImport").addEventListener("change",e=>{
+  const file=e.target.files[0]; if(!file) return;
+  file.text().then(text=>{
+    const rows=parseCSV(text.replace(/^\ufeff/,""));
+    if(rows.length<2){ toast("الملف فارغ أو بلا صفوف بيانات."); return; }
+    const head=rows[0].map(h=>h.trim().toLowerCase());
+    const idx=name=>head.indexOf(name);
+    const [iDate,iBranch,iType,iCat,iAmt,iRef,iNote]=
+      [idx("date"),idx("branch"),idx("type"),idx("category"),idx("amount"),idx("reference"),idx("note")];
+    if([iDate,iBranch,iType,iAmt].some(i=>i<0)){ toast("أعمدة CSV غير مطابقة لصيغة التصدير."); return; }
+    const nameToCode=Object.fromEntries(Object.entries(BRANCHES).map(([k,v])=>[v,k]));
+    let added=0,skipped=0;
+    rows.slice(1).forEach(r=>{
+      const branch=BRANCHES[r[iBranch]]?r[iBranch]:nameToCode[(r[iBranch]||"").trim()];
+      const amount=Number(r[iAmt]), type=(r[iType]||"").trim(), date=(r[iDate]||"").trim();
+      if(!branch||!(amount>0)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||
+         !["مقبوضات","مدفوعات","تحويلات صادرة"].includes(type)){ skipped++; return; }
+      state.txns.push({id:uid("T"),date,branch,type,
+        category:(iCat>=0?r[iCat]:"")||"مستورد SAMPLE",amount,
+        ref:(iRef>=0?r[iRef]:"")||"—",note:(iNote>=0?r[iNote]:"")||"مستورد SAMPLE"});
+      added++;
+    });
+    render(); toast("استُوردت "+added+" حركة"+(skipped?"، وتُخطّي "+skipped+" صف غير صالح":"")+".");
+  }).catch(()=>toast("تعذّرت قراءة الملف."));
+  e.target.value="";
+});
+$("btnPrint").addEventListener("click",()=>window.print());
+$("btnReset").addEventListener("click",()=>{
+  if(!confirm("استعادة بيانات SAMPLE الأصلية وحذف تعديلاتك؟")) return;
+  state=seed(); render(); toast("استُعيدت بيانات SAMPLE."); });
+$("btnClear").addEventListener("click",()=>{
+  if(!confirm("مسح كل الإغلاقات والحركات؟ يمكنك استعادة SAMPLE بعدها.")) return;
+  state={closings:[],txns:[],selectedId:null}; render(); toast("مُسحت كل البيانات."); });
+
+render();
+</script>
+</body>
+</html>

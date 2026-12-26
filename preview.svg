@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="SafeDay preview illustration from SAMPLE values">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04231b"/><stop offset=".65" stop-color="#064e3b"/><stop offset="1" stop-color="#0b5c46"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8c766"/><stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect y="668" width="1200" height="7" fill="url(#gold)"/>
+  <text x="1140" y="78" text-anchor="end" font-family="Segoe UI,Tahoma,Arial" font-size="20" letter-spacing="4" fill="#e8c766" font-weight="700">SAFEDAY · SAMPLE</text>
+  <text x="1140" y="138" text-anchor="end" font-family="Segoe UI,Tahoma,Arial" font-size="52" fill="#fdf8e7" font-weight="800">رقابة الخزينة اليومية للفروع</text>
+  <text x="1140" y="182" text-anchor="end" font-family="Segoe UI,Tahoma,Arial" font-size="24" fill="#e9e2c8">عدّ فئات · مقبوضات ومدفوعات · تحويلات بنك وخزنة رئيسية · عجز وفائض · قائمة إغلاق</text>
+  <rect x="60" y="212" width="1080" height="58" rx="14" fill="rgba(255,255,255,.08)" stroke="#e8c766"/>
+  <text x="600" y="250" text-anchor="middle" font-family="Segoe UI,Tahoma,Arial" font-size="25" fill="#fdf8e7" font-weight="700">الافتتاحي + المقبوضات − المدفوعات − التحويلات = المتوقع ← يُقارن بالمعدود</text>
+  <!-- KPI cards from SAMPLE seed: receipts 183,250 / payments 48,850 / transfers 147,000 / net diff 0.00 -->
+  <g font-family="Segoe UI,Tahoma,Arial">
+    <rect x="870" y="305" width="270" height="128" rx="16" fill="#fffdf6"/>
+    <rect x="870" y="305" width="270" height="8" rx="4" fill="url(#gold)"/>
+    <text x="1110" y="352" text-anchor="end" font-size="21" fill="#5c6b62" font-weight="700">مقبوضات الفترة</text>
+    <text x="1110" y="402" text-anchor="end" font-size="40" fill="#064e3b" font-weight="800">183,250 ج</text>
+    <rect x="575" y="305" width="270" height="128" rx="16" fill="#fffdf6"/>
+    <rect x="575" y="305" width="270" height="8" rx="4" fill="#b42318"/>
+    <text x="815" y="352" text-anchor="end" font-size="21" fill="#5c6b62" font-weight="700">مدفوعات الفترة</text>
+    <text x="815" y="402" text-anchor="end" font-size="40" fill="#064e3b" font-weight="800">48,850 ج</text>
+    <rect x="280" y="305" width="270" height="128" rx="16" fill="#fffdf6"/>
+    <rect x="280" y="305" width="270" height="8" rx="4" fill="#175cd3"/>
+    <text x="520" y="352" text-anchor="end" font-size="21" fill="#5c6b62" font-weight="700">تحويلات صادرة</text>
+    <text x="520" y="402" text-anchor="end" font-size="40" fill="#064e3b" font-weight="800">147,000 ج</text>
+    <rect x="60" y="305" width="195" height="128" rx="16" fill="#fffdf6"/>
+    <rect x="60" y="305" width="195" height="8" rx="4" fill="#067647"/>
+    <text x="225" y="352" text-anchor="end" font-size="21" fill="#5c6b62" font-weight="700">صافي الفرق</text>
+    <text x="225" y="402" text-anchor="end" font-size="40" fill="#067647" font-weight="800">0.00 ج</text>
+  </g>
+  <!-- expected vs counted, final SAMPLE day by branch: B1 5,850/5,850 B2 5,950/6,000 B3 5,050/5,050 (scaled) -->
+  <g font-family="Segoe UI,Tahoma,Arial" font-size="20" fill="#e9e2c8">
+    <text x="1140" y="492" text-anchor="end" font-weight="700">المتوقع مقابل المعدود — آخر يوم SAMPLE</text>
+    <text x="1140" y="536" text-anchor="end">فرع النيل</text>
+    <rect x="430" y="516" width="560" height="16" rx="8" fill="#0a6b50"/>
+    <rect x="430" y="538" width="560" height="16" rx="8" fill="url(#gold)"/>
+    <text x="405" y="552" text-anchor="end" font-weight="800" fill="#fdf8e7">5,850</text>
+    <text x="1140" y="592" text-anchor="end">فرع الجامعة</text>
+    <rect x="430" y="572" width="570" height="16" rx="8" fill="#0a6b50"/>
+    <rect x="430" y="594" width="575" height="16" rx="8" fill="url(#gold)"/>
+    <text x="405" y="608" text-anchor="end" font-weight="800" fill="#fdf8e7">6,000</text>
+    <text x="1140" y="648" text-anchor="end">فرع السوق</text>
+    <rect x="430" y="628" width="484" height="16" rx="8" fill="#0a6b50"/>
+    <rect x="430" y="650" width="484" height="16" rx="8" fill="url(#gold)"/>
+    <text x="405" y="664" text-anchor="end" font-weight="800" fill="#fdf8e7">5,050</text>
+  </g>
+  <text x="60" y="492" font-family="Segoe UI,Tahoma,Arial" font-size="20" fill="#e8c766" font-weight="700">إغلاقات مطابقة 5/9 · قائمة الإغلاق 43/45</text>
+  <text x="60" y="532" font-family="Segoe UI,Tahoma,Arial" font-size="17" fill="#cfc49c">Illustration from SAMPLE values — not a screenshot</text>
+  <text x="60" y="560" font-family="Segoe UI,Tahoma,Arial" font-size="17" fill="#cfc49c">رسم توضيحي من قيم SAMPLE، ليست لقطة شاشة</text>
+</svg>
