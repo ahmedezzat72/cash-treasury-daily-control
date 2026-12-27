@@ -55,7 +55,9 @@ check("responsive breakpoints", "@media (max-width:820px)" in html and "@media (
 check("fluid KPI/chart layout", "auto-fit,minmax" in html and "clamp(" in html)
 check("print stylesheet", "@media print" in html)
 check("localStorage save/load", "localStorage.getItem" in html and "localStorage.setItem" in html)
-for el in ["btnExport", "fileImport", "btnPrint", "btnReset", "btnClear",
+for el in ["btnExport", "btnExportExcel", "btnExportClosings", "fileImport", "fileRestore",
+           "btnBackup", "btnPrint", "btnReset", "btnClear", "importPreview", "btnApplyImport",
+           "branchForm", "lockMonth", "btnLockMonth", "btnUnlockMonth", "handoverBody", "guide",
            "fBranch", "fDate", "fStatus", "closingForm", "txnForm", "denomGrid", "checklistItems"]:
     check(f"UI control #{el}", f'id="{el}"' in html)
 check("CRUD actions present", all(s in html for s in
@@ -65,6 +67,15 @@ check("closing equation stated",
 check("denominations 200..0.5", "DENOMS = [200,100,50,20,10,5,1,0.5]" in html)
 check("zero checks function", "function zeroChecks()" in html)
 check("SAMPLE honesty in web", "SAMPLE" in html and "بمساعدة أدوات ذكاء اصطناعي" in html)
+check("v2 empty start + optional SAMPLE", "emptyState" in html and "بداية فارغة" in html and "تحميل بيانات SAMPLE" in html)
+check("v2 wipe double confirm type مسح", 'typed!=="مسح"' in html and "اعادة تهيئة / مسح كل البيانات" in html)
+check("v2 import preview numbered errors", "importPreview" in html and "اخطاء مرقمة بالصف" in html and "rowsFromXlsx" in html)
+check("v2 formatted Excel local no CDN", "buildExcelXml" in html and "exportSheets" in html and "exceljs" not in html.lower())
+check("v2 JSON backup restore validated", "makeBackup" in html and "restoreBackup" in html)
+check("v2 handover signatures notes", "renderHandover" in html and "cSupervisor" in html and "cReceiver" in html and "cVarianceNote" in html)
+check("v2 month lock documented unlock", "lockedMonths" in html and "سبب فتح القفل" in html and "guardLocked" in html)
+check("v2 validation", "validateClosingData" in html and "validateTxnData" in html and "validDate" in html)
+check("KPI overflow backlog fixed", "overflow-wrap:anywhere" in html and "tabular-nums" in html and "prefers-reduced-motion" in html)
 check("author links", "https://ahmedezzat72.github.io/" in html
       and "https://github.com/ahmedezzat72" in html)
 forbidden = ["POS", "Odoo", "SAP", "QuickBooks", "Xero", "Power BI", "PowerBI", "IFRS"]
@@ -75,7 +86,7 @@ check("no forbidden tool claims in web/README",
 # JS syntax via node if available
 node = shutil.which("node")
 if node:
-    script = re.search(r"<script>(.*)</script>", html, re.S).group(1)
+    script = re.search(r"<script>(.*?)</script>", html, re.S).group(1)
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
         f.write(script); js_path = f.name
     res = subprocess.run([node, "--check", js_path], capture_output=True, text=True)
@@ -164,8 +175,8 @@ print("== workbook ==")
 from openpyxl import load_workbook
 wb = load_workbook(ROOT / "cash-treasury-daily-control.xlsx")
 expected_sheets = ["شرح", "إعدادات وفروع", "إغلاقات يومية", "حركات الخزينة",
-                   "عد الفئات", "قائمة الإغلاق", "لوحة وفحوصات"]
-check("7 Arabic sheets in order", wb.sheetnames == expected_sheets, str(wb.sheetnames))
+                   "عد الفئات", "قائمة الإغلاق", "التسليم والتوقيعات", "لوحة وفحوصات"]
+check("8 Arabic sheets in order", wb.sheetnames == expected_sheets, str(wb.sheetnames))
 for ws in wb.worksheets:
     check(f"RTL + A4 fit: {ws.title}",
           ws.sheet_view.rightToLeft and str(ws.page_setup.paperSize) == str(ws.PAPERSIZE_A4)
@@ -248,3 +259,4 @@ if FAILURES:
     print("FAILED:", "; ".join(FAILURES))
     sys.exit(1)
 print("ALL TESTS PASSED")
+

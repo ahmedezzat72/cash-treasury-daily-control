@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build cash-treasury-daily-control.xlsx — SafeDay daily treasury control (SAMPLE).
 
-7 Arabic RTL sheets. Yellow = input, blue = formula. No macros, no external links.
+8 Arabic RTL sheets. Yellow = input, blue = formula. No macros, no external links.
 Usage: python3 build_workbook.py [output.xlsx]
 """
 import sys
@@ -132,11 +132,12 @@ def build():
     # ---------- 1) شرح ----------
     ws = wb.active
     ws.title = "شرح"
-    setup(ws, "SafeDay — رقابة الخزينة اليومية للفروع (SAMPLE)", [28, 95])
+    setup(ws, "SafeDay — رقابة الخزينة اليومية للفروع — الاصدار 2", [28, 95])
     lines = [
         ("الغرض", "إغلاق يومي لكل فرع: افتتاحي + مقبوضات − مدفوعات − تحويلات صادرة = متوقع، "
                    "يُقارن بالمعدود من عدّ الفئات، فيظهر العجز أو الفائض فورًا مع قائمة إغلاق يعتمدها المشرف."),
-        ("البيانات", "كل الأسماء والأرقام SAMPLE خيالية — لا فروع أو بنوك أو أشخاص حقيقيون."),
+        ("البيانات", "الويب يبدأ فارغا وSAMPLE اختيارية موسومة. هذا المصنف بذرة SAMPLE للتجربة، وبياناتك الفعلية مسؤوليتك ونسخها الاحتياطية."),
+        ("التسليم وقفل الشهر", "شيت التسليم والتوقيعات يجمع الامين والمشرف والمستلم وسبب الفرق. قفل الشهر في الويب يمنع تعديل الشهر حتى فتح بسبب موثق."),
         ("الألوان", "الأصفر = إدخال يدوي. الأزرق = معادلة حية، لا تكتب فوقها."),
         ("الترتيب اليومي", "1) سجّل حركات اليوم في «حركات الخزينة». 2) افتح صف الإغلاق (فرع × يوم) "
                            "في «إغلاقات يومية» بالافتتاحي. 3) عدّ الفئات في «عدّ الفئات». "
@@ -186,11 +187,11 @@ def build():
     # ---------- 3) إغلاقات يومية ----------
     ws = wb.create_sheet("إغلاقات يومية")
     setup(ws, "الإغلاقات اليومية — فرع × يوم (أصفر إدخال / أزرق معادلة)",
-          [12, 13, 24, 14, 14, 14, 14, 14, 14, 13, 14, 13, 22], landscape=True)
+          [12, 13, 24, 14, 14, 14, 14, 14, 14, 13, 14, 13, 22, 20, 20, 24, 24], landscape=True)
     put(ws, 2, 1, "المتوقع = الافتتاحي + المقبوضات − المدفوعات − التحويلات الصادرة · "
                   "المعدود من عدّ الفئات · الفرق = المعدود − المتوقع", font=BOLD)
     headers = ["رمز الفرع", "اليوم", "أمين الخزينة", "افتتاحي", "مقبوضات", "مدفوعات",
-               "تحويلات صادرة", "متوقع", "معدود", "الفرق", "الحالة", "قائمة الإغلاق", "ملحوظة"]
+               "تحويلات صادرة", "متوقع", "معدود", "الفرق", "الحالة", "قائمة الإغلاق", "ملحوظة", "المشرف", "المستلم", "سبب الفرق", "ملحوظة التسليم"]
     header_row(ws, 3, headers)
     for r in range(CLOSE_FIRST, CLOSE_LAST + 1):
         seed = ROWS[r - CLOSE_FIRST] if r - CLOSE_FIRST < len(ROWS) else None
@@ -224,6 +225,10 @@ def build():
             f'\'قائمة الإغلاق\'!$B${CHK_FIRST}:$B${CHK_LAST},$B{r}))',
             BLUE, align=CENTER)
         put(ws, r, 13, "إغلاق يومي SAMPLE" if seed else None, YELLOW)
+        put(ws, r, 14, "مشرف — SAMPLE" if seed else None, YELLOW)
+        put(ws, r, 15, "مستلم تالي — SAMPLE" if seed else None, YELLOW)
+        put(ws, r, 16, None, YELLOW)
+        put(ws, r, 17, "تسليم مفتاح وختم — SAMPLE" if seed else None, YELLOW)
     ws.conditional_formatting.add(f"J{CLOSE_FIRST}:J{CLOSE_LAST}",
         CellIsRule(operator="lessThan", formula=["0"],
                    font=Font(color="B42318", bold=True),
@@ -307,7 +312,24 @@ def build():
                    font=Font(color="B42318", bold=True),
                    fill=PatternFill("solid", fgColor="FDECEA")))
 
-    # ---------- 7) لوحة وفحوصات ----------
+    # ---------- 7) التسليم والتوقيعات ----------
+    ws = wb.create_sheet("التسليم والتوقيعات")
+    setup(ws, "محضر التسليم والتوقيعات — امين ومشرف ومستلم",
+          [12, 13, 24, 20, 20, 15, 15, 13, 24, 24, 18, 18, 18], landscape=True)
+    put(ws, 2, 1, "يطبع ويوقع بعد عد الفئات واكمال قائمة الاغلاق واعتماد اي فرق.", font=BOLD)
+    header_row(ws, 3, ["رمز الفرع", "اليوم", "امين الخزينة", "المشرف", "المستلم", "متوقع", "معدود", "الفرق", "سبب الفرق", "ملحوظة التسليم", "توقيع الامين", "توقيع المشرف", "توقيع المستلم"])
+    for r in range(CLOSE_FIRST, CLOSE_LAST + 1):
+        src = f"'إغلاقات يومية'!"
+        put(ws, r, 1, f'=IF({src}A{r}="","",{src}A{r})', BLUE, align=CENTER)
+        put(ws, r, 2, f'=IF({src}A{r}="","",{src}B{r})', BLUE, "yyyy-mm-dd", align=CENTER)
+        for col, scol in [(3,"C"),(4,"N"),(5,"O"),(9,"P"),(10,"Q")]:
+            put(ws, r, col, f'=IF({src}A{r}="","",{src}{scol}{r})', BLUE)
+        for col, scol in [(6,"H"),(7,"I"),(8,"J")]:
+            put(ws, r, col, f'=IF({src}A{r}="","",{src}{scol}{r})', BLUE, MONEY, BOLD)
+        for col in (11,12,13):
+            put(ws, r, col, None, YELLOW)
+
+    # ---------- 8) لوحة وفحوصات ----------
     ws = wb.create_sheet("لوحة وفحوصات")
     setup(ws, "لوحة المؤشرات والفحوصات الصفرية (SAMPLE)", [52, 20, 20, 34], landscape=True)
     C = f"'إغلاقات يومية'!"
@@ -386,7 +408,7 @@ def build():
     put(ws, r + 1, 1, "تنبيه: أي عجز أو فائض يُفسَّر ويُعتمد من المشرف قبل أي قيد تسوية.", font=BOLD)
 
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "SafeDay — Cash Treasury Daily Control (SAMPLE)"
+    wb.properties.title = "SafeDay — Cash Treasury Daily Control v2"
     wb.properties.description = ("Daily branch treasury control: denomination counts, receipts, "
                                  "payments, safe/bank transfers, shortages/surpluses, closing "
                                  "checklist and zero-difference checks. Fictional SAMPLE data.")

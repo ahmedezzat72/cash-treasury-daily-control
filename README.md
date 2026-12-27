@@ -11,7 +11,7 @@
 الفرق = المعدود من عدّ الفئات − المتوقع   (سالب = عجز · موجب = فائض)
 ```
 
-> ⚠️ **كل البيانات خيالية وموسومة SAMPLE** — لا فروع أو بنوك أو أشخاص حقيقيون، ولا أرقام حسابات.
+> **الاصدار 2 — 2026-12-27:** بداية فارغة للاستخدام الحقيقي، SAMPLE اختيارية موسومة فقط، مسح بتاكيد مزدوج وكتابة «مسح»، فروع قابلة للاضافة، استيراد Excel (.xlsx/.xls) وCSV للاغلاقات والحركات بعناوين عربية او انجليزية ومعاينة واخطاء مرقمة، تصدير تقرير Excel منسق محليا من 6 شيتات وCSV، نسخة JSON واستعادة بتحقق، محضر تسليم وتوقيعات امين ومشرف ومستلم مع سبب العجز او الفائض وملحوظات، قفل شهر وفتح بسبب موثق وسجل تدقيق، دليل عربي، واصلاح خروج ارقام KPI. البيانات تحفظ محليا في المتصفح فقط وغير مضمونة الحفظ، فخذ نسخة JSON بانتظام.
 
 ## لمن هذا النظام؟
 
@@ -70,7 +70,7 @@ python3 tests/run_tests.py
 - **الاستمرارية:** افتتاحي اليوم لكل فرع = معدود أمس لنفس الفرع، والفحص الصفري يثبتها.
 - عملة واحدة (جنيه) وخزنة واحدة لكل فرع في هذا النموذج التعليمي؛ لا تحويل عملات ولا خزنات فرعية متعددة.
 
-## شيتات المصنف (Excel) — 7 شيتات عربية RTL
+## شيتات المصنف (Excel) — 8 شيتات عربية RTL
 
 | الشيت | المحتوى |
 |---|---|
@@ -80,6 +80,7 @@ python3 tests/run_tests.py
 | حركات الخزينة | 90 صفًا (45 بذرة + احتياطي) بقوائم تحقق للفرع والنوع والمبلغ الموجب |
 | عد الفئات | 144 صفًا (72 بذرة + احتياطي): قيمة كل فئة = الفئة × العدد |
 | قائمة الإغلاق | 90 صفًا (45 بذرة + احتياطي): 5 بنود × كل إغلاق، نعم/لا |
+| التسليم والتوقيعات | محضر لكل اغلاق: امين ومشرف ومستلم ومتوقع ومعدود وفرق وسبب وملحوظة وخانات توقيع |
 | لوحة وفحوصات | مؤشرات وملخص فروع بـ SUMIFS/COUNTIFS + 7 فحوصات صفرية |
 
 كل الشيتات بإعداد طباعة A4 (ملاءمة للعرض، عناوين متكررة في الجداول)، تجميد صفوف، وفلاتر، وتنسيق شرطي للعجز والفائض والبنود غير المكتملة.
@@ -90,7 +91,7 @@ python3 tests/run_tests.py
 
 ## English summary
 
-**SafeDay** is an Arabic RTL daily branch-treasury control suite (single-file web app + 7-sheet Excel workbook) built entirely on fictional SAMPLE data. Each branch-day closes with one explicit equation — opening + receipts − payments − outgoing transfers (bank deposits / main-safe transfers) = expected cash — compared against cash counted denomination by denomination (200 down to 0.5 EGP), so shortages and surpluses surface immediately alongside a five-item closing checklist. The seed (3 branches × 3 days, 45 transactions) totals 183,250 EGP receipts, 48,850 payments and 147,000 transfers, with five exact closings, two −50 shortages and two +50 surpluses (net difference 0.00), proven by seven zero-difference checks including opening-balance continuity and full period flow. Branch/day/status filters drive KPIs, charts and tables together; CSV import/export, print, localStorage, SAMPLE restore and clear are included. Accountant-designed, AI-assisted build; not a banking system and not connected to any bank.
+**SafeDay** is an Arabic RTL daily branch-treasury control suite (single-file web app + 8-sheet Excel workbook) built entirely on fictional SAMPLE data. Each branch-day closes with one explicit equation — opening + receipts − payments − outgoing transfers (bank deposits / main-safe transfers) = expected cash — compared against cash counted denomination by denomination (200 down to 0.5 EGP), so shortages and surpluses surface immediately alongside a five-item closing checklist. The seed (3 branches × 3 days, 45 transactions) totals 183,250 EGP receipts, 48,850 payments and 147,000 transfers, with five exact closings, two −50 shortages and two +50 surpluses (net difference 0.00), proven by seven zero-difference checks including opening-balance continuity and full period flow. Branch/day/status filters drive KPIs, charts and tables together; CSV import/export, print, localStorage, SAMPLE restore and clear are included. Accountant-designed, AI-assisted build; not a banking system and not connected to any bank.
 
 ## وصف المستودع المقترح (GitHub)
 
