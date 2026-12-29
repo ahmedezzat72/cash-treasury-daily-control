@@ -55,7 +55,10 @@ check("responsive breakpoints", "@media (max-width:820px)" in html and "@media (
 check("fluid KPI/chart layout", "auto-fit,minmax" in html and "clamp(" in html)
 check("print stylesheet", "@media print" in html)
 check("localStorage save/load", "localStorage.getItem" in html and "localStorage.setItem" in html)
-for el in ["btnExport", "btnExportExcel", "btnExportClosings", "fileImport", "fileRestore",
+for el in ["btnExport", "btnExportExcel", "btnExportClosings", "btnExportPetty", "btnTheme",
+           "btnRevealCount", "settingsForm", "custodianTable", "followTable", "depositTable",
+           "pettyFundForm", "pettyVoucherForm", "pettyFundTable", "pettyVoucherTable",
+           "fileImport", "fileRestore",
            "btnBackup", "btnPrint", "btnReset", "btnClear", "importPreview", "btnApplyImport",
            "branchForm", "lockMonth", "btnLockMonth", "btnUnlockMonth", "handoverBody", "guide",
            "fBranch", "fDate", "fStatus", "closingForm", "txnForm", "denomGrid", "checklistItems"]:
@@ -75,6 +78,12 @@ check("v2 JSON backup restore validated", "makeBackup" in html and "restoreBacku
 check("v2 handover signatures notes", "renderHandover" in html and "cSupervisor" in html and "cReceiver" in html and "cVarianceNote" in html)
 check("v2 month lock documented unlock", "lockedMonths" in html and "سبب فتح القفل" in html and "guardLocked" in html)
 check("v2 validation", "validateClosingData" in html and "validateTxnData" in html and "validDate" in html)
+check("v3 blind count verifier recount", all(x in html for x in ["blindRevealed","cVerifier","cRecount","اظهار المتوقع والفرق بعد تثبيت العد الاعمى"]))
+check("v3 tolerance follow deposit", all(x in html for x in ["settingsOf","investigate","depositToBank","depositRows","custodianStats","followOwner"]))
+check("v3 petty imprest", all(x in html for x in ["pettyCalc","pettyFunds","pettyVouchers","replenish-pf","perPayoutLimit"]))
+check("v3 dark tabular focus 44", 'data-theme="dark"' in html and "safeday-theme" in html and ":focus-visible" in html and "tabular-nums" in html)
+check("v3 backup version and migration", "version:3" in html and "s.pettyFunds" in html and "DEFAULT_SETTINGS" in html)
+check("no shadda in web", "\u0651" not in html)
 check("KPI overflow backlog fixed", "overflow-wrap:anywhere" in html and "tabular-nums" in html and "prefers-reduced-motion" in html)
 check("author links", "https://ahmedezzat72.github.io/" in html
       and "https://github.com/ahmedezzat72" in html)
@@ -93,6 +102,63 @@ if node:
     check("inline JS parses (node --check)", res.returncode == 0, res.stderr[:300])
 else:
     print("  skip node --check (node not available)")
+
+# Node logic: pure core + seed/migration/import/backup extracted from real script
+if node:
+    script = re.search(r"<script>(.*?)</script>", html, re.S).group(1)
+    harness = r"""
+const fs=require('fs');let src=fs.readFileSync(process.argv[2],'utf8');
+let store={};global.localStorage={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
+// stub DOM enough for top-level listeners/render: use vm with Proxy elements
+const els={};
+function el(id){if(!els[id])els[id]={id,value:'',textContent:'',innerHTML:'',hidden:false,disabled:false,style:{},dataset:{},
+ classList:{add(){},remove(){}},addEventListener(){},querySelector(){return el(id+'-q')},scrollIntoView(){},focus(){},setSelectionRange(){},reset(){},setAttribute(){}};return els[id];}
+global.document={getElementById:el,querySelectorAll:()=>[],addEventListener(){},documentElement:{dataset:{}}};
+global.window={print(){}};global.confirm=()=>true;global.prompt=()=>'مسح';
+const cut=src.indexOf('render();\n</script>'); // not present in extracted js
+src=src.replace(/\nrender\(\);\s*$/,'\n');
+const body=`
+// seed totals unchanged
+state=seed();let cs=state.closings.map(closingCalc);
+console.log('receipts',state.txns.filter(t=>t.type==='مقبوضات').reduce((a,t)=>a+t.amount,0));
+console.log('diffs',cs.map(k=>k.diff).join(','));
+console.log('outside25',cs.filter(k=>k.investigate).length);
+console.log('deposit',cs.reduce((a,k)=>a+k.depositToBank,0));
+console.log('petty1',JSON.stringify(pettyCalc(state.pettyFunds[0])));
+console.log('petty2diff',pettyCalc(state.pettyFunds[1]).diff,'replenish',pettyCalc(state.pettyFunds[1]).replenishment);
+console.log('depositsPending',depositRows().length,depositRows().reduce((a,t)=>a+t.amount,0));
+console.log('zero',zeroChecks().map(x=>Math.round(x[1]*100)/100).join(','));
+console.log('custodians',custodianStats().length,custodianStats().reduce((a,m)=>a+m.net,0));
+// migration v2
+let v2={version:2,mode:'real',branches:{B1:'فرع'},closings:[{id:'C1',branch:'B1',date:'2026-12-01',opening:100,custodian:'أ',denoms:{'100':1},checklist:[true]}],txns:[],lockedMonths:[],auditLog:[]};
+let mig=migrateState(JSON.parse(JSON.stringify(v2)));
+console.log('mig',mig.version,mig.pettyFunds.length,mig.settings.tolerance,mig.closings[0].floatLeft,mig.closings[0].blindRevealed);
+// import petty + closing arabic/english, duplicate voucher rejected
+state=seed();
+let rows=[['record_type','date','branch','fund_name','custodian','fund_amount','per_payout_limit','counted_cash','voucher_no','payee','category','amount','receipt','approved_by'],
+['petty_fund','','B1','عهدة اختبار','امين اختبار','1000','200','700','','','','','',''],
+['petty_voucher','2026-12-24','B1','عهدة اختبار','','','','','PC-1','مستلم','نقل','300','نعم','مشرف'],
+['petty_voucher','2026-12-24','B1','عهدة اختبار','','','','','PC-1','مستلم','نقل','10','نعم','مشرف']];
+let imp=importPreview(rows);console.log('import',imp.accepted.length,imp.rejected.length,imp.rejected[0].row);
+// backup v3 restore + foreign reject
+let bak=makeBackup();console.log('backup',bak.version,restoreBackup(JSON.parse(JSON.stringify(bak))).pettyFunds.length);
+try{restoreBackup({app:'other',state:bak.state});console.log('foreign','accepted')}catch(e){console.log('foreign','rejected')}
+// export sheets
+console.log('sheets',exportSheets().map(x=>x.name).join('|'));
+console.log('excelxml',buildExcelXml(exportSheets()).includes('العهدة النثرية'));
+`;
+eval(src+body);
+"""
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+        f.write(harness); harness_path=f.name
+    res=subprocess.run([node,harness_path,js_path],capture_output=True,text=True)
+    out=res.stdout
+    check("node logic harness runs",res.returncode==0,res.stderr[:500]+out[:500])
+    for token in ["receipts 183250","outside25 4","deposit 54800","petty2diff -25 replenish 2085",
+                  "depositsPending 3 46000","mig 3 0 25 1000 true","import 2 1 4",
+                  "backup 3 2","foreign rejected","excelxml true"]:
+        check(f"node logic {token}",token in out,out)
+    check("node zero checks all zero","zero 0,0,0,0,0,0,0,0,0,0" in out,out)
 
 # ---------- seed math (single source: build_workbook.py) ----------
 print("== seed math ==")
@@ -174,9 +240,12 @@ check("readme honest scope", "بمساعدة أدوات ذكاء اصطناعي"
 print("== workbook ==")
 from openpyxl import load_workbook
 wb = load_workbook(ROOT / "cash-treasury-daily-control.xlsx")
-expected_sheets = ["شرح", "إعدادات وفروع", "إغلاقات يومية", "حركات الخزينة",
-                   "عد الفئات", "قائمة الإغلاق", "التسليم والتوقيعات", "لوحة وفحوصات"]
-check("8 Arabic sheets in order", wb.sheetnames == expected_sheets, str(wb.sheetnames))
+expected_sheets = ["الرئيسية", "إعدادات وفروع", "إغلاقات يومية", "حركات الخزينة",
+                   "عد الفئات", "قائمة الإغلاق", "التسليم والتوقيعات", "متابعة الفرق والايداع",
+                   "العهدة النثرية", "سندات العهدة", "لوحة وفحوصات", "دليل الاستخدام"]
+check("12 Arabic sheets Home first guide last", wb.sheetnames == expected_sheets, str(wb.sheetnames))
+check("home links to sheets", wb["الرئيسية"]["A5"].hyperlink is not None)
+check("back to home link", wb["إغلاقات يومية"]["H2"].hyperlink is not None)
 for ws in wb.worksheets:
     check(f"RTL + A4 fit: {ws.title}",
           ws.sheet_view.rightToLeft and str(ws.page_setup.paperSize) == str(ws.PAPERSIZE_A4)
@@ -206,6 +275,10 @@ all_formulas = " ".join(str(c.value) for ws in wb.worksheets
                         for row in ws.iter_rows() for c in row
                         if isinstance(c.value, str) and c.value.startswith("="))
 check("no external links in formulas", "[" not in all_formulas and "http" not in all_formulas)
+check("petty seed totals", approx(sum(f[4] for f in bw.PETTY_FUNDS),8000)
+      and approx(sum(v[5] for v in bw.PETTY_VOUCHERS if v[8]=="مفتوح"),3940))
+check("petty fund formulas SUMIFS", "SUMIFS" in str(wb["العهدة النثرية"]["G4"].value))
+check("deposit proposed formula", "MAX(0,I4-T4)" in str(close["U4"].value))
 
 # ---------- LibreOffice recalculation ----------
 print("== libreoffice recalc ==")
@@ -241,6 +314,11 @@ if soffice:
                   approx(labels.get("إغلاقات مطابقة تمامًا"), 5)
                   and approx(labels.get("إغلاقات بعجز"), 2)
                   and approx(labels.get("إغلاقات بفائض"), 2))
+            check("recalc outside tolerance 4", approx(labels.get("فروق خارج حد السماح"),4),str(labels.get("فروق خارج حد السماح")))
+            check("recalc proposed deposit 54,800", approx(labels.get("ايداع مقترح بعد عهدة الغد"),54800),str(labels.get("ايداع مقترح بعد عهدة الغد")))
+            check("recalc petty replenishment 3,965", approx(labels.get("استعاضة عهد نثرية مطلوبة"),3965),str(labels.get("استعاضة عهد نثرية مطلوبة")))
+            pf=wb2["العهدة النثرية"]
+            check("recalc petty diffs 0 / -25", approx(pf["I4"].value,0) and approx(pf["I5"].value,-25),str((pf["I4"].value,pf["I5"].value)))
             check("recalc checklist 43 / 45",
                   str(labels.get("بنود قائمة إغلاق مكتملة")).replace(" ", "") == "43/45",
                   str(labels.get("بنود قائمة إغلاق مكتملة")))
@@ -249,7 +327,7 @@ if soffice:
             zero_vals = [labels[k] for k in zero_labels
                          if isinstance(labels[k], (int, float))]
             check("recalc all zero-difference checks = 0.00",
-                  len(zero_vals) >= 7 and all(approx(v, 0) for v in zero_vals),
+                  len(zero_vals) >= 8 and all(approx(v, 0) for v in zero_vals),
                   str(list(zip(zero_labels, zero_vals))))
 else:
     print("  skip libreoffice recalc (not available)")
