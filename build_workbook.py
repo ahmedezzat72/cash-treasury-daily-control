@@ -63,12 +63,12 @@ PETTY_FUNDS = [
 ]
 PETTY_VOUCHERS = [
     (date(2026,12,22),"PF1","PC-101","سائق — SAMPLE","مواصلات",650,"نعم","مشرف — SAMPLE","مفتوح",None),
-    (date(2026,12,22),"PF1","PC-102","مورد ادوات — SAMPLE","ادوات مكتبية",480,"نعم","مشرف — SAMPLE","مفتوح",None),
+    (date(2026,12,22),"PF1","PC-102","مورد أدوات — SAMPLE","أدوات مكتبية",480,"نعم","مشرف — SAMPLE","مفتوح",None),
     (date(2026,12,23),"PF1","PC-103","فني — SAMPLE","صيانة صغيرة",750,"لا","مشرف — SAMPLE","مفتوح",None),
     (date(2026,12,22),"PF2","PC-201","مورد — SAMPLE","ضيافة",420,"نعم","مشرف — SAMPLE","مفتوح",None),
     (date(2026,12,23),"PF2","PC-202","شركة نقل — SAMPLE","نقل",980,"نعم","مشرف — SAMPLE","مفتوح",None),
-    (date(2026,12,23),"PF2","PC-203","مورد ادوات — SAMPLE","ادوات مكتبية",660,"لا","مشرف — SAMPLE","مفتوح",None),
-    (date(2026,12,20),"PF1","PC-090","مورد — SAMPLE","ادوات مكتبية",300,"نعم","مشرف — SAMPLE","مستعاض",date(2026,12,21)),
+    (date(2026,12,23),"PF2","PC-203","مورد أدوات — SAMPLE","أدوات مكتبية",660,"لا","مشرف — SAMPLE","مفتوح",None),
+    (date(2026,12,20),"PF1","PC-090","مورد — SAMPLE","أدوات مكتبية",300,"نعم","مشرف — SAMPLE","مستعاض",date(2026,12,21)),
 ]
 FUND_FIRST, FUND_LAST = 4, 23
 VOUCHER_FIRST, VOUCHER_LAST = 4, 63
@@ -150,27 +150,27 @@ def build():
     # ---------- 1) شرح ----------
     ws = wb.active
     ws.title = "دليل الاستخدام"
-    setup(ws, "SafeDay — رقابة الخزينة اليومية للفروع — الاصدار 3", [28, 95])
+    setup(ws, "SafeDay — رقابة الخزينة اليومية للفروع — الإصدار 3", [28, 95])
     lines = [
         ("الغرض", "إغلاق يومي لكل فرع: افتتاحي + مقبوضات − مدفوعات − تحويلات صادرة = متوقع، "
-                   "يُقارن بالمعدود من عد الفئات، فيظهر العجز أو الفائض فورًا مع قائمة إغلاق يعتمدها المشرف."),
-        ("البيانات", "الويب يبدأ فارغا وSAMPLE اختيارية موسومة. هذا المصنف بذرة SAMPLE للتجربة، وبياناتك الفعلية مسؤوليتك ونسخها الاحتياطية."),
-        ("التسليم وقفل الشهر", "شيت التسليم والتوقيعات يجمع الامين والمشرف والمستلم وسبب الفرق. قفل الشهر في الويب يمنع تعديل الشهر حتى فتح بسبب موثق."),
+                   "يُقارن بالمعدود من عد الفئات، فيظهر العجز أو الفائض فورا مع قائمة إغلاق يعتمدها المشرف."),
+        ("البيانات", "الويب يبدأ فارغا وبيانات SAMPLE تجريبية اختيارية مكتوب عليها SAMPLE بوضوح. هذا ملف Excel بيانات SAMPLE للتجربة، وبياناتك الفعلية مسؤوليتك ونسخها الاحتياطية."),
+        ("التسليم وقفل الشهر", "ورقة التسليم والتوقيعات يجمع الأمين والمشرف والمستلم وسبب الفرق. قفل الشهر في الويب يمنع تعديل الشهر حتى فتح بسبب موثق."),
         ("الألوان", "الأصفر = إدخال يدوي. الأزرق = معادلة حية، لا تكتب فوقها."),
         ("الترتيب اليومي", "1) سجل حركات اليوم في «حركات الخزينة». 2) افتح صف الإغلاق (فرع × يوم) "
                            "في «إغلاقات يومية» بالافتتاحي. 3) عد الفئات في «عد الفئات». "
                            "4) أكمل «قائمة الإغلاق». 5) راجع الفرق والفحوصات في «لوحة وفحوصات»."),
-        ("التحويلات", "التحويلات الصادرة = إيداع بنكي أو تحويل للخزنة الرئيسية وتُخصم من المتوقع. "
-                       "التحويل الوارد يُسجَل ضمن المقبوضات بفئته."),
-        ("الاستمرارية", "افتتاحي اليوم لكل فرع = معدود أمس لنفس الفرع؛ الفحص الصفري في اللوحة يثبت ذلك."),
+        ("التحويلات", "التحويلات الصادرة = إيداع بنكي أو تحويل للخزنة الرئيسية وتخصم من المتوقع. "
+                       "التحويل الوارد يسجل ضمن المقبوضات بفئته."),
+        ("الاستمرارية", "افتتاحي اليوم لكل فرع = معدود أمس لنفس الفرع؛ فحص الفرق الصفري في اللوحة يثبت ذلك."),
         ("العجز والفائض", "الفرق = المعدود − المتوقع. السالب عجز والموجب فائض؛ كلاهما يحتاج تفسيرًا "
                            "واعتماد مشرف قبل أي قيد تسوية — النظام لا يسوي تلقائيًا."),
         ("بداية فترة جديدة", "انسخ الملف، امسح الصفوف الصفراء فقط (اترك الزرقاء)، وابدأ بافتتاحي = آخر معدود."),
-        ("النطاق الصادق", "نموذج رقابة يومية تعليمي صممه محاسب وبُني بمساعدة أدوات ذكاء اصطناعي؛ "
-                           "ليس نظام خزينة مصرفيًا ولا يغني عن مراجعة المحاسب."),
-        ("العد الاعمى والمراجعة", "عد النقدية قبل اظهار المتوقع، وسجل مراجعا ثانيا غير امين الخزينة واعادة عده ان تمت. حد السماح للتصنيف فقط ولا يلغي الفرق."),
-        ("عهدة الغد والايداع", "الايداع المقترح = المعدود ناقص عهدة الغد ولا يقل عن صفر. سجل رقم كيس الايداع وتابع التحويل حتى يثبت ظهوره."),
-        ("العهدة النثرية", "النقدية المعدودة + سندات مفتوحة = مبلغ العهدة الثابت. الاستعاضة = المبلغ الثابت ناقص المعدود، بعد مراجعة الايصال وحد الصرف والمعتمد."),
+        ("النطاق الصادق", "نموذج رقابة يومية تعليمي صممه محاسب وبني بمساعدة أدوات ذكاء اصطناعي؛ "
+                           "ليس نظام خزينة مصرفيا ولا يغني عن مراجعة المحاسب."),
+        ("العد من دون رؤية المتوقع والمراجعة", "عد النقدية قبل إظهار المتوقع، وسجل مراجعا ثانيا غير أمين الخزينة وإعادة عده أن تمت. الحد المسموح به للتصنيف فقط ولا يلغي الفرق."),
+        ("النقدية المتبقية لليوم التالي والإيداع", "الإيداع المقترح = المعدود ناقص النقدية المتبقية لليوم التالي ولا يقل عن صفر. سجل رقم كيس الإيداع وتابع التحويل حتى يثبت ظهوره."),
+        ("العهدة النثرية", "النقدية المعدودة + سندات مفتوحة = مبلغ العهدة الثابت. الاستعاضة = المبلغ الثابت ناقص المعدود، بعد مراجعة الإيصال وحد الصرف والمعتمد."),
         ("المؤلف", "Ahmed Ezzat Ahmed — محاسب، Cairo & Remote — https://ahmedezzat72.github.io/"),
     ]
     r = 3
@@ -198,19 +198,19 @@ def build():
     put(ws, 9, 3, "أنواع الحركة", font=BOLD)
     for i, t in enumerate(["مقبوضات", "مدفوعات", "تحويلات صادرة"]):
         put(ws, 10 + i, 3, t, YELLOW, align=CENTER)
-    put(ws, 14, 3, "حد سماح الفرق (ج)", font=BOLD)
+    put(ws, 14, 3, "حد مسموح به الفرق (ج)", font=BOLD)
     put(ws, 15, 3, TOLERANCE, YELLOW, MONEY, align=CENTER)
     put(ws, 15, 4, "تصنيف فقط، الفرق خارجه يحتاج متابعة ولا يسوى تلقائيا")
-    put(ws, 16, 3, "عهدة الغد القياسية (ج)", font=BOLD)
+    put(ws, 16, 3, "النقدية المتبقية لليوم التالي الجاهزة (ج)", font=BOLD)
     put(ws, 17, 3, STANDARD_FLOAT, YELLOW, MONEY, align=CENTER)
-    put(ws, 17, 4, "الايداع المقترح = المعدود ناقص عهدة الغد")
+    put(ws, 17, 4, "الإيداع المقترح = المعدود ناقص النقدية المتبقية لليوم التالي")
     put(ws, 18, 3, "حد تراكم النقدية قبل التحويل (ج)", font=BOLD)
     # value below seed dates area to avoid overlap in column C rows 19-21 labels in A/B only
     put(ws, 22, 3, DROP_THRESHOLD, YELLOW, MONEY, align=CENTER)
-    put(ws, 22, 4, "تنبيه مراجعة التحويل للبنك او الخزنة الرئيسية")
-    put(ws, 19, 1, "فترة البذرة SAMPLE", font=BOLD)
-    put(ws, 20, 1, "من", font=BOLD); put(ws, 20, 2, date(2026, 12, 21), YELLOW, "yyyy-mm-dd")
-    put(ws, 21, 1, "إلى", font=BOLD); put(ws, 21, 2, date(2026, 12, 23), YELLOW, "yyyy-mm-dd")
+    put(ws, 22, 4, "تنبيه مراجعة التحويل للبنك أو الخزنة الرئيسية")
+    put(ws, 19, 1, "فترة بيانات SAMPLE", font=BOLD)
+    put(ws, 20, 1, "من", font=BOLD); put(ws, 20, 2, date(2026, 12, 21), YELLOW, "dd/mm/yyyy")
+    put(ws, 21, 1, "إلى", font=BOLD); put(ws, 21, 2, date(2026, 12, 23), YELLOW, "dd/mm/yyyy")
 
     # ---------- 3) إغلاقات يومية ----------
     ws = wb.create_sheet("إغلاقات يومية")
@@ -220,12 +220,12 @@ def build():
                   "المعدود من عد الفئات · الفرق = المعدود − المتوقع", font=BOLD)
     headers = ["رمز الفرع", "اليوم", "أمين الخزينة", "افتتاحي", "مقبوضات", "مدفوعات",
                "تحويلات صادرة", "متوقع", "معدود", "الفرق", "الحالة", "قائمة الإغلاق", "ملحوظة", "المشرف", "المستلم", "سبب الفرق", "ملحوظة التسليم",
-               "الوردية", "الدرج", "عهدة الغد", "ايداع مقترح", "كيس الايداع", "المراجع الثاني", "اعادة العد", "فرق اعادة العد", "تصنيف الفرق", "مسؤول المتابعة", "حالة المتابعة"]
+               "الوردية", "الدرج", "النقدية المتبقية لليوم التالي", "الإيداع المقترح", "كيس الإيداع", "المراجع الثاني", "إعادة العد", "فرق إعادة العد", "تصنيف الفرق", "مسؤول المتابعة", "حالة المتابعة"]
     header_row(ws, 3, headers)
     for r in range(CLOSE_FIRST, CLOSE_LAST + 1):
         seed = ROWS[r - CLOSE_FIRST] if r - CLOSE_FIRST < len(ROWS) else None
         put(ws, r, 1, seed[0] if seed else None, YELLOW, align=CENTER)
-        put(ws, r, 2, seed[1] if seed else None, YELLOW, "yyyy-mm-dd", align=CENTER)
+        put(ws, r, 2, seed[1] if seed else None, YELLOW, "dd/mm/yyyy", align=CENTER)
         put(ws, r, 3, CUSTODIANS[seed[0]] if seed else None, YELLOW)
         put(ws, r, 4, seed[2] if seed else None, YELLOW, MONEY)
         # SUMIFS over transactions by branch+date+type
@@ -288,10 +288,10 @@ def build():
     setup(ws, "حركات الخزينة — مقبوضات / مدفوعات / تحويلات صادرة",
           [13, 12, 17, 30, 15, 16, 24, 18, 18, 26, 16], landscape=True)
     put(ws, 2, 1, "سجل كل حركة نقدية بفرعها ويومها؛ الإغلاق يجمعها تلقائيًا بـ SUMIFS.", font=BOLD)
-    header_row(ws, 3, ["اليوم", "رمز الفرع", "النوع", "الفئة", "المبلغ (ج)", "المرجع", "ملحوظة", "مرجع المستند", "المعتمد", "حالة ظهور التحويل", "كيس الايداع"])
+    header_row(ws, 3, ["اليوم", "رمز الفرع", "النوع", "الفئة", "المبلغ (ج)", "المرجع", "ملحوظة", "مرجع المستند", "المعتمد", "حالة ظهور التحويل", "كيس الإيداع"])
     for r in range(TXN_FIRST, TXN_LAST + 1):
         seed = TXNS[r - TXN_FIRST] if r - TXN_FIRST < len(TXNS) else None
-        put(ws, r, 1, seed[0] if seed else None, YELLOW, "yyyy-mm-dd", align=CENTER)
+        put(ws, r, 1, seed[0] if seed else None, YELLOW, "dd/mm/yyyy", align=CENTER)
         put(ws, r, 2, seed[1] if seed else None, YELLOW, align=CENTER)
         put(ws, r, 3, seed[2] if seed else None, YELLOW, align=CENTER)
         put(ws, r, 4, seed[3] if seed else None, YELLOW)
@@ -301,7 +301,7 @@ def build():
         put(ws, r, 8, f"{seed[5]}-EV" if seed else None, YELLOW, align=CENTER)
         put(ws, r, 9, "مشرف — SAMPLE" if seed else None, YELLOW)
         is_transfer = seed and seed[2] == "تحويلات صادرة"
-        put(ws, r, 10, ("في الطريق" if seed[0] >= date(2026,12,23) else "ظهر في البنك او الخزنة الرئيسية") if is_transfer else None, YELLOW)
+        put(ws, r, 10, ("في الطريق" if seed[0] >= date(2026,12,23) else "ظهر في البنك أو الخزنة الرئيسية") if is_transfer else None, YELLOW)
         put(ws, r, 11, f"BAG-S{(r-TXN_FIRST)//5+1}" if is_transfer else None, YELLOW, align=CENTER)
     dv = DataValidation(type="list", formula1='"B1,B2,B3"', allow_blank=True)
     ws.add_data_validation(dv); dv.add(f"B{TXN_FIRST}:B{TXN_LAST}")
@@ -324,7 +324,7 @@ def build():
     for r in range(DEN_FIRST, DEN_LAST + 1):
         seed = denom_rows[r - DEN_FIRST] if r - DEN_FIRST < len(denom_rows) else None
         put(ws, r, 1, seed[0] if seed else None, YELLOW, align=CENTER)
-        put(ws, r, 2, seed[1] if seed else None, YELLOW, "yyyy-mm-dd", align=CENTER)
+        put(ws, r, 2, seed[1] if seed else None, YELLOW, "dd/mm/yyyy", align=CENTER)
         put(ws, r, 3, seed[2] if seed else None, YELLOW, MONEY, align=CENTER)
         put(ws, r, 4, seed[3] if seed else None, YELLOW, '#,##0', align=CENTER)
         put(ws, r, 5, f'=IF($A{r}="","",C{r}*D{r})', BLUE, MONEY)
@@ -347,7 +347,7 @@ def build():
     for r in range(CHK_FIRST, CHK_LAST + 1):
         seed = chk_rows[r - CHK_FIRST] if r - CHK_FIRST < len(chk_rows) else None
         put(ws, r, 1, seed[0] if seed else None, YELLOW, align=CENTER)
-        put(ws, r, 2, seed[1] if seed else None, YELLOW, "yyyy-mm-dd", align=CENTER)
+        put(ws, r, 2, seed[1] if seed else None, YELLOW, "dd/mm/yyyy", align=CENTER)
         put(ws, r, 3, seed[2] if seed else None, YELLOW)
         put(ws, r, 4, seed[3] if seed else None, YELLOW, align=CENTER)
         put(ws, r, 5, "SAMPLE" if seed else None, YELLOW)
@@ -362,14 +362,14 @@ def build():
 
     # ---------- 7) التسليم والتوقيعات ----------
     ws = wb.create_sheet("التسليم والتوقيعات")
-    setup(ws, "محضر التسليم والتوقيعات — امين ومشرف ومستلم",
+    setup(ws, "محضر التسليم والتوقيعات — أمين ومشرف ومستلم",
           [12, 13, 24, 20, 20, 15, 15, 13, 24, 24, 18, 18, 18], landscape=True)
-    put(ws, 2, 1, "يطبع ويوقع بعد عد الفئات واكمال قائمة الاغلاق واعتماد اي فرق.", font=BOLD)
-    header_row(ws, 3, ["رمز الفرع", "اليوم", "امين الخزينة", "المشرف", "المستلم", "متوقع", "معدود", "الفرق", "سبب الفرق", "ملحوظة التسليم", "توقيع الامين", "توقيع المشرف", "توقيع المستلم"])
+    put(ws, 2, 1, "يطبع ويوقع بعد عد الفئات واكمال قائمة الإغلاق واعتماد أي فرق.", font=BOLD)
+    header_row(ws, 3, ["رمز الفرع", "اليوم", "أمين الخزينة", "المشرف", "المستلم", "متوقع", "معدود", "الفرق", "سبب الفرق", "ملحوظة التسليم", "توقيع الأمين", "توقيع المشرف", "توقيع المستلم"])
     for r in range(CLOSE_FIRST, CLOSE_LAST + 1):
         src = f"'إغلاقات يومية'!"
         put(ws, r, 1, f'=IF({src}A{r}="","",{src}A{r})', BLUE, align=CENTER)
-        put(ws, r, 2, f'=IF({src}A{r}="","",{src}B{r})', BLUE, "yyyy-mm-dd", align=CENTER)
+        put(ws, r, 2, f'=IF({src}A{r}="","",{src}B{r})', BLUE, "dd/mm/yyyy", align=CENTER)
         for col, scol in [(3,"C"),(4,"N"),(5,"O"),(9,"P"),(10,"Q")]:
             put(ws, r, col, f'=IF({src}A{r}="","",{src}{scol}{r})', BLUE)
         for col, scol in [(6,"H"),(7,"I"),(8,"J")]:
@@ -377,15 +377,15 @@ def build():
         for col in (11,12,13):
             put(ws, r, col, None, YELLOW)
 
-    # ---------- متابعة الفرق والايداع ----------
-    ws = wb.create_sheet("متابعة الفرق والايداع")
-    setup(ws, "متابعة الفرق والايداع — حد السماح لا يلغي الفرق", [12,13,24,14,16,18,20,16,14,16,18], landscape=True)
-    put(ws, 2, 1, "خارج السماح = القيمة المطلقة للفرق اكبر من حد الاعدادات. الايداع المقترح من شيت الاغلاقات.", font=BOLD)
-    header_row(ws, 3, ["رمز الفرع","اليوم","امين الخزينة","الفرق","داخل السماح؟","تصنيف الفرق","مسؤول المتابعة","حالة المتابعة","عهدة الغد","ايداع مقترح","كيس الايداع"])
+    # ---------- متابعة الفرق والإيداع ----------
+    ws = wb.create_sheet("متابعة الفرق والإيداع")
+    setup(ws, "متابعة الفرق والإيداع — الحد المسموح به لا يلغي الفرق", [12,13,24,14,16,18,20,16,14,16,18], landscape=True)
+    put(ws, 2, 1, "خارج الحد المسموح به = قيمة الفرق من دون إشارة أكبر من حد الإعدادات. الإيداع المقترح من ورقة الإغلاقات.", font=BOLD)
+    header_row(ws, 3, ["رمز الفرع","اليوم","أمين الخزينة","الفرق","داخل الحد المسموح به؟","تصنيف الفرق","مسؤول المتابعة","حالة المتابعة","النقدية المتبقية لليوم التالي","الإيداع المقترح","كيس الإيداع"])
     for r in range(CLOSE_FIRST, CLOSE_LAST+1):
         src = "'إغلاقات يومية'!"
         put(ws,r,1,f'=IF({src}A{r}="","",{src}A{r})',BLUE,align=CENTER)
-        put(ws,r,2,f'=IF({src}A{r}="","",{src}B{r})',BLUE,"yyyy-mm-dd",align=CENTER)
+        put(ws,r,2,f'=IF({src}A{r}="","",{src}B{r})',BLUE,"dd/mm/yyyy",align=CENTER)
         put(ws,r,3,f'=IF({src}A{r}="","",{src}C{r})',BLUE)
         put(ws,r,4,f'=IF({src}A{r}="","",{src}J{r})',BLUE,MONEY,BOLD)
         put(ws,r,5,f'=IF({src}A{r}="","",IF(ABS(D{r})<=\'إعدادات وفروع\'!$C$15,"نعم","لا — متابعة"))',BLUE,align=CENTER)
@@ -395,22 +395,22 @@ def build():
         put(ws,r,10,f'=IF({src}A{r}="","",{src}U{r})',BLUE,MONEY,BOLD)
     put(ws, CLOSE_LAST+3, 1, "تحويلات لم يثبت ظهورها", font=BOLD)
     put(ws, CLOSE_LAST+4, 1, "عددها", font=BOLD)
-    put(ws, CLOSE_LAST+4, 2, f'=COUNTIFS(\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"في الطريق")+COUNTIFS(\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"متاخر يحتاج متابعة")', BLUE, '#,##0', BOLD, CENTER)
+    put(ws, CLOSE_LAST+4, 2, f'=COUNTIFS(\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"في الطريق")+COUNTIFS(\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"متأخر يحتاج متابعة")', BLUE, '#,##0', BOLD, CENTER)
     put(ws, CLOSE_LAST+5, 1, "قيمتها", font=BOLD)
-    put(ws, CLOSE_LAST+5, 2, f'=SUMIFS(\'حركات الخزينة\'!E{TXN_FIRST}:E{TXN_LAST},\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"في الطريق")+SUMIFS(\'حركات الخزينة\'!E{TXN_FIRST}:E{TXN_LAST},\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"متاخر يحتاج متابعة")', BLUE, MONEY, BOLD, CENTER)
+    put(ws, CLOSE_LAST+5, 2, f'=SUMIFS(\'حركات الخزينة\'!E{TXN_FIRST}:E{TXN_LAST},\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"في الطريق")+SUMIFS(\'حركات الخزينة\'!E{TXN_FIRST}:E{TXN_LAST},\'حركات الخزينة\'!C{TXN_FIRST}:C{TXN_LAST},"تحويلات صادرة",\'حركات الخزينة\'!J{TXN_FIRST}:J{TXN_LAST},"متأخر يحتاج متابعة")', BLUE, MONEY, BOLD, CENTER)
 
     # ---------- سندات العهدة (قبل العهدة لحساب SUMIFS) ----------
     ws = wb.create_sheet("سندات العهدة")
     setup(ws, "سندات صرف العهدة النثرية — المستعاض لا يحسب ثانية", [13,12,16,24,20,14,12,20,16,14], landscape=True)
-    put(ws, 2, 1, "كل سند برقم لا يتكرر داخل نفس العهدة، مع ايصال ومعتمد وحالة.", font=BOLD)
+    put(ws, 2, 1, "كل سند برقم لا يتكرر داخل نفس العهدة، مع إيصال ومعتمد وحالة.", font=BOLD)
     header_row(ws, 3, ["اليوم","رمز العهدة","رقم السند","المستلم","فئة المصروف","المبلغ (ج)","ايصال؟","المعتمد","الحالة","تاريخ الاستعاضة"])
     for r in range(VOUCHER_FIRST, VOUCHER_LAST+1):
         seed = PETTY_VOUCHERS[r-VOUCHER_FIRST] if r-VOUCHER_FIRST < len(PETTY_VOUCHERS) else None
         vals = list(seed) if seed else [None]*10
-        put(ws,r,1,vals[0],YELLOW,"yyyy-mm-dd",align=CENTER); put(ws,r,2,vals[1],YELLOW,align=CENTER)
+        put(ws,r,1,vals[0],YELLOW,"dd/mm/yyyy",align=CENTER); put(ws,r,2,vals[1],YELLOW,align=CENTER)
         put(ws,r,3,vals[2],YELLOW,align=CENTER); put(ws,r,4,vals[3],YELLOW); put(ws,r,5,vals[4],YELLOW)
         put(ws,r,6,vals[5],YELLOW,MONEY); put(ws,r,7,vals[6],YELLOW,align=CENTER); put(ws,r,8,vals[7],YELLOW)
-        put(ws,r,9,vals[8],YELLOW,align=CENTER); put(ws,r,10,vals[9],YELLOW,"yyyy-mm-dd",align=CENTER)
+        put(ws,r,9,vals[8],YELLOW,align=CENTER); put(ws,r,10,vals[9],YELLOW,"dd/mm/yyyy",align=CENTER)
     for formula, rng in [('"نعم,لا"',f"G{VOUCHER_FIRST}:G{VOUCHER_LAST}"),('"مفتوح,مستعاض"',f"I{VOUCHER_FIRST}:I{VOUCHER_LAST}")]:
         dv=DataValidation(type="list",formula1=formula,allow_blank=True);ws.add_data_validation(dv);dv.add(rng)
 
@@ -418,7 +418,7 @@ def build():
     ws = wb.create_sheet("العهدة النثرية")
     setup(ws, "عهدة المصروفات النثرية الثابتة — معدود + سندات مفتوحة = المبلغ الثابت", [12,12,34,24,15,15,16,15,14,16,14,14,14], landscape=True)
     put(ws, 2, 1, "المتوقع = المبلغ الثابت ناقص السندات المفتوحة · الفرق = المعدود ناقص المتوقع · الاستعاضة = المبلغ الثابت ناقص المعدود", font=BOLD)
-    header_row(ws, 3, ["رمز العهدة","رمز الفرع","اسم العهدة","امين العهدة","المبلغ الثابت","معدود","سندات مفتوحة","متوقع","الفرق","الاستعاضة","حد الصرف","بلا ايصال","فوق الحد"])
+    header_row(ws, 3, ["رمز العهدة","رمز الفرع","اسم العهدة","أمين العهدة","المبلغ الثابت","معدود","سندات مفتوحة","متوقع","الفرق","الاستعاضة","حد الصرف","بلا إيصال","فوق الحد"])
     for r in range(FUND_FIRST, FUND_LAST+1):
         seed = PETTY_FUNDS[r-FUND_FIRST] if r-FUND_FIRST < len(PETTY_FUNDS) else None
         put(ws,r,1,seed[0] if seed else None,YELLOW,align=CENTER); put(ws,r,2,seed[1] if seed else None,YELLOW,align=CENTER)
@@ -434,7 +434,7 @@ def build():
 
     # ---------- 8) لوحة وفحوصات ----------
     ws = wb.create_sheet("لوحة وفحوصات")
-    setup(ws, "لوحة المؤشرات والفحوصات الصفرية (SAMPLE)", [52, 20, 20, 34], landscape=True)
+    setup(ws, "لوحة المؤشرات وفحوصات الفرق الصفري (SAMPLE)", [52, 20, 20, 34], landscape=True)
     C = f"'إغلاقات يومية'!"
     T = f"'حركات الخزينة'!"
     kpis = [
@@ -445,11 +445,11 @@ def build():
         ("مجموع المتوقع في الخزنات", f"=SUM({C}H{CLOSE_FIRST}:H{CLOSE_LAST})", MONEY),
         ("مجموع المعدود فعليًا", f"=SUM({C}I{CLOSE_FIRST}:I{CLOSE_LAST})", MONEY),
         ("صافي الفروق (معدود − متوقع)", f"=SUM({C}J{CLOSE_FIRST}:J{CLOSE_LAST})", MONEY),
-        ("إغلاقات مطابقة تمامًا", f'=COUNTIFS({C}K{CLOSE_FIRST}:K{CLOSE_LAST},"مطابق ✓")', '#,##0'),
+        ("إغلاقات مطابقة تماما", f'=COUNTIFS({C}K{CLOSE_FIRST}:K{CLOSE_LAST},"مطابق ✓")', '#,##0'),
         ("إغلاقات بعجز", f'=COUNTIFS({C}K{CLOSE_FIRST}:K{CLOSE_LAST},"عجز")', '#,##0'),
         ("إغلاقات بفائض", f'=COUNTIFS({C}K{CLOSE_FIRST}:K{CLOSE_LAST},"فائض")', '#,##0'),
-        ("فروق خارج حد السماح", f'=COUNTIFS({C}J{CLOSE_FIRST}:J{CLOSE_LAST},">"&\'إعدادات وفروع\'!$C$15)+COUNTIFS({C}J{CLOSE_FIRST}:J{CLOSE_LAST},"<"&-\'إعدادات وفروع\'!$C$15)', '#,##0'),
-        ("ايداع مقترح بعد عهدة الغد", f"=SUM({C}U{CLOSE_FIRST}:U{CLOSE_LAST})", MONEY),
+        ("فروق خارج الحد المسموح به", f'=COUNTIFS({C}J{CLOSE_FIRST}:J{CLOSE_LAST},">"&\'إعدادات وفروع\'!$C$15)+COUNTIFS({C}J{CLOSE_FIRST}:J{CLOSE_LAST},"<"&-\'إعدادات وفروع\'!$C$15)', '#,##0'),
+        ("الإيداع المقترح بعد النقدية المتبقية لليوم التالي", f"=SUM({C}U{CLOSE_FIRST}:U{CLOSE_LAST})", MONEY),
         ("استعاضة عهد نثرية مطلوبة", f"=SUM('العهدة النثرية'!J{FUND_FIRST}:J{FUND_LAST})", MONEY),
         ("بنود قائمة إغلاق مكتملة",
          f'=COUNTIFS(\'قائمة الإغلاق\'!D{CHK_FIRST}:D{CHK_LAST},"نعم")&" / "&COUNTA(\'قائمة الإغلاق\'!C{CHK_FIRST}:C{CHK_LAST})', None),
@@ -475,7 +475,7 @@ def build():
         r += 1
     # zero checks
     r += 1
-    put(ws, r, 1, "فحوصات صفرية — يجب أن تظهر 0.00 دائمًا", font=BOLD); r += 1
+    put(ws, r, 1, "فحوصات الفرق الصفري — يجب أن تظهر 0.00 دائما", font=BOLD); r += 1
     first_date = f"'إعدادات وفروع'!B20"
     last_date = f"'إعدادات وفروع'!B21"
     checks = [
@@ -511,28 +511,28 @@ def build():
     for label, formula in checks:
         put(ws, r, 1, label)
         put(ws, r, 2, formula, BLUE, MONEY, BOLD, CENTER)
-        put(ws, r, 3, f'=IF(ROUND(B{r},2)=0,"0.00 ✓","راجع")', BLUE, None, BOLD, CENTER)
+        put(ws, r, 3, f'=IF(ROUND(B{r},2)=0,"0.00 ✓","لا يساوي صفرا")', BLUE, None, BOLD, CENTER)
         r += 1
-    put(ws, r + 1, 1, "تنبيه: أي عجز أو فائض يُفسَر ويُعتمد من المشرف قبل أي قيد تسوية.", font=BOLD)
+    put(ws, r + 1, 1, "تنبيه: أي عجز أو فائض يفسر ويعتمد من المشرف قبل أي قيد تسوية.", font=BOLD)
 
     wb.move_sheet("سندات العهدة", offset=1)
-    # ---------- الرئيسية اولا والدليل اخيرا ----------
+    # ---------- الرئيسية أولا والدليل أخيرا ----------
     home = wb.create_sheet("الرئيسية", 0)
-    setup(home, "SafeDay — الرئيسية — الاصدار 3", [34, 72])
+    setup(home, "SafeDay — الرئيسية — الإصدار 3", [34, 72])
     put(home, 3, 1, "ابدأ من هنا", font=BOLD)
-    put(home, 3, 2, "مصنف SAMPLE للتجربة. الاصفر ادخال والازرق معادلة. لا تكتب فوق الازرق.")
+    put(home, 3, 2, "ملف Excel SAMPLE للتجربة. الأصفر إدخال والأزرق معادلة. لا تكتب فوق الأزرق.")
     links = [
-        ("إعدادات وفروع", "الفروع وحد السماح وعهدة الغد وحد تراكم النقدية"),
-        ("إغلاقات يومية", "فرع في يوم: متوقع ومعدود وفرق وعهدة غد وايداع مقترح ومراجع ثان"),
+        ("إعدادات وفروع", "الفروع والحد المسموح به والنقدية المتبقية لليوم التالي وحد تراكم النقدية"),
+        ("إغلاقات يومية", "فرع في يوم: متوقع ومعدود وفرق ونقدية متبقية لليوم التالي وإيداع مقترح ومراجع ثان"),
         ("حركات الخزينة", "مقبوضات ومدفوعات وتحويلات بمستند ومعتمد وحالة ظهور"),
-        ("عد الفئات", "عد فئات النقدية فئة فئة"),
-        ("قائمة الإغلاق", "بنود الاغلاق اليومي"),
-        ("التسليم والتوقيعات", "محضر تسليم الامين والمشرف والمستلم"),
-        ("متابعة الفرق والايداع", "فروق خارج السماح ومسؤول المتابعة وتحويلات لم يثبت ظهورها"),
+        ("عد الفئات", "عد فئات النقدية فئة بعد فئة"),
+        ("قائمة الإغلاق", "بنود الإغلاق اليومي"),
+        ("التسليم والتوقيعات", "محضر تسليم الأمين والمشرف والمستلم"),
+        ("متابعة الفرق والإيداع", "فروق خارج الحد المسموح به ومسؤول المتابعة وتحويلات لم يثبت ظهورها"),
         ("العهدة النثرية", "مبلغ ثابت ومعدود وسندات مفتوحة وفرق واستعاضة"),
-        ("سندات العهدة", "سندات الصرف بالايصال والمعتمد والحالة"),
-        ("لوحة وفحوصات", "مؤشرات وفحوصات صفرية"),
-        ("دليل الاستخدام", "شرح العمل اليومي والنطاق الصادق — اخر شيت"),
+        ("سندات العهدة", "سندات الصرف بالإيصال والمعتمد والحالة"),
+        ("لوحة وفحوصات", "مؤشرات وفحوصات الفرق الصفري"),
+        ("دليل الاستخدام", "شرح العمل اليومي والنطاق الصادق — آخر ورقة"),
     ]
     r = 5
     for name, desc in links:

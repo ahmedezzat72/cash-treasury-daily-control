@@ -70,15 +70,15 @@ check("closing equation stated",
 check("denominations 200..0.5", "DENOMS = [200,100,50,20,10,5,1,0.5]" in html)
 check("zero checks function", "function zeroChecks()" in html)
 check("SAMPLE honesty in web", "SAMPLE" in html and "بمساعدة أدوات ذكاء اصطناعي" in html)
-check("v2 empty start + optional SAMPLE", "emptyState" in html and "بداية فارغة" in html and "تحميل بيانات SAMPLE" in html)
-check("v2 wipe double confirm type مسح", 'typed!=="مسح"' in html and "اعادة تهيئة / مسح كل البيانات" in html)
-check("v2 import preview numbered errors", "importPreview" in html and "اخطاء مرقمة بالصف" in html and "rowsFromXlsx" in html)
+check("v2 empty start + optional SAMPLE", "emptyState" in html and "بداية من دون بيانات" in html and "استخدام بيانات SAMPLE التجريبية" in html)
+check("v2 wipe double confirm type مسح", 'typed!=="مسح"' in html and "إعادة تهيئة / مسح كل البيانات" in html)
+check("v2 import preview numbered errors", "importPreview" in html and "أخطاء مرقمة برقم الصف" in html and "rowsFromXlsx" in html)
 check("v2 formatted Excel local no CDN", "buildExcelXml" in html and "exportSheets" in html and "exceljs" not in html.lower())
 check("v2 JSON backup restore validated", "makeBackup" in html and "restoreBackup" in html)
 check("v2 handover signatures notes", "renderHandover" in html and "cSupervisor" in html and "cReceiver" in html and "cVarianceNote" in html)
 check("v2 month lock documented unlock", "lockedMonths" in html and "سبب فتح القفل" in html and "guardLocked" in html)
 check("v2 validation", "validateClosingData" in html and "validateTxnData" in html and "validDate" in html)
-check("v3 blind count verifier recount", all(x in html for x in ["blindRevealed","cVerifier","cRecount","اظهار المتوقع والفرق بعد تثبيت العد الاعمى"]))
+check("v3 blind count verifier recount", all(x in html for x in ["blindRevealed","cVerifier","cRecount","إظهار المبلغ المتوقع والفرق بعد تثبيت العد"]))
 check("v3 tolerance follow deposit", all(x in html for x in ["settingsOf","investigate","depositToBank","depositRows","custodianStats","followOwner"]))
 check("v3 petty imprest", all(x in html for x in ["pettyCalc","pettyFunds","pettyVouchers","replenish-pf","perPayoutLimit"]))
 check("v3 dark tabular focus 44", 'data-theme="dark"' in html and "safeday-theme" in html and ":focus-visible" in html and "tabular-nums" in html)
@@ -146,6 +146,30 @@ try{restoreBackup({app:'other',state:bak.state});console.log('foreign','accepted
 // export sheets
 console.log('sheets',exportSheets().map(x=>x.name).join('|'));
 console.log('excelxml',buildExcelXml(exportSheets()).includes('العهدة النثرية'));
+// dates + own Excel round-trip into empty state preserves totals
+console.log('fmtdate',fmtDate('2026-12-21'),fmtMonth('2026-12'),
+  excelDateToISO('21/12/2026'),excelDateToISO('2026-12-21'),
+  excelDateToISO('46377'),excelDateToISO('٢١/١٢/٢٠٢٦'));
+state=seed();
+const rtXml=buildExcelXml(exportSheets());
+console.log('xmltypes',rtXml.includes('ss:Type="DateTime"'),rtXml.includes('dd/mm/yyyy'),
+  rtXml.includes('ss:Type="Number"'),rtXml.includes('بيانات للاستيراد'));
+const rtRows=rowsFromSpreadsheetML(rtXml);
+state=emptyState();
+const rtPrev=importPreview(rtRows);
+Object.assign(state.branches,rtPrev.newBranches);
+rtPrev.accepted.forEach(x=>{if(x.kind==='closing')state.closings.push(x.data);
+ else if(x.kind==='petty_fund')state.pettyFunds.push(x.data);
+ else if(x.kind==='petty_voucher')state.pettyVouchers.push(x.data);
+ else state.txns.push(x.data);});
+const rtCs=state.closings.map(closingCalc);
+console.log('roundtrip',rtPrev.accepted.length,rtPrev.rejected.length,
+  state.closings.length,state.txns.length,state.pettyFunds.length,state.pettyVouchers.length,
+  state.txns.filter(x=>x.type==='مقبوضات').reduce((a,x)=>a+x.amount,0),
+  state.txns.filter(x=>x.type==='مدفوعات').reduce((a,x)=>a+x.amount,0),
+  state.txns.filter(x=>x.type==='تحويلات صادرة').reduce((a,x)=>a+x.amount,0),
+  rtCs.reduce((a,k)=>a+k.diff,0),rtCs.reduce((a,k)=>a+k.done,0),
+  Object.values(state.branches).join('|'));
 `;
 eval(src+body);
 """
@@ -158,6 +182,13 @@ eval(src+body);
                   "depositsPending 3 46000","mig 3 0 25 1000 true","import 2 1 4",
                   "backup 3 2","foreign rejected","excelxml true"]:
         check(f"node logic {token}",token in out,out)
+    check("node dates DD/MM/YYYY + import formats",
+          "fmtdate 21/12/2026 12/2026 2026-12-21 2026-12-21 2026-12-21 2026-12-21" in out, out)
+    check("node Excel real date/number cells + import sheet",
+          "xmltypes true true true true" in out, out)
+    check("node own Excel export re-imports, totals preserved",
+          "roundtrip 63 0 9 45 2 7 183250 48850 147000 0 43" in out
+          and "فرع النيل — SAMPLE" in out, out)
     check("node zero checks all zero","zero 0,0,0,0,0,0,0,0,0,0" in out,out)
 
 # ---------- seed math (single source: build_workbook.py) ----------
@@ -207,19 +238,20 @@ for token in ["15200,9300", "12550,7700", "2026-12-21", "2026-12-23"]:
 
 # ---------- CSV ----------
 print("== csv ==")
-with open(ROOT / "sample-data.csv", encoding="utf-8") as f:
+with open(ROOT / "sample-data.csv", encoding="utf-8-sig") as f:
     rows = list(csv.DictReader(f))
-check("csv header for web import",
-      list(rows[0].keys()) == ["id", "date", "branch", "type", "category",
-                               "amount", "reference", "note"])
+check("csv Arabic headers + DD/MM/YYYY dates for web import",
+      list(rows[0].keys())[:6] == ["نوع السجل", "التاريخ", "الفرع",
+                                   "نوع الحركة", "الفئة", "المبلغ"]
+      and all(re.fullmatch(r"\d\d/\d\d/\d\d\d\d", r["التاريخ"]) for r in rows))
 check("csv 45 rows", len(rows) == 45)
 csv_totals = defaultdict(float)
 for r in rows:
-    csv_totals[r["type"]] += float(r["amount"])
+    csv_totals[r["نوع الحركة"]] += float(r["المبلغ"])
 check("csv totals match seed",
       approx(csv_totals["مقبوضات"], 183250) and approx(csv_totals["مدفوعات"], 48850)
       and approx(csv_totals["تحويلات صادرة"], 147000))
-check("csv all SAMPLE", all(r["note"] == "SAMPLE" for r in rows))
+check("csv all SAMPLE", all("SAMPLE" in r["الفئة"] for r in rows))
 
 # ---------- preview / readme ----------
 print("== preview & readme ==")
@@ -241,7 +273,7 @@ print("== workbook ==")
 from openpyxl import load_workbook
 wb = load_workbook(ROOT / "cash-treasury-daily-control.xlsx")
 expected_sheets = ["الرئيسية", "إعدادات وفروع", "إغلاقات يومية", "حركات الخزينة",
-                   "عد الفئات", "قائمة الإغلاق", "التسليم والتوقيعات", "متابعة الفرق والايداع",
+                   "عد الفئات", "قائمة الإغلاق", "التسليم والتوقيعات", "متابعة الفرق والإيداع",
                    "العهدة النثرية", "سندات العهدة", "لوحة وفحوصات", "دليل الاستخدام"]
 check("12 Arabic sheets Home first guide last", wb.sheetnames == expected_sheets, str(wb.sheetnames))
 check("home links to sheets", wb["الرئيسية"]["A5"].hyperlink is not None)
@@ -311,11 +343,11 @@ if soffice:
             check("recalc KPI transfers 147,000",
                   approx(labels.get("إجمالي التحويلات الصادرة"), 147000))
             check("recalc exact/shortage/surplus 5/2/2",
-                  approx(labels.get("إغلاقات مطابقة تمامًا"), 5)
+                  approx(labels.get("إغلاقات مطابقة تماما"), 5)
                   and approx(labels.get("إغلاقات بعجز"), 2)
                   and approx(labels.get("إغلاقات بفائض"), 2))
-            check("recalc outside tolerance 4", approx(labels.get("فروق خارج حد السماح"),4),str(labels.get("فروق خارج حد السماح")))
-            check("recalc proposed deposit 54,800", approx(labels.get("ايداع مقترح بعد عهدة الغد"),54800),str(labels.get("ايداع مقترح بعد عهدة الغد")))
+            check("recalc outside tolerance 4", approx(labels.get("فروق خارج الحد المسموح به"),4),str(labels.get("فروق خارج الحد المسموح به")))
+            check("recalc proposed deposit 54,800", approx(labels.get("الإيداع المقترح بعد النقدية المتبقية لليوم التالي"),54800),str(labels.get("الإيداع المقترح بعد النقدية المتبقية لليوم التالي")))
             check("recalc petty replenishment 3,965", approx(labels.get("استعاضة عهد نثرية مطلوبة"),3965),str(labels.get("استعاضة عهد نثرية مطلوبة")))
             pf=wb2["العهدة النثرية"]
             check("recalc petty diffs 0 / -25", approx(pf["I4"].value,0) and approx(pf["I5"].value,-25),str((pf["I4"].value,pf["I5"].value)))

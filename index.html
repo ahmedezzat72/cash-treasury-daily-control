@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SafeDay — رقابة الخزينة اليومية للفروع | الاصدار 3 للاستخدام الحقيقي</title>
-<meta name="description" content="نظام رقابة خزينة يومية للفروع: عد اعمى ومراجعة ثانية، حد سماح ومتابعة فروق وايداعات، عهدة مصروفات نثرية بسندات واستعاضة، عجز وفائض وفحوصات صفرية. بداية فارغة وبيانات SAMPLE اختيارية.">
+<title>SafeDay — رقابة الخزينة اليومية للفروع | الإصدار 3 للاستخدام الحقيقي</title>
+<meta name="description" content="نظام رقابة خزينة يومية للفروع: عد من دون رؤية المتوقع ومراجعة ثانية، حد مسموح به ومتابعة فروق وإيداعات، عهدة مصروفات نثرية بسندات واستعاضة، عجز وفائض وفحوصات الفرق الصفري. يبدأ فارغا وبيانات SAMPLE تجريبية اختيارية.">
 <style>
 :root{
   --ink:#10231c; --emerald:#064e3b; --emerald2:#0a6b50; --deep:#04231b;
@@ -121,6 +121,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .table-scroll{overflow:visible} table{min-width:0;font-size:11px}
   th{background:#eee;color:#000}
 }
+/* وضوح القراءة والتباين والمسافات */
+body{font-size:16px;line-height:1.75}
+.small,small,.muted{font-size:14px;line-height:1.8}
+button,.btn{white-space:normal;text-align:center;line-height:1.5;min-height:44px}
+input,select,textarea{font-size:16px;min-height:44px}
+table{font-size:15px}th,td{padding:10px 12px;vertical-align:top;overflow-wrap:break-word}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+h1,h2,h3{line-height:1.45;overflow-wrap:break-word}
+:focus-visible{outline:3px solid #b7791f;outline-offset:2px}
+@media (max-width:640px){body{font-size:15.5px}th,td{padding:8px 9px}button,.btn{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -128,10 +138,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div class="wrap">
     <div class="eyebrow">SAFEDAY · DAILY TREASURY CONTROL</div>
     <h1>🔐 خزنة اليوم — رقابة الخزينة اليومية للفروع</h1>
-    <p><span class="badge">الاصدار 3 — 2026-12-29 · استخدام حقيقي</span> <span class="badge" id="modeBadge">بداية فارغة</span></p>
-    <p>إغلاق يومي لكل فرع على حدة: رصيد افتتاحي، مقبوضات ومدفوعات، تحويلات للبنك أو الخزنة الرئيسية،
-       عد فئات النقدية عد اعمى قبل اظهار المتوقع، مراجعة ثانية وحد سماح ومتابعة للفرق والايداع، عهدة مصروفات نثرية ثابتة بسندات واستعاضة، وقائمة إغلاق وتسليم بتوقيعات وقفل شهر وفحوصات صفرية. ابدأ فارغا ببياناتك، او حمل SAMPLE الاختيارية للتجربة فقط.</p>
-    <div class="formula">الافتتاحي + المقبوضات − المدفوعات − التحويلات = المتوقع في الخزنة ← يُقارن بالمعدود فعليًا</div>
+    <p><span class="badge">الإصدار 3 — 29/12/2026 · استخدام حقيقي</span> <span class="badge" id="modeBadge">بداية من دون بيانات</span></p>
+    <p>إغلاق يومي لكل فرع على حدة: الرصيد الافتتاحي، والمقبوضات والمدفوعات، والتحويلات إلى البنك أو الخزنة الرئيسية،
+       وعد فئات النقدية من دون رؤية المبلغ المتوقع أولا، ثم مراجعة ثانية، وحد مسموح به للفرق ومتابعة للفرق والإيداع، وعهدة مصروفات نثرية ثابتة بسندات واستعاضة، وقائمة إغلاق وتسليم بالتوقيعات، وقفل للشهر وفحوصات الفرق الصفري. أدخل بياناتك بنفسك، أو جرب أولا ببيانات SAMPLE التجريبية الاختيارية. التواريخ بصيغة يوم/شهر/سنة.</p>
+    <div class="formula">الافتتاحي + المقبوضات − المدفوعات − التحويلات = المتوقع في الخزنة ← يقارن بالمعدود فعليا</div>
     <div class="hero-actions">
       <a class="btn gold" href="#closings">ابدأ من إغلاقات اليوم</a>
       <a class="btn ghost" style="color:#fdf8e7" href="https://ahmedezzat72.github.io/" target="_blank" rel="noopener">ملف Ahmed Ezzat Ahmed</a>
@@ -144,17 +154,17 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <main class="wrap">
 <nav class="toc" aria-label="أقسام النظام">
   <a href="#kpis">المؤشرات</a><a href="#closings">الإغلاقات اليومية</a><a href="#count">عد الفئات</a>
-  <a href="#checklist">قائمة الإغلاق</a><a href="#control">متابعة الفرق والايداع</a><a href="#petty">العهدة النثرية</a><a href="#txns">حركات الخزينة</a><a href="#checks">الفحوصات الصفرية</a><a href="#handover">التسليم والتوقيعات</a><a href="#data">البيانات</a><a href="#guide">دليل الاستخدام</a>
+  <a href="#checklist">قائمة الإغلاق</a><a href="#control">متابعة الفرق والإيداع</a><a href="#petty">العهدة النثرية</a><a href="#txns">حركات الخزينة</a><a href="#checks">فحوصات الفرق الصفري</a><a href="#handover">التسليم والتوقيعات</a><a href="#data">البيانات</a><a href="#guide">دليل الاستخدام</a>
 </nav>
 
 <section class="card" id="filters">
   <h2>🎛️ فلاتر الفرع واليوم</h2>
-  <p class="muted small">الفلاتر تحدث المؤشرات والرسوم والجداول معًا. الفحوصات الصفرية والتنبيهات تعمل دائمًا على كامل البيانات حتى لا يختفي عجز خلف فلتر.</p>
+  <p class="muted small">الفلاتر تحدث المؤشرات والرسوم والجداول معا. فحوصات الفرق الصفري والتنبيهات تعمل دائما على كامل البيانات حتى لا يختفي عجز خلف فلتر.</p>
   <div class="grid filters">
     <div><label for="fBranch">الفرع</label><select id="fBranch"><option value="">كل الفروع</option></select></div>
-    <div><label for="fDate">اليوم</label><select id="fDate"><option value="">كل الأيام</option></select></div>
+    <div><label for="fDate">اليوم (يوم/شهر/سنة)</label><select id="fDate"><option value="">كل الأيام</option></select></div>
     <div><label for="fStatus">حالة الإغلاق</label>
-      <select id="fStatus"><option value="">كل الحالات</option><option value="exact">مطابق تمامًا</option>
+      <select id="fStatus"><option value="">كل الحالات</option><option value="exact">مطابق تماما</option>
       <option value="shortage">عجز</option><option value="surplus">فائض</option><option value="incomplete">قائمة إغلاق ناقصة</option></select></div>
     <div><label for="fType">نوع الحركة</label>
       <select id="fType"><option value="">كل الأنواع</option><option>مقبوضات</option><option>مدفوعات</option><option>تحويلات صادرة</option></select></div>
@@ -184,10 +194,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <section class="card" id="closings">
   <h2>🧾 الإغلاقات اليومية للفروع</h2>
-  <p class="muted small">كل صف = فرع × يوم. اختر صفًا لعد فئاته ومراجعة قائمة إغلاقه بالأسفل. الفرق = المعدود − المتوقع (سالب = عجز، موجب = فائض).</p>
+  <p class="muted small">كل صف يمثل فرعا واحدا في يوم واحد. اختر صفا لعد فئات نقديته ومراجعة قائمة إغلاقه في الأسفل. الفرق = المعدود − المتوقع (سالب = عجز، موجب = فائض).</p>
   <div class="table-scroll"><table id="closingTable">
-    <thead><tr><th>الفرع</th><th>اليوم</th><th>أمين الخزينة</th><th>افتتاحي</th><th>مقبوضات</th><th>مدفوعات</th>
-    <th>تحويلات</th><th>متوقع</th><th>معدود</th><th>الفرق</th><th>الحالة</th><th>قائمة الإغلاق</th><th class="no-print">إجراءات</th></tr></thead>
+    <thead><tr><th>الفرع</th><th>اليوم</th><th>أمين الخزينة</th><th>الرصيد الافتتاحي</th><th>مقبوضات</th><th>مدفوعات</th>
+    <th>تحويلات</th><th>المتوقع في الخزنة</th><th>المعدود فعليا</th><th>الفرق</th><th>الحالة</th><th>قائمة الإغلاق</th><th class="no-print">إجراءات</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <form id="closingForm" class="no-print">
@@ -195,29 +205,29 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <input type="hidden" id="cId">
     <div class="grid form-grid">
       <div><label for="cBranch">الفرع</label><select id="cBranch" required></select></div>
-      <div><label for="cDate">اليوم</label><input id="cDate" type="date" required></div>
+      <div><label for="cDate">اليوم (يوم/شهر/سنة)</label><input id="cDate" type="date" required></div>
       <div><label for="cOpening">الرصيد الافتتاحي (ج)</label><input id="cOpening" type="number" min="0" step="0.5" required></div>
-      <div><label for="cCustodian">أمين الخزينة</label><input id="cCustodian" type="text" placeholder="اسم امين الخزينة" required></div>
+      <div><label for="cCustodian">أمين الخزينة</label><input id="cCustodian" type="text" placeholder="اسم أمين الخزينة" required></div>
       <div><label for="cSupervisor">المشرف المعتمد</label><input id="cSupervisor" type="text" placeholder="اسم المشرف"></div>
       <div><label for="cReceiver">المستلم التالي</label><input id="cReceiver" type="text" placeholder="اسم المستلم"></div>
-      <div><label for="cVarianceNote">سبب العجز او الفائض</label><input id="cVarianceNote" type="text" placeholder="يطلب عند وجود فرق"></div>
+      <div><label for="cVarianceNote">سبب العجز أو الفائض</label><input id="cVarianceNote" type="text" placeholder="يطلب عند وجود فرق"></div>
       <div><label for="cHandoverNote">ملحوظة التسليم</label><input id="cHandoverNote" type="text" placeholder="مفتاح، ختم، مستندات"></div>
-      <div><label for="cNote">ملحوظة</label><input id="cNote" type="text" placeholder="ملحوظة الاغلاق"></div>
+      <div><label for="cNote">ملحوظة</label><input id="cNote" type="text" placeholder="ملحوظة الإغلاق"></div>
       <div><label for="cShift">الوردية</label><input id="cShift" type="text" placeholder="صباحية / مسائية / وردية واحدة"></div>
-      <div><label for="cDrawer">الدرج او الخزنة الفرعية</label><input id="cDrawer" type="text" placeholder="درج 1"></div>
-      <div><label for="cFloatLeft">عهدة تترك للغد (ج)</label><input id="cFloatLeft" type="number" min="0" step="0.5" value="1000"></div>
-      <div><label for="cDepositBag">رقم كيس الايداع</label><input id="cDepositBag" type="text" placeholder="BAG-000"></div>
-      <div><label for="cVerifier">المراجع الثاني للعد</label><input id="cVerifier" type="text" placeholder="اسم غير امين الخزينة"></div>
-      <div><label for="cRecount">اعادة عد المراجع (ج) اختياري</label><input id="cRecount" type="number" min="0" step="0.5" placeholder="اتركه فارغا ان لم يعاد العد"></div>
-      <div><label for="cVarianceCategory">تصنيف الفرق</label><select id="cVarianceCategory"><option value="">بلا فرق / غير مصنف</option><option>خطا عد</option><option>باقي صرف</option><option>حركة غير مسجلة</option><option>ايصال ناقص</option><option>تحويل غير مسجل</option><option>قيد المراجعة</option><option>اخرى موثقة</option></select></div>
+      <div><label for="cDrawer">الدرج أو الخزنة الفرعية</label><input id="cDrawer" type="text" placeholder="درج 1"></div>
+      <div><label for="cFloatLeft">نقدية تترك لليوم التالي (ج)</label><input id="cFloatLeft" type="number" min="0" step="0.5" value="1000"></div>
+      <div><label for="cDepositBag">رقم كيس الإيداع</label><input id="cDepositBag" type="text" placeholder="BAG-000"></div>
+      <div><label for="cVerifier">المراجع الثاني للعد</label><input id="cVerifier" type="text" placeholder="اسم غير أمين الخزينة"></div>
+      <div><label for="cRecount">إعادة عد المراجع (ج) اختياري</label><input id="cRecount" type="number" min="0" step="0.5" placeholder="اتركه فارغا أن لم يعاد العد"></div>
+      <div><label for="cVarianceCategory">تصنيف الفرق</label><select id="cVarianceCategory"><option value="">بلا فرق / غير مصنف</option><option>خطأ عد</option><option>باقي صرف</option><option>حركة غير مسجلة</option><option>إيصال ناقص</option><option>تحويل غير مسجل</option><option>قيد المراجعة</option><option>أخرى موثقة</option></select></div>
       <div><label for="cFollowOwner">مسؤول متابعة الفرق</label><input id="cFollowOwner" type="text" placeholder="اسم المسؤول"></div>
-      <div><label for="cFollowDue">تاريخ استحقاق المتابعة</label><input id="cFollowDue" type="date"></div>
+      <div><label for="cFollowDue">موعد متابعة الفرق</label><input id="cFollowDue" type="date"></div>
       <div><label for="cFollowStatus">حالة متابعة الفرق</label><select id="cFollowStatus"><option>مفتوح</option><option>قيد المراجعة</option><option>تم الحل</option></select></div>
-      <div><label for="cOpenItems">بنود مفتوحة للتسليم</label><input id="cOpenItems" type="text" placeholder="ايصال منتظر، عطل، طلب معلق"></div>
+      <div><label for="cOpenItems">بنود مفتوحة للتسليم</label><input id="cOpenItems" type="text" placeholder="إيصال منتظر، عطل، طلب معلق"></div>
     </div>
     <div class="toolbar"><button type="submit">حفظ الإغلاق</button>
     <button type="button" class="ghost" id="cCancel">إلغاء التعديل</button></div>
-    <p class="muted small">إغلاق جديد يبدأ بعد فئات صفري وقائمة غير مكتملة — عد الفئات من قسم «عد الفئات» بعد الحفظ. لا يتكرر فرع × يوم.</p>
+    <p class="muted small">يبدأ الإغلاق الجديد بعد فئات يساوي صفرا وقائمة إغلاق غير مكتملة. عد الفئات من قسم «عد فئات النقدية» بعد الحفظ. لا يمكن تكرار الفرع نفسه في اليوم نفسه.</p>
   </form>
 </section>
 
@@ -225,8 +235,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <h2>💵 عد فئات النقدية</h2>
   <p id="countTitle" class="muted"></p>
   <div class="grid denom-grid" id="denomGrid"></div>
-  <div class="toolbar no-print"><button id="btnRevealCount" type="button" class="gold">اظهار المتوقع والفرق بعد تثبيت العد الاعمى</button>
-  <button id="btnBlindReset" type="button" class="ghost">اعادة اخفاء المتوقع لعد جديد</button></div>
+  <div class="toolbar no-print"><button id="btnRevealCount" type="button" class="gold">إظهار المبلغ المتوقع والفرق بعد تثبيت العد</button>
+  <button id="btnBlindReset" type="button" class="ghost">إخفاء المبلغ المتوقع لعد جديد</button></div>
   <div id="countSummary" style="margin-top:1rem"></div>
 </section>
 
@@ -245,56 +255,56 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </section>
 
 <section class="card" id="control">
-  <h2>🎯 حد السماح ومتابعة الفرق والايداع وتحليل الامين</h2>
-  <p class="muted small">حد السماح يصنف الفرق فقط ولا يلغيه ولا يسويه. الفرق خارج الحد يحتاج مسؤولا وتاريخ متابعة وحالة حتى الحل. الايداع المقترح = المعدود ناقص عهدة الغد، ولا يقل عن صفر.</p>
+  <h2>🎯 الحد المسموح به ومتابعة الفرق والإيداع وتحليل الأمين</h2>
+  <p class="muted small">الحد المسموح به يصنف الفرق فقط، ولا يلغيه ولا يسويه. الفرق الذي يتجاوز الحد يحتاج إلى مسؤول وموعد متابعة وحالة واضحة حتى يحل. الإيداع المقترح = النقدية المعدودة ناقص النقدية المتبقية لليوم التالي، ولا يقل عن صفر.</p>
   <form id="settingsForm" class="no-print"><div class="grid form-grid">
-    <div><label for="sTolerance">حد سماح الفرق (ج)</label><input id="sTolerance" type="number" min="0" step="0.5" required></div>
-    <div><label for="sStandardFloat">عهدة الغد القياسية (ج)</label><input id="sStandardFloat" type="number" min="0" step="0.5" required></div>
+    <div><label for="sTolerance">الحد المسموح به للفرق (ج)</label><input id="sTolerance" type="number" min="0" step="0.5" required></div>
+    <div><label for="sStandardFloat">النقدية المتبقية لليوم التالي عادة (ج)</label><input id="sStandardFloat" type="number" min="0" step="0.5" required></div>
     <div><label for="sDropThreshold">حد تنبيه تراكم النقدية قبل التحويل (ج)</label><input id="sDropThreshold" type="number" min="0" step="100" required></div>
   </div><div class="toolbar"><button type="submit">حفظ حدود الرقابة</button></div></form>
   <div id="controlSummary"></div>
-  <h3>تحليل كل امين خزينة</h3>
-  <div class="table-scroll"><table id="custodianTable" style="min-width:760px"><thead><tr><th>الامين</th><th>اغلاقات</th><th>مطابق</th><th>عجز</th><th>فائض</th><th>صافي</th><th>اجمالي مطلق</th><th>خارج السماح</th><th>نمط متكرر</th></tr></thead><tbody></tbody></table></div>
+  <h3>تحليل فروق كل أمين خزينة</h3>
+  <div class="table-scroll"><table id="custodianTable" style="min-width:760px"><thead><tr><th>الأمين</th><th>إغلاقات</th><th>مطابق</th><th>عجز</th><th>فائض</th><th>صافي</th><th>مجموع الفروق من دون إشارة</th><th>خارج الحد المسموح به</th><th>تكرار العجز أو الفائض</th></tr></thead><tbody></tbody></table></div>
   <h3>متابعة الفروق المفتوحة</h3>
   <div class="table-scroll"><table id="followTable" style="min-width:820px"><thead><tr><th>الفرع واليوم</th><th>الفرق</th><th>التصنيف</th><th>المسؤول</th><th>الاستحقاق</th><th>الحالة</th><th>السبب</th></tr></thead><tbody></tbody></table></div>
-  <h3>تحويلات وايداعات تحتاج اثبات ظهور</h3>
-  <div class="table-scroll"><table id="depositTable" style="min-width:820px"><thead><tr><th>اليوم والفرع</th><th>المبلغ</th><th>المرجع وكيس الايداع</th><th>الحالة</th><th>العمر حتى اخر تاريخ مسجل</th><th>المستند والمعتمد</th></tr></thead><tbody></tbody></table></div>
+  <h3>تحويلات وإيداعات لم يثبت وصولها بعد</h3>
+  <div class="table-scroll"><table id="depositTable" style="min-width:820px"><thead><tr><th>اليوم والفرع</th><th>المبلغ</th><th>المرجع وكيس الإيداع</th><th>الحالة</th><th>عدد الأيام حتى آخر تاريخ مسجل</th><th>المستند ومن اعتمد التحويل</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section class="card" id="petty">
   <h2>🧾 عهدة المصروفات النثرية الثابتة</h2>
-  <p class="muted small">القاعدة: النقدية المعدودة + سندات الصرف المفتوحة = مبلغ العهدة الثابت. الاستعاضة = مبلغ العهدة ناقص النقدية المعدودة، وتتم بعد مراجعة السندات والايصالات. السند المستعاض لا يحسب مرة ثانية.</p>
+  <p class="muted small">القاعدة: النقدية المعدودة + سندات الصرف التي لم تستعاض بعد = مبلغ العهدة الثابت. مبلغ الاستعاضة = مبلغ العهدة الثابت ناقص النقدية المعدودة، ويصرف بعد مراجعة السندات والإيصالات. السند الذي تمت استعاضته لا يحسب مرة أخرى.</p>
   <div id="pettySummary"></div>
-  <div class="table-scroll"><table id="pettyFundTable" style="min-width:900px"><thead><tr><th>العهدة والفرع</th><th>الامين</th><th>المبلغ الثابت</th><th>معدود</th><th>سندات مفتوحة</th><th>متوقع</th><th>فرق</th><th>استعاضة</th><th>حد الصرف</th><th class="no-print">اجراءات</th></tr></thead><tbody></tbody></table></div>
+  <div class="table-scroll"><table id="pettyFundTable" style="min-width:900px"><thead><tr><th>العهدة والفرع</th><th>الأمين</th><th>المبلغ الثابت</th><th>المعدود فعليا</th><th>سندات لم تستعاض بعد</th><th>المتوقع في الخزنة</th><th>فرق</th><th>مبلغ الاستعاضة</th><th>حد الصرف</th><th class="no-print">إجراءات</th></tr></thead><tbody></tbody></table></div>
   <form id="pettyFundForm" class="no-print"><h3 id="pettyFundFormTitle">➕ عهدة نثرية جديدة</h3><input type="hidden" id="pfId">
     <div class="grid form-grid">
       <div><label for="pfBranch">الفرع</label><select id="pfBranch" required></select></div>
       <div><label for="pfName">اسم العهدة</label><input id="pfName" required placeholder="عهدة مصروفات الفرع"></div>
-      <div><label for="pfCustodian">امين العهدة</label><input id="pfCustodian" required></div>
+      <div><label for="pfCustodian">أمين العهدة</label><input id="pfCustodian" required></div>
       <div><label for="pfAmount">المبلغ الثابت (ج)</label><input id="pfAmount" type="number" min="0.5" step="0.5" required></div>
       <div><label for="pfLimit">حد الصرف للسند الواحد (ج)</label><input id="pfLimit" type="number" min="0" step="0.5" required></div>
-      <div><label for="pfCounted">النقدية المعدودة الان (ج)</label><input id="pfCounted" type="number" min="0" step="0.5" required></div>
+      <div><label for="pfCounted">النقدية المعدودة الآن (ج)</label><input id="pfCounted" type="number" min="0" step="0.5" required></div>
       <div><label for="pfNote">ملحوظة</label><input id="pfNote"></div>
-    </div><div class="toolbar"><button type="submit">حفظ العهدة</button><button type="button" class="ghost" id="pfCancel">الغاء التعديل</button></div></form>
+    </div><div class="toolbar"><button type="submit">حفظ العهدة</button><button type="button" class="ghost" id="pfCancel">إلغاء التعديل</button></div></form>
   <h3>سندات صرف العهدة</h3>
-  <div class="table-scroll"><table id="pettyVoucherTable" style="min-width:900px"><thead><tr><th>اليوم</th><th>العهدة</th><th>رقم السند</th><th>المستلم والبيان</th><th>الفئة</th><th>المبلغ</th><th>ايصال</th><th>المعتمد</th><th>الحالة</th><th class="no-print">اجراءات</th></tr></thead><tbody></tbody></table></div>
+  <div class="table-scroll"><table id="pettyVoucherTable" style="min-width:900px"><thead><tr><th>اليوم</th><th>العهدة</th><th>رقم السند</th><th>المستلم والبيان</th><th>الفئة</th><th>المبلغ</th><th>إيصال</th><th>من اعتمد الصرف</th><th>الحالة</th><th class="no-print">إجراءات</th></tr></thead><tbody></tbody></table></div>
   <form id="pettyVoucherForm" class="no-print"><h3 id="pettyVoucherFormTitle">➕ سند صرف جديد</h3><input type="hidden" id="pvId">
     <div class="grid form-grid">
       <div><label for="pvFund">العهدة</label><select id="pvFund" required></select></div>
-      <div><label for="pvDate">اليوم</label><input id="pvDate" type="date" required></div>
+      <div><label for="pvDate">اليوم (يوم/شهر/سنة)</label><input id="pvDate" type="date" required></div>
       <div><label for="pvNo">رقم السند</label><input id="pvNo" required placeholder="PC-101"></div>
       <div><label for="pvPayee">المستلم</label><input id="pvPayee" required></div>
       <div><label for="pvCategory">فئة المصروف</label><input id="pvCategory" required placeholder="مواصلات"></div>
       <div><label for="pvAmount">المبلغ (ج)</label><input id="pvAmount" type="number" min="0.5" step="0.5" required></div>
-      <div><label for="pvReceipt">يوجد ايصال؟</label><select id="pvReceipt"><option value="yes">نعم</option><option value="no">لا</option></select></div>
-      <div><label for="pvApprovedBy">المعتمد</label><input id="pvApprovedBy" placeholder="اسم غير الامين"></div>
+      <div><label for="pvReceipt">يوجد إيصال؟</label><select id="pvReceipt"><option value="yes">نعم</option><option value="no">لا</option></select></div>
+      <div><label for="pvApprovedBy">المعتمد</label><input id="pvApprovedBy" placeholder="اسم غير الأمين"></div>
       <div><label for="pvNote">ملحوظة</label><input id="pvNote"></div>
-    </div><div class="toolbar"><button type="submit">حفظ السند</button><button type="button" class="ghost" id="pvCancel">الغاء التعديل</button></div></form>
+    </div><div class="toolbar"><button type="submit">حفظ السند</button><button type="button" class="ghost" id="pvCancel">إلغاء التعديل</button></div></form>
 </section>
 
 <section class="card" id="txns">
   <h2>🔁 حركات الخزينة — مقبوضات / مدفوعات / تحويلات</h2>
-  <p class="muted small">التحويلات الصادرة = إيداع بنكي أو تحويل للخزنة الرئيسية، وتُخصم من المتوقع. التحويل الوارد يُسجَل ضمن المقبوضات بفئته.</p>
+  <p class="muted small">التحويلات الصادرة = إيداع بنكي أو تحويل للخزنة الرئيسية، وتخصم من المتوقع. التحويل الوارد يسجل ضمن المقبوضات بفئته.</p>
   <div class="table-scroll"><table id="txnTable">
     <thead><tr><th>اليوم</th><th>الفرع</th><th>النوع</th><th>الفئة</th><th>المبلغ (ج)</th><th>المرجع</th><th>ملحوظة</th><th class="no-print">إجراءات</th></tr></thead>
     <tbody></tbody>
@@ -303,17 +313,17 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <h3 id="txnFormTitle">➕ حركة خزينة جديدة</h3>
     <input type="hidden" id="tId">
     <div class="grid form-grid">
-      <div><label for="tDate">اليوم</label><input id="tDate" type="date" required></div>
+      <div><label for="tDate">اليوم (يوم/شهر/سنة)</label><input id="tDate" type="date" required></div>
       <div><label for="tBranch">الفرع</label><select id="tBranch" required></select></div>
       <div><label for="tType">النوع</label><select id="tType"><option>مقبوضات</option><option>مدفوعات</option><option>تحويلات صادرة</option></select></div>
       <div><label for="tCategory">الفئة</label><input id="tCategory" type="text" required placeholder="مبيعات نقدية"></div>
       <div><label for="tAmount">المبلغ (ج)</label><input id="tAmount" type="number" min="0.5" step="0.5" required></div>
       <div><label for="tRef">المرجع</label><input id="tRef" type="text" placeholder="REC-000" required></div>
       <div><label for="tNote">ملحوظة</label><input id="tNote" type="text" placeholder="ملحوظة"></div>
-      <div><label for="tEvidence">مرجع المستند</label><input id="tEvidence" type="text" placeholder="ايصال / اشعار"></div>
+      <div><label for="tEvidence">مرجع المستند</label><input id="tEvidence" type="text" placeholder="إيصال / إشعار"></div>
       <div><label for="tApprovedBy">المعتمد</label><input id="tApprovedBy" type="text" placeholder="اسم المعتمد"></div>
-      <div><label for="tDepositStatus">حالة ظهور التحويل</label><select id="tDepositStatus"><option value="">لا ينطبق</option><option>في الطريق</option><option>ظهر في البنك او الخزنة الرئيسية</option><option>متاخر يحتاج متابعة</option></select></div>
-      <div><label for="tDepositBag">رقم كيس الايداع</label><input id="tDepositBag" type="text" placeholder="BAG-000"></div>
+      <div><label for="tDepositStatus">حالة ظهور التحويل</label><select id="tDepositStatus"><option value="">لا ينطبق</option><option>في الطريق</option><option>ظهر في البنك أو الخزنة الرئيسية</option><option>متأخر يحتاج متابعة</option></select></div>
+      <div><label for="tDepositBag">رقم كيس الإيداع</label><input id="tDepositBag" type="text" placeholder="BAG-000"></div>
     </div>
     <div class="toolbar"><button type="submit">حفظ الحركة</button>
     <button type="button" class="ghost" id="tCancel">إلغاء التعديل</button></div>
@@ -321,9 +331,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </section>
 
 <section class="card" id="checks">
-  <h2>🛡️ تنبيهات الرقابة والفحوصات الصفرية</h2>
+  <h2>🛡️ تنبيهات الرقابة وفحوصات الفرق الصفري</h2>
   <div id="alerts"></div>
-  <h3>فحوصات يجب أن تظهر 0.00 دائمًا (على كامل البيانات)</h3>
+  <h3>فحوصات يجب أن تظهر 0.00 دائما (على كامل البيانات)</h3>
   <div class="table-scroll"><table id="checkTable" style="min-width:560px">
     <thead><tr><th>الفحص</th><th>النتيجة</th><th>الحالة</th></tr></thead><tbody></tbody>
   </table></div>
@@ -331,32 +341,32 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <section class="card no-print" id="data">
   <h2>🗂️ البيانات والاستيراد والنسخ وقفل الشهر</h2>
-  <p class="muted">بياناتك تحفظ محليا في هذا المتصفح فقط وهي غير مضمونة الحفظ. خذ نسخة JSON بانتظام. الاستيراد يعرض معاينة واخطاء مرقمة ولا يطبق شيئا قبل التاكيد.</p>
+  <p class="muted">تحفظ بياناتك في هذا المتصفح فقط، وحفظها غير مضمون إذا مسحت بيانات المتصفح. احفظ نسخة JSON بانتظام. التواريخ المعروضة والمصدرة بصيغة يوم/شهر/سنة، ويقبل الاستيراد أيضا صيغة سنة-شهر-يوم وخلايا تاريخ Excel الحقيقية وعناوين الأعمدة العربية أو الإنجليزية. يعرض الاستيراد مراجعة وأخطاء مرقمة برقم الصف، ولا يضاف شيء قبل أن تؤكد الإضافة. ملف Excel المصدر من التطبيق فيه ورقة «بيانات للاستيراد» تعيد استيراد السجلات كما هي، أما نسخة JSON فهي النسخة الكاملة التي تحفظ الإعدادات والفروع أيضا.</p>
   <div class="toolbar">
     <button id="btnExportExcel" type="button">⬇️ تصدير تقرير Excel منسق</button>
-    <button id="btnExport" type="button" class="ghost">CSV الحركات</button>
-    <button id="btnExportClosings" type="button" class="ghost">CSV الاغلاقات</button>
-    <button id="btnExportPetty" type="button" class="ghost">CSV العهدة والسندات</button>
-    <label class="btn ghost" for="fileImport" style="margin:0">⬆️ استيراد Excel او CSV</label>
+    <button id="btnExport" type="button" class="ghost">تصدير حركات الخزينة CSV</button>
+    <button id="btnExportClosings" type="button" class="ghost">تصدير الإغلاقات CSV</button>
+    <button id="btnExportPetty" type="button" class="ghost">تصدير العهد والسندات CSV</button>
+    <label class="btn ghost" for="fileImport" style="margin:0">⬆️ استيراد ملف Excel أو CSV</label>
     <input id="fileImport" type="file" accept=".csv,.xlsx,.xls,text/csv" hidden>
     <button id="btnBackup" type="button" class="ghost">💾 نسخة احتياطية JSON</button>
-    <label class="btn ghost" for="fileRestore" style="margin:0">↩️ استعادة نسخة JSON</label>
+    <label class="btn ghost" for="fileRestore" style="margin:0">↩️ استعادة نسخة احتياطية JSON</label>
     <input id="fileRestore" type="file" accept=".json,application/json" hidden>
     <button id="btnPrint" type="button" class="gold">🖨️ طباعة التقرير</button>
-    <button id="btnReset" type="button" class="ghost">🧪 تحميل بيانات SAMPLE التجريبية</button>
-    <button id="btnClear" type="button" class="danger">🗑️ اعادة تهيئة / مسح كل البيانات</button>
+    <button id="btnReset" type="button" class="ghost">🧪 استخدام بيانات SAMPLE التجريبية</button>
+    <button id="btnClear" type="button" class="danger">🗑️ إعادة تهيئة / مسح كل البيانات</button>
   </div>
   <div id="importPreview"></div>
   <div class="toolbar" id="importActions" hidden>
-    <button id="btnApplyImport" type="button">تطبيق الصفوف الصالحة</button>
-    <button id="btnCancelImport" type="button" class="ghost">الغاء الاستيراد</button>
+    <button id="btnApplyImport" type="button">إضافة الصفوف الصحيحة</button>
+    <button id="btnCancelImport" type="button" class="ghost">إلغاء الاستيراد</button>
   </div>
-  <p class="small muted">اعمدة الاستيراد الموحدة تقبل closing وtransaction وpetty_fund وpetty_voucher وعناوين عربية او انجليزية، ومنها shift,drawer,float_left,deposit_bag,verifier,recount,variance_category,follow_owner,follow_due,follow_status,open_items,evidence_ref,approved_by,deposit_status,fund_name,fund_amount,per_payout_limit,counted_cash,voucher_no,payee,receipt.</p>
+  <p class="small muted">تقبل أعمدة الاستيراد عناوين عربية أو إنجليزية للإغلاقات اليومية وحركات الخزينة والعهد النثرية وسندات صرفها. راجع الصفوف والأخطاء المرقمة قبل إضافة أي شيء.</p>
   <h3>الفروع</h3>
   <form id="branchForm"><div class="grid form-grid">
     <div><label for="bCode">رمز الفرع</label><input id="bCode" required placeholder="B4"></div>
     <div><label for="bName">اسم الفرع</label><input id="bName" required placeholder="اسم الفرع"></div>
-  </div><div class="toolbar"><button type="submit">اضافة فرع</button></div></form>
+  </div><div class="toolbar"><button type="submit">إضافة فرع</button></div></form>
   <h3>قفل الشهر</h3>
   <div class="grid form-grid">
     <div><label for="lockMonth">الشهر</label><input id="lockMonth" type="month"></div>
@@ -371,31 +381,31 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <section class="card" id="guide">
   <h2>📖 دليل الاستخدام</h2>
   <ol>
-    <li>ابدأ فارغا واضف فروعك، او حمل SAMPLE الاختيارية للتجربة ثم امسحها قبل الشغل الحقيقي.</li>
+    <li>ابدأ بإضافة فروعك، أو استخدم بيانات SAMPLE التجريبية الاختيارية للتجربة ثم امسحها قبل إدخال بياناتك الحقيقية.</li>
     <li>سجل مقبوضات ومدفوعات وتحويلات كل فرع ويوم بمرجع واضح.</li>
-    <li>انشئ اغلاق فرع في يوم بالرصيد الافتتاحي واسم امين الخزينة والمشرف والمستلم.</li>
-    <li>عد فئات النقدية فئة فئة، وراجع المتوقع والمعدود والفرق فورا.</li>
-    <li>عند عجز او فائض اكتب السبب ولا تسوه تلقائيا، واعتمد من المشرف.</li>
-    <li>اكمل قائمة الاغلاق وراجع محضر التسليم والتوقيعات واطبعه عند الحاجة.</li>
-    <li>استورد Excel او CSV بمعاينة واخطاء مرقمة، وصدر تقرير Excel منسقا او CSV.</li>
-    <li>خذ نسخة JSON بانتظام، واقفل الشهر بعد المراجعة. فتح القفل يحتاج سببا موثقا.</li>
-    <li>في v3 عد النقدية قبل اظهار المتوقع، وسجل المراجع الثاني واعادة عده ان تمت، وعهدة الغد ورقم كيس الايداع. الايداع المقترح هو المعدود ناقص عهدة الغد.</li>
-    <li>حد السماح للتصنيف فقط. اي فرق خارجه يبقى مفتوحا بمسؤول وتاريخ حتى الحل، ولا يسوى تلقائيا.</li>
-    <li>تابع التحويل حتى يظهر في البنك او الخزنة الرئيسية، وسجل المستند والمعتمد ورقم الكيس.</li>
-    <li>للعهدة النثرية: نقدية معدودة + سندات مفتوحة = المبلغ الثابت. راجع الايصال وحد الصرف والمعتمد قبل الاستعاضة، وبعدها تصبح السندات مستعاضة ولا تحسب ثانية.</li>
+    <li>أنشئ إغلاقا لفرع في يوم، وسجل الرصيد الافتتاحي واسم أمين الخزينة والمشرف والمستلم التالي.</li>
+    <li>عد فئات النقدية فئة بعد فئة، وراجع المتوقع والمعدود والفرق فورا.</li>
+    <li>عند وجود عجز أو فائض اكتب السبب، ولا تسو الفرق تلقائيا، واعرضه على المشرف لاعتماده.</li>
+    <li>أكمل قائمة الإغلاق وراجع محضر التسليم والتوقيعات واطبعه عند الحاجة.</li>
+    <li>استورد ملف Excel أو CSV، وراجع الصفوف والأخطاء المرقمة قبل الإضافة. صدر تقرير Excel منسقا أو ملف CSV، والتواريخ فيهما بصيغة يوم/شهر/سنة.</li>
+    <li>احفظ نسخة JSON بانتظام، واقفل الشهر بعد المراجعة. فتح القفل يحتاج إلى سبب موثق.</li>
+    <li>عد النقدية قبل إظهار المبلغ المتوقع، وسجل المراجع الثاني وإعادة عده إن تمت، والنقدية المتبقية لليوم التالي ورقم كيس الإيداع. الإيداع المقترح هو النقدية المعدودة ناقص النقدية المتبقية لليوم التالي.</li>
+    <li>الحد المسموح به لتصنيف الفرق فقط. أي فرق يتجاوزه يبقى مفتوحا بمسؤول وموعد متابعة حتى يحل، ولا يسوى تلقائيا.</li>
+    <li>تابع التحويل حتى يثبت وصوله إلى البنك أو الخزنة الرئيسية، وسجل مرجع المستند ومن اعتمد التحويل ورقم كيس الإيداع.</li>
+    <li>للعهدة النثرية: النقدية المعدودة + السندات التي لم تستعاض بعد = مبلغ العهدة الثابت. راجع الإيصال وحد الصرف ومن اعتمد الصرف قبل الاستعاضة، وبعدها لا تحسب السندات المستعاضة مرة أخرى.</li>
   </ol>
 </section>
 
 <section class="card">
-  <h2>ℹ️ النطاق الصادق</h2>
-  <p>نظام <strong>صممه محاسب</strong> (منطق الإغلاق اليومي والرقابة والفحوصات) كعرض ويب تفاعلي ومصنف Excel مرافق،
-     وبُني <strong>بمساعدة أدوات ذكاء اصطناعي</strong> في كتابة الكود. بيانات SAMPLE اختيارية وموسومة، وبياناتك الفعلية تبقى في متصفحك فقط وغير مضمونة الحفظ. هذا نموذج رقابة يومية، لا نظام خزينة مصرفي، ولا يغني عن اعتماد المشرف ومراجعة المحاسب للفروق قبل أي قيد تسوية.</p>
+  <h2>ℹ️ حدود النظام بوضوح</h2>
+  <p>نظام <strong>صممه محاسب</strong> (منطق الإغلاق اليومي والرقابة والفحوصات) كعرض ويب تفاعلي وملف Excel مرافق،
+     وبني <strong>بمساعدة أدوات ذكاء اصطناعي</strong> في كتابة الكود. بيانات SAMPLE تجريبية اختيارية ومكتوب عليها SAMPLE بوضوح، وبياناتك الفعلية تبقى في متصفحك فقط وغير مضمونة الحفظ. هذا نموذج رقابة يومية، لا نظام خزينة مصرفي، ولا يغني عن اعتماد المشرف ومراجعة المحاسب للفروق قبل أي قيد تسوية.</p>
   <p class="muted">Ahmed Ezzat Ahmed — محاسب، Cairo &amp; Remote ·
-     <a href="https://ahmedezzat72.github.io/" target="_blank" rel="noopener">الملف الشخصي</a> ·
+     <a href="https://ahmedezzat72.github.io/" target="_blank" rel="noopener">صفحة Ahmed Ezzat Ahmed على الويب</a> ·
      <a href="https://github.com/ahmedezzat72" target="_blank" rel="noopener">GitHub</a></p>
 </section>
 </main>
-<footer>SafeDay — رقابة الخزينة اليومية للفروع · الاصدار 3 · ملف واحد بلا مكتبات خارجية</footer>
+<footer>SafeDay — رقابة الخزينة اليومية للفروع · الإصدار 3 · ملف واحد بلا مكتبات خارجية</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -413,6 +423,11 @@ const CHECK_ITEMS = [
 const LS_KEY = "safeday-cash-treasury-v1";
 const $ = id => document.getElementById(id);
 const fmt = n => (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const arDigits = s => String(s??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const fmtDate = v => {const s=String(v??"").trim();if(!s)return "";
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[3]+"/"+m[2]+"/"+m[1];
+  m=s.match(/^(\d{4})-(\d{2})$/);if(m)return m[2]+"/"+m[1];return s;};
+const fmtMonth = v => {const s=String(v??"").trim();const m=s.match(/^(\d{4})-(\d{2})/);return m?m[2]+"/"+m[1]:s;};
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let uidSeq = 1000;
 const uid = p => p + (++uidSeq) + "-" + Date.now().toString(36);
@@ -455,7 +470,7 @@ function seed(){
       checklist:CHECK_ITEMS.map((_,k)=>k!==missing)});
     const add=(type,category,amount,ref)=>txns.push({id:"T"+(++n),date,branch,type,category,amount,ref,note:"SAMPLE",
       evidenceRef:ref+"-EV",approvedBy:"مشرف — SAMPLE",
-      depositStatus:type==="تحويلات صادرة"?(i>=6?"في الطريق":"ظهر في البنك او الخزنة الرئيسية"):"",
+      depositStatus:type==="تحويلات صادرة"?(i>=6?"في الطريق":"ظهر في البنك أو الخزنة الرئيسية"):"",
       depositBag:type==="تحويلات صادرة"?"BAG-S"+(i+1):""});
     add("مقبوضات","مبيعات نقدية SAMPLE",r1,"REC-"+(101+i*5));
     add("مقبوضات","تحصيل عملاء SAMPLE",r2,"REC-"+(102+i*5));
@@ -468,12 +483,12 @@ function seed(){
     {id:"PF2",branch:"B2",name:"عهدة مصروفات فرع الجامعة — SAMPLE",custodian:custodians.B2,fundAmount:3000,perPayoutLimit:300,countedCash:915,note:"SAMPLE بها عجز 25 للمراجعة"}];
   const pettyVouchers=[
     {id:"PV1",fundId:"PF1",date:"2026-12-22",voucherNo:"PC-101",payee:"سائق — SAMPLE",category:"مواصلات",amount:650,receipt:"yes",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE فوق حد الصرف للتنبيه"},
-    {id:"PV2",fundId:"PF1",date:"2026-12-22",voucherNo:"PC-102",payee:"مورد ادوات — SAMPLE",category:"ادوات مكتبية",amount:480,receipt:"yes",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE"},
-    {id:"PV3",fundId:"PF1",date:"2026-12-23",voucherNo:"PC-103",payee:"فني — SAMPLE",category:"صيانة صغيرة",amount:750,receipt:"no",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE بلا ايصال للتنبيه"},
+    {id:"PV2",fundId:"PF1",date:"2026-12-22",voucherNo:"PC-102",payee:"مورد أدوات — SAMPLE",category:"أدوات مكتبية",amount:480,receipt:"yes",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE"},
+    {id:"PV3",fundId:"PF1",date:"2026-12-23",voucherNo:"PC-103",payee:"فني — SAMPLE",category:"صيانة صغيرة",amount:750,receipt:"no",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE بلا إيصال للتنبيه"},
     {id:"PV4",fundId:"PF2",date:"2026-12-22",voucherNo:"PC-201",payee:"مورد — SAMPLE",category:"ضيافة",amount:420,receipt:"yes",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE"},
     {id:"PV5",fundId:"PF2",date:"2026-12-23",voucherNo:"PC-202",payee:"شركة نقل — SAMPLE",category:"نقل",amount:980,receipt:"yes",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE"},
-    {id:"PV6",fundId:"PF2",date:"2026-12-23",voucherNo:"PC-203",payee:"مورد ادوات — SAMPLE",category:"ادوات مكتبية",amount:660,receipt:"no",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE"},
-    {id:"PV7",fundId:"PF1",date:"2026-12-20",voucherNo:"PC-090",payee:"مورد — SAMPLE",category:"ادوات مكتبية",amount:300,receipt:"yes",approvedBy:"مشرف — SAMPLE",status:"مستعاض",replenishedDate:"2026-12-21",note:"SAMPLE مستعاض لا يحسب"}];
+    {id:"PV6",fundId:"PF2",date:"2026-12-23",voucherNo:"PC-203",payee:"مورد أدوات — SAMPLE",category:"أدوات مكتبية",amount:660,receipt:"no",approvedBy:"مشرف — SAMPLE",status:"مفتوح",replenishedDate:"",note:"SAMPLE"},
+    {id:"PV7",fundId:"PF1",date:"2026-12-20",voucherNo:"PC-090",payee:"مورد — SAMPLE",category:"أدوات مكتبية",amount:300,receipt:"yes",approvedBy:"مشرف — SAMPLE",status:"مستعاض",replenishedDate:"2026-12-21",note:"SAMPLE مستعاض لا يحسب"}];
   return {version:3,mode:"sample",branches:{...SAMPLE_BRANCHES},closings,txns,pettyFunds,pettyVouchers,
     settings:{tolerance:25,standardFloat:1000,dropThreshold:15000},
     selectedId:"C1",lockedMonths:[],auditLog:[]};
@@ -497,7 +512,10 @@ function migrateState(s){
     c.varianceCategory=c.varianceCategory||"";c.followOwner=c.followOwner||"";c.followDue=c.followDue||"";
     c.followStatus=c.followStatus||"مفتوح";c.openItems=c.openItems||"";
     c.denoms=c.denoms||{};c.checklist=Array.isArray(c.checklist)?c.checklist:CHECK_ITEMS.map(()=>false);});
-  s.txns.forEach(t=>{t.evidenceRef=t.evidenceRef||"";t.approvedBy=t.approvedBy||"";t.depositStatus=t.depositStatus||"";t.depositBag=t.depositBag||"";});
+  const oldWords={"خطا عد":"خطأ عد","ايصال ناقص":"إيصال ناقص","اخرى موثقة":"أخرى موثقة",
+    "متأخر يحتاج متابعة":"متأخر يحتاج متابعة","ظهر في البنك او الخزنة الرئيسية":"ظهر في البنك أو الخزنة الرئيسية"};
+  s.closings.forEach(c=>{if(oldWords[c.varianceCategory])c.varianceCategory=oldWords[c.varianceCategory];});
+  s.txns.forEach(t=>{t.evidenceRef=t.evidenceRef||"";t.approvedBy=t.approvedBy||"";t.depositStatus=oldWords[t.depositStatus]||t.depositStatus||"";t.depositBag=t.depositBag||"";});
   s.pettyFunds.forEach(f=>{f.name=f.name||"عهدة نثرية";f.custodian=f.custodian||"";f.fundAmount=Number(f.fundAmount)||0;
     f.perPayoutLimit=Number(f.perPayoutLimit)||0;f.countedCash=Number(f.countedCash)||0;f.note=f.note||"";});
   s.pettyVouchers.forEach(v=>{v.receipt=v.receipt||"no";v.approvedBy=v.approvedBy||"";v.status=v.status||"مفتوح";
@@ -514,7 +532,7 @@ function save(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch
 function audit(event,detail){state.auditLog.unshift({at:new Date().toISOString(),event,detail:detail||""});state.auditLog=state.auditLog.slice(0,200);}
 function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||"")))return false;const d=new Date(v+"T00:00:00Z");return !isNaN(d)&&d.toISOString().slice(0,10)===v;}
 const isLocked=date=>state.lockedMonths.includes(String(date||"").slice(0,7));
-function guardLocked(date){if(isLocked(date)){toast("الشهر "+String(date).slice(0,7)+" مقفل. افتح القفل بسبب موثق اولا.");return true;}return false;}
+function guardLocked(date){if(isLocked(date)){toast("شهر "+fmtMonth(date)+" مقفل. افتح قفل الشهر بسبب موثق أولا.");return true;}return false;}
 /*PURE-START*/
 function toast(msg){const el=$("toast");if(!el)return;el.textContent=msg;el.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),4200);}
@@ -545,39 +563,39 @@ function custodianStats(){
     if(kpi.status==="exact")m.exact++;else if(kpi.status==="shortage"){m.shorts++;m.signs.push(-1);}else{m.overs++;m.signs.push(1);}
     if(kpi.investigate)m.outside++;});
   return Object.values(map).map(m=>({...m,pattern:(m.shorts>=3&&m.overs===0)?"عجز متكرر يحتاج مراجعة":
-    (m.overs>=3&&m.shorts===0)?"فائض متكرر يحتاج مراجعة":(m.outside>=2?"فروق خارج السماح متكررة":"لا نمط واضح")}))
+    (m.overs>=3&&m.shorts===0)?"فائض متكرر يحتاج مراجعة":(m.outside>=2?"فروق خارج الحد المسموح به متكررة":"لا نمط واضح")}))
     .sort((a,b)=>b.gross-a.gross);}
 function latestDate(){const ds=state.closings.map(c=>c.date).concat(state.txns.map(t=>t.date)).filter(validDate).sort();return ds[ds.length-1]||"";}
 function depositRows(){const last=latestDate();
-  return state.txns.filter(t=>t.type==="تحويلات صادرة"&&t.depositStatus!=="ظهر في البنك او الخزنة الرئيسية")
+  return state.txns.filter(t=>t.type==="تحويلات صادرة"&&t.depositStatus!=="ظهر في البنك أو الخزنة الرئيسية")
     .map(t=>({...t,ageDays:last&&validDate(t.date)?Math.round((Date.parse(last)-Date.parse(t.date))/86400000):0}))
     .sort((a,b)=>b.ageDays-a.ageDays||b.amount-a.amount);}
 /*PURE-END*/
-function validateClosingData(d,selfId){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");if(!validDate(d.date))e.push("التاريخ غير صالح");
- if(!isFinite(d.opening)||d.opening<0)e.push("الافتتاحي يجب ان يكون رقما غير سالب");if(!String(d.custodian||"").trim())e.push("امين الخزينة مطلوب");
- if(state.closings.some(c=>c.branch===d.branch&&c.date===d.date&&c.id!==selfId))e.push("يوجد اغلاق لهذا الفرع في هذا اليوم");
- if(!isFinite(d.floatLeft)||d.floatLeft<0)e.push("عهدة الغد يجب ان تكون رقما غير سالب");
- if(d.recount!=null&&d.recount!==""&&(!isFinite(d.recount)||d.recount<0))e.push("اعادة العد يجب ان تكون رقما غير سالب");
- if(d.followDue&&!validDate(d.followDue))e.push("تاريخ متابعة الفرق غير صالح");
- if(d.verifier&&d.custodian&&d.verifier.trim()===d.custodian.trim())e.push("المراجع الثاني يجب ان يكون غير امين الخزينة");
+function validateClosingData(d,selfId){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");if(!validDate(d.date))e.push("التاريخ غير صحيح. اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
+ if(!isFinite(d.opening)||d.opening<0)e.push("الرصيد الافتتاحي يجب أن يكون رقما غير سالب");if(!String(d.custodian||"").trim())e.push("أمين الخزينة مطلوب");
+ if(state.closings.some(c=>c.branch===d.branch&&c.date===d.date&&c.id!==selfId))e.push("يوجد إغلاق لهذا الفرع في هذا اليوم");
+ if(!isFinite(d.floatLeft)||d.floatLeft<0)e.push("النقدية المتبقية لليوم التالي يجب أن تكون رقما غير سالب");
+ if(d.recount!=null&&d.recount!==""&&(!isFinite(d.recount)||d.recount<0))e.push("إعادة عد المراجع يجب أن تكون رقما غير سالب");
+ if(d.followDue&&!validDate(d.followDue))e.push("موعد متابعة الفرق غير صحيح. اكتبه بصيغة يوم/شهر/سنة");
+ if(d.verifier&&d.custodian&&d.verifier.trim()===d.custodian.trim())e.push("المراجع الثاني يجب أن يكون شخصا آخر غير أمين الخزينة");
  return e;}
-function validateTxnData(d){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");if(!validDate(d.date))e.push("التاريخ غير صالح");
- if(!["مقبوضات","مدفوعات","تحويلات صادرة"].includes(d.type))e.push("نوع الحركة غير معروف");if(!String(d.category||"").trim())e.push("الفئة مطلوبة");
- if(!isFinite(d.amount)||d.amount<=0)e.push("المبلغ يجب ان يكون اكبر من صفر");if(!String(d.ref||"").trim())e.push("المرجع مطلوب");
- if(d.depositStatus&&!["في الطريق","ظهر في البنك او الخزنة الرئيسية","متاخر يحتاج متابعة"].includes(d.depositStatus))e.push("حالة ظهور التحويل غير معروفة");
+function validateTxnData(d){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");if(!validDate(d.date))e.push("التاريخ غير صحيح. اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
+ if(!["مقبوضات","مدفوعات","تحويلات صادرة"].includes(d.type))e.push("نوع الحركة غير معروف. اختر مقبوضات أو مدفوعات أو تحويلات صادرة");if(!String(d.category||"").trim())e.push("فئة الحركة مطلوبة");
+ if(!isFinite(d.amount)||d.amount<=0)e.push("المبلغ يجب أن يكون أكبر من صفر");if(!String(d.ref||"").trim())e.push("المرجع مطلوب");
+ if(d.depositStatus&&!["في الطريق","ظهر في البنك أو الخزنة الرئيسية","متأخر يحتاج متابعة"].includes(d.depositStatus))e.push("حالة وصول التحويل غير معروفة. اختر في الطريق أو ظهر في البنك أو الخزنة الرئيسية أو متأخر يحتاج متابعة");
  return e;}
 function validatePettyFundData(d){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");
- if(!String(d.name||"").trim())e.push("اسم العهدة مطلوب");if(!String(d.custodian||"").trim())e.push("امين العهدة مطلوب");
- if(!isFinite(d.fundAmount)||d.fundAmount<=0)e.push("مبلغ العهدة يجب ان يكون اكبر من صفر");
- if(!isFinite(d.perPayoutLimit)||d.perPayoutLimit<0)e.push("حد الصرف غير صالح");
- if(!isFinite(d.countedCash)||d.countedCash<0)e.push("النقدية المعدودة غير صالحة");return e;}
+ if(!String(d.name||"").trim())e.push("اسم العهدة مطلوب");if(!String(d.custodian||"").trim())e.push("أمين العهدة مطلوب");
+ if(!isFinite(d.fundAmount)||d.fundAmount<=0)e.push("مبلغ العهدة يجب أن يكون أكبر من صفر");
+ if(!isFinite(d.perPayoutLimit)||d.perPayoutLimit<0)e.push("حد الصرف للسند الواحد يجب أن يكون رقما غير سالب");
+ if(!isFinite(d.countedCash)||d.countedCash<0)e.push("النقدية المعدودة يجب أن تكون رقما غير سالب");return e;}
 function validatePettyVoucherData(d,selfId){const e=[];const fund=state.pettyFunds.find(f=>f.id===d.fundId);
- if(!fund)e.push("العهدة غير معروفة");if(!validDate(d.date))e.push("التاريخ غير صالح");
+ if(!fund)e.push("العهدة غير معروفة");if(!validDate(d.date))e.push("التاريخ غير صحيح. اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
  if(!String(d.voucherNo||"").trim())e.push("رقم السند مطلوب");
  if(state.pettyVouchers.some(v=>v.fundId===d.fundId&&v.voucherNo===d.voucherNo&&v.id!==selfId))e.push("رقم السند مكرر في نفس العهدة");
  if(!String(d.payee||"").trim())e.push("المستلم مطلوب");if(!String(d.category||"").trim())e.push("فئة المصروف مطلوبة");
- if(!isFinite(d.amount)||d.amount<=0)e.push("مبلغ السند يجب ان يكون اكبر من صفر");
- if(!["yes","no"].includes(d.receipt))e.push("حالة الايصال غير صالحة");return e;}
+ if(!isFinite(d.amount)||d.amount<=0)e.push("مبلغ السند يجب أن يكون أكبر من صفر");
+ if(!["yes","no"].includes(d.receipt))e.push("حدد هل يوجد إيصال: نعم أو لا");return e;}
 function closingCalc(c){
   const f=flowsOf(c), expected=c.opening+f.receipts-f.payments-f.transfers,
         counted=countedOf(c), diff=counted-expected,
@@ -619,7 +637,7 @@ function filteredTxns(){
 
 /* ---- render ---- */
 function render(){
-  save(); $("modeBadge").textContent=state.mode==="sample"?"وضع SAMPLE التجريبي":state.mode==="empty"?"بداية فارغة":"بيانات فعلية محلية";
+  save(); $("modeBadge").textContent=state.mode==="sample"?"وضع SAMPLE التجريبي":state.mode==="empty"?"بداية من دون بيانات":"بيانات فعلية محلية";
   renderFilterOptions(); renderKpis(); renderClosings();
   renderCount(); renderChecklist(); renderHandover(); renderControl(); renderPetty(); renderTxns(); renderChecks(); renderDataState();
 }
@@ -653,12 +671,12 @@ function renderKpis(){
     ["تحويلات صادرة (بنك/رئيسية)",fmt(transfers)+" ج",""],
     ["متوقع في الخزنات",fmt(expected)+" ج",""],["معدود فعليًا",fmt(counted)+" ج",""],
     ["صافي الفرق (معدود − متوقع)",fmt(netDiff)+" ج",Math.abs(netDiff)<0.005?"good":netDiff<0?"bad":""],
-    ["إجمالي الفروق المطلقة",fmt(gross)+" ج",gross>0.005?"bad":"good"],
+    ["إجمالي الفروق من دون إشارة",fmt(gross)+" ج",gross>0.005?"bad":"good"],
     ["إغلاقات مطابقة",exact+" / "+cs.length,""],
     ["عجز / فائض",shortN+" / "+surN,(shortN||surN)?"bad":"good"],
     ["اكتمال قوائم الإغلاق",totalItems?Math.round(doneItems/totalItems*100)+"% ("+doneItems+"/"+totalItems+")":"—",""],
-    ["خارج حد السماح",calcs.filter(k=>k.investigate).length+" / "+cs.length,calcs.some(k=>k.investigate)?"bad":"good"],
-    ["ايداع مقترح بعد عهدة الغد",fmt(sum(calcs,k=>k.depositToBank))+" ج",""],
+    ["خارج الحد المسموح به",calcs.filter(k=>k.investigate).length+" / "+cs.length,calcs.some(k=>k.investigate)?"bad":"good"],
+    ["الإيداع المقترح بعد النقدية المتبقية لليوم التالي",fmt(sum(calcs,k=>k.depositToBank))+" ج",""],
     ["تحويلات لم يثبت ظهورها",depositRows().length+" بقيمة "+fmt(depositRows().reduce((s,t)=>s+t.amount,0))+" ج",depositRows().length?"bad":"good"],
     ["استعاضة عهد نثرية مطلوبة",fmt(state.pettyFunds.reduce((s,f)=>s+Math.max(0,pettyCalc(f).replenishment),0))+" ج",""]
   ];
@@ -667,7 +685,7 @@ function renderKpis(){
   // chart: expected vs counted per closing
   const maxC=Math.max(1,...calcs.flatMap(k=>[k.expected,k.counted]));
   $("chartClosings").innerHTML=cs.length?cs.map((c,i)=>{const k=calcs[i];return `
-    <div class="bar-row"><span>${esc(branchName(c.branch).split(" — ")[0])} · ${c.date.slice(5)}</span>
+    <div class="bar-row"><span>${esc(branchName(c.branch).split(" — ")[0])} · ${fmtDate(c.date)}</span>
       <span><span class="bar-track" style="display:block"><span class="bar" style="display:block;width:${Math.max(0,k.expected)/maxC*100}%"></span></span>
       <span class="bar-track" style="display:block;margin-top:3px"><span class="bar counted" style="display:block;width:${Math.max(0,k.counted)/maxC*100}%"></span></span></span>
       <span class="num">${fmt(k.counted)}</span></div>`;}).join("")
@@ -688,7 +706,7 @@ function renderClosings(){
   const cs=filteredClosings();
   $("closingTable").querySelector("tbody").innerHTML=cs.length?cs.map(c=>{const k=closingCalc(c);return `
     <tr class="${c.id===state.selectedId?"selected":""}">
-      <td>${esc(branchName(c.branch)||c.branch)}</td><td class="num">${c.date}</td>
+      <td>${esc(branchName(c.branch)||c.branch)}</td><td class="num">${fmtDate(c.date)}</td>
       <td class="wrap-cell">${esc(c.custodian)}</td>
       <td class="num">${fmt(c.opening)}</td><td class="num">${fmt(k.receipts)}</td>
       <td class="num">${fmt(k.payments)}</td><td class="num">${fmt(k.transfers)}</td>
@@ -706,7 +724,7 @@ function renderCount(){
   if(!c){ $("countTitle").textContent="لا يوجد إغلاق محدد."; $("denomGrid").innerHTML=""; $("countSummary").innerHTML=""; return; }
   state.selectedId=c.id;
   const k=closingCalc(c);
-  $("countTitle").innerHTML=`الإغلاق المحدد: <strong>${esc(branchName(c.branch)||c.branch)}</strong> · ${c.date} · ${esc(c.custodian)} — عدل عدد كل فئة وسيتحدث المعدود والفرق فورًا.`;
+  $("countTitle").innerHTML=`الإغلاق المحدد: <strong>${esc(branchName(c.branch)||c.branch)}</strong> · ${fmtDate(c.date)} · ${esc(c.custodian)} — عدل عدد كل فئة وسيتحدث المعدود والفرق فورا.`;
   $("denomGrid").innerHTML=DENOMS.map(d=>`
     <div class="denom"><div class="face num">${d}</div><div class="muted small">جنيه × العدد</div>
       <label for="den-${d}">عدد فئة ${d}</label>
@@ -714,16 +732,16 @@ function renderCount(){
       <div class="num" style="font-weight:800">${fmt(d*(Number(c.denoms[String(d)])||0))} ج</div></div>`).join("");
   $("btnRevealCount").disabled=!!c.blindRevealed;
   $("countSummary").innerHTML=!c.blindRevealed?`
-    <div class="alert amber">عد اعمى جار: المعدود من الفئات <span class="num">${fmt(k.counted)}</span> ج.
-    المتوقع والفرق مخفيان في هذا القسم حتى تثبت العد ثم تضغط اظهار المتوقع. المراجع الثاني: ${esc(c.verifier||"غير مسجل")}${k.recountDiff==null?"":" · فرق اعادة العد "+fmt(k.recountDiff)+" ج"}</div>`:`
+    <div class="alert amber">العد من دون رؤية المبلغ المتوقع جار الآن: المعدود من الفئات <span class="num">${fmt(k.counted)}</span> ج.
+    المتوقع والفرق مخفيان في هذا القسم حتى تثبت العد ثم تضغط إظهار المتوقع. المراجع الثاني: ${esc(c.verifier||"غير مسجل")}${k.recountDiff==null?"":" · فرق إعادة العد "+fmt(k.recountDiff)+" ج"}</div>`:`
     <div class="alert ${k.status==="exact"?"green":k.status==="shortage"?"red":"amber"}">
       المعدود من الفئات: <span class="num">${fmt(k.counted)}</span> ج · المتوقع: <span class="num">${fmt(k.expected)}</span> ج ·
-      الفرق: ${diffHtml(k.diff)} ج — ${k.status==="exact"?"مطابق تمامًا ✓":k.investigate?"خارج حد السماح ويحتاج متابعة واعتماد مشرف":"داخل حد السماح لكنه يوثق ولا يسوى تلقائيا"}
-      <br>عهدة الغد: ${fmt(k.floatLeft)} ج · ايداع مقترح: ${fmt(k.depositToBank)} ج · كيس الايداع: ${esc(c.depositBag||"غير مسجل")}
-      · المراجع الثاني: ${esc(c.verifier||"غير مسجل")}${k.recountDiff==null?"":" · فرق اعادة العد "+fmt(k.recountDiff)+" ج"}
+      الفرق: ${diffHtml(k.diff)} ج — ${k.status==="exact"?"مطابق تماما ✓":k.investigate?"خارج الحد المسموح به ويحتاج متابعة واعتماد مشرف":"داخل الحد المسموح به لكنه يوثق ولا يسوى تلقائيا"}
+      <br>النقدية المتبقية لليوم التالي: ${fmt(k.floatLeft)} ج · الإيداع المقترح: ${fmt(k.depositToBank)} ج · كيس الإيداع: ${esc(c.depositBag||"غير مسجل")}
+      · المراجع الثاني: ${esc(c.verifier||"غير مسجل")}${k.recountDiff==null?"":" · فرق إعادة العد "+fmt(k.recountDiff)+" ج"}
     </div>`;
   document.querySelectorAll("[data-denom]").forEach(inp=>inp.addEventListener("input",()=>{
-    if(guardLocked(c.date)){render();return;} const nv=Number(inp.value); if(!Number.isInteger(nv)||nv<0){toast("عدد الفئة يجب ان يكون عددا صحيحا غير سالب.");render();return;} c.denoms[inp.dataset.denom]=nv; if(state.mode==="empty")state.mode="real"; render();
+    if(guardLocked(c.date)){render();return;} const nv=Number(inp.value); if(!Number.isInteger(nv)||nv<0){toast("عدد الفئة يجب أن يكون عددا صحيحا غير سالب.");render();return;} c.denoms[inp.dataset.denom]=nv; if(state.mode==="empty")state.mode="real"; render();
     const el=document.querySelector(`[data-denom="${inp.dataset.denom}"]`);
     if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); }
   }));
@@ -732,7 +750,7 @@ function renderChecklist(){
   const c=selectedClosing();
   if(!c){ $("checklistTitle").textContent="لا يوجد إغلاق محدد."; $("checklistItems").innerHTML=""; $("checklistSummary").innerHTML=""; return; }
   const k=closingCalc(c);
-  $("checklistTitle").innerHTML=`قائمة إغلاق: <strong>${esc(branchName(c.branch)||c.branch)}</strong> · ${c.date}`;
+  $("checklistTitle").innerHTML=`قائمة إغلاق: <strong>${esc(branchName(c.branch)||c.branch)}</strong> · ${fmtDate(c.date)}`;
   $("checklistItems").innerHTML=CHECK_ITEMS.map((item,i)=>`
     <label class="check-item"><input type="checkbox" data-check="${i}" ${c.checklist[i]?"checked":""}>
     <span>${esc(item)}</span></label>`).join("");
@@ -743,18 +761,18 @@ function renderChecklist(){
 }
 function renderHandover(){
   const c=selectedClosing();
-  if(!c){$("handoverTitle").textContent="لا يوجد اغلاق محدد.";$("handoverBody").innerHTML="";return;}
+  if(!c){$("handoverTitle").textContent="لا يوجد إغلاق محدد.";$("handoverBody").innerHTML="";return;}
   const k=closingCalc(c);
-  $("handoverTitle").innerHTML=`محضر تسليم: <strong>${esc(branchName(c.branch))}</strong> · ${c.date}`;
+  $("handoverTitle").innerHTML=`محضر تسليم: <strong>${esc(branchName(c.branch))}</strong> · ${fmtDate(c.date)}`;
   $("handoverBody").innerHTML=`<div class="grid two">
    <div class="alert ${k.status==="exact"?"green":k.status==="shortage"?"red":"amber"}">المعدود ${fmt(k.counted)} ج · المتوقع ${fmt(k.expected)} ج · الفرق ${fmt(k.diff)} ج${c.varianceNote?" · السبب: "+esc(c.varianceNote):""}</div>
-   <div class="alert ${c.supervisor&&c.receiver?"green":"amber"}">${c.supervisor&&c.receiver?"بيانات التسليم مكتملة":"اكمل اسم المشرف والمستلم في تعديل الاغلاق"}</div></div>
+   <div class="alert ${c.supervisor&&c.receiver?"green":"amber"}">${c.supervisor&&c.receiver?"بيانات التسليم مكتملة":"أكمل اسم المشرف والمستلم في تعديل الإغلاق"}</div></div>
    <div class="grid form-grid" style="margin-top:1rem">
-   ${[["امين الخزينة المسلم",c.custodian],["المشرف المعتمد",c.supervisor||"—"],["المستلم التالي",c.receiver||"—"]].map(([l,v])=>`<div><strong>${l}</strong><p>${esc(v)}</p><p style="border-bottom:1px solid #999;min-height:2.2rem">التوقيع:</p></div>`).join("")}
+   ${[["أمين الخزينة المسلم",c.custodian],["المشرف المعتمد",c.supervisor||"—"],["المستلم التالي",c.receiver||"—"]].map(([l,v])=>`<div><strong>${l}</strong><p>${esc(v)}</p><p style="border-bottom:1px solid #999;min-height:2.2rem">التوقيع:</p></div>`).join("")}
    <p><strong>الوردية والدرج:</strong> ${esc(c.shift||"—")} · ${esc(c.drawer||"—")} · <strong>المراجع الثاني:</strong> ${esc(c.verifier||"—")}</p>
-   <p><strong>عهدة الغد:</strong> ${fmt(k.floatLeft)} ج · <strong>ايداع مقترح:</strong> ${fmt(k.depositToBank)} ج · <strong>كيس الايداع:</strong> ${esc(c.depositBag||"—")}</p>
-   <p><strong>بنود مفتوحة:</strong> ${esc(c.openItems||"لا بنود مسجلة")} · <strong>متابعة الفرق:</strong> ${esc(c.followStatus||"مفتوح")}${c.followOwner?" — "+esc(c.followOwner):""}${c.followDue?" حتى "+c.followDue:""}</p>
-   <p><strong>ملحوظة التسليم:</strong> ${esc(c.handoverNote||"—")} · <strong>قائمة الاغلاق:</strong> ${k.done}/${CHECK_ITEMS.length}</p>`;
+   <p><strong>النقدية المتبقية لليوم التالي:</strong> ${fmt(k.floatLeft)} ج · <strong>الإيداع المقترح:</strong> ${fmt(k.depositToBank)} ج · <strong>كيس الإيداع:</strong> ${esc(c.depositBag||"—")}</p>
+   <p><strong>بنود مفتوحة:</strong> ${esc(c.openItems||"لا بنود مسجلة")} · <strong>متابعة الفرق:</strong> ${esc(c.followStatus||"مفتوح")}${c.followOwner?" — "+esc(c.followOwner):""}${c.followDue?" حتى "+fmtDate(c.followDue):""}</p>
+   <p><strong>ملحوظة التسليم:</strong> ${esc(c.handoverNote||"—")} · <strong>قائمة الإغلاق:</strong> ${k.done}/${CHECK_ITEMS.length}</p>`;
 }
 function renderControl(){
   const s=settingsOf();
@@ -766,43 +784,43 @@ function renderControl(){
   const deps=depositRows(), last=latestDate();
   const overdue=openFollow.filter(x=>x.c.followDue&&last&&x.c.followDue<last);
   $("controlSummary").innerHTML=`<div class="grid kpis">
-    <div class="kpi ${outside.length?"bad":"good"}"><div class="l">فروق خارج حد السماح ${fmt(s.tolerance)} ج</div><div class="v num">${outside.length}</div></div>
+    <div class="kpi ${outside.length?"bad":"good"}"><div class="l">فروق خارج الحد المسموح به ${fmt(s.tolerance)} ج</div><div class="v num">${outside.length}</div></div>
     <div class="kpi ${openFollow.length?"bad":"good"}"><div class="l">متابعات فرق مفتوحة</div><div class="v num">${openFollow.length}</div></div>
-    <div class="kpi ${overdue.length?"bad":"good"}"><div class="l">متابعات فات تاريخها حتى اخر تاريخ مسجل</div><div class="v num">${overdue.length}</div></div>
+    <div class="kpi ${overdue.length?"bad":"good"}"><div class="l">متابعات فات تاريخها حتى آخر تاريخ مسجل</div><div class="v num">${overdue.length}</div></div>
     <div class="kpi ${deps.length?"bad":"good"}"><div class="l">تحويلات لم يثبت ظهورها</div><div class="v num">${deps.length} · ${fmt(deps.reduce((a,t)=>a+t.amount,0))} ج</div></div>
   </div>`;
   const stats=custodianStats();
   $("custodianTable").querySelector("tbody").innerHTML=stats.length?stats.map(m=>`<tr><td class="wrap-cell">${esc(m.custodian)}</td>
     <td class="num">${m.closes}</td><td class="num">${m.exact}</td><td class="num">${m.shorts}</td><td class="num">${m.overs}</td>
     <td>${diffHtml(m.net)}</td><td class="num">${fmt(m.gross)}</td><td class="num">${m.outside}</td>
-    <td class="wrap-cell">${esc(m.pattern)}</td></tr>`).join(""):'<tr><td colspan="9">لا اغلاقات بعد.</td></tr>';
+    <td class="wrap-cell">${esc(m.pattern)}</td></tr>`).join(""):'<tr><td colspan="9">لا إغلاقات بعد.</td></tr>';
   $("followTable").querySelector("tbody").innerHTML=openFollow.length?openFollow.map(({c,k})=>`<tr>
-    <td class="wrap-cell">${esc(branchName(c.branch))} · ${c.date}<br>${esc(c.custodian)}</td><td>${diffHtml(k.diff)}</td>
-    <td>${esc(c.varianceCategory||"غير مصنف")}${k.investigate?' <span class="pill short">خارج السماح</span>':' <span class="pill info">داخل السماح</span>'}</td>
-    <td>${esc(c.followOwner||"غير مسجل")}</td><td class="num">${esc(c.followDue||"—")}</td><td>${esc(c.followStatus)}</td>
+    <td class="wrap-cell">${esc(branchName(c.branch))} · ${fmtDate(c.date)}<br>${esc(c.custodian)}</td><td>${diffHtml(k.diff)}</td>
+    <td>${esc(c.varianceCategory||"غير مصنف")}${k.investigate?' <span class="pill short">خارج الحد المسموح به</span>':' <span class="pill info">داخل الحد المسموح به</span>'}</td>
+    <td>${esc(c.followOwner||"غير مسجل")}</td><td class="num">${esc(fmtDate(c.followDue)||"—")}</td><td>${esc(c.followStatus)}</td>
     <td class="wrap-cell">${esc(c.varianceNote||"بلا سبب")}</td></tr>`).join(""):'<tr><td colspan="7">لا فروق مفتوحة.</td></tr>';
   $("depositTable").querySelector("tbody").innerHTML=deps.length?deps.map(t=>`<tr>
-    <td>${t.date}<br>${esc(branchName(t.branch))}</td><td class="num">${fmt(t.amount)}</td>
+    <td>${fmtDate(t.date)}<br>${esc(branchName(t.branch))}</td><td class="num">${fmt(t.amount)}</td>
     <td class="wrap-cell">${esc(t.ref)} · كيس ${esc(t.depositBag||"غير مسجل")}</td>
-    <td>${esc(t.depositStatus||"غير مسجلة")}</td><td class="num">${t.ageDays} يوم${t.ageDays>2?' <span class="pill short">متاخر</span>':""}</td>
+    <td>${esc(t.depositStatus||"غير مسجلة")}</td><td class="num">${t.ageDays} يوم${t.ageDays>2?' <span class="pill short">متأخر</span>':""}</td>
     <td class="wrap-cell">${esc(t.evidenceRef||"بلا مستند")} · ${esc(t.approvedBy||"بلا معتمد")}</td></tr>`).join("")
-    :'<tr><td colspan="6">كل التحويلات المسجلة مثبت ظهورها او لا تحويلات.</td></tr>';
+    :'<tr><td colspan="6">كل التحويلات المسجلة مثبت ظهورها أو لا تحويلات.</td></tr>';
 }
 function renderPetty(){
   const funds=state.pettyFunds;
   const curFund=$("pvFund").value;
-  $("pvFund").innerHTML=funds.length?funds.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} — ${esc(branchName(f.branch))}</option>`).join(""):'<option value="">اضف عهدة اولا</option>';
+  $("pvFund").innerHTML=funds.length?funds.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} — ${esc(branchName(f.branch))}</option>`).join(""):'<option value="">أضف عهدة أولا</option>';
   if(funds.some(f=>f.id===curFund))$("pvFund").value=curFund;
   const totals=funds.reduce((a,f)=>{const k=pettyCalc(f);a.fund+=f.fundAmount;a.counted+=k.counted;a.open+=k.openTotal;
     a.diff+=k.diff;a.replenish+=Math.max(0,k.replenishment);a.missing+=k.missingReceipt;a.over+=k.overLimit;return a;},
     {fund:0,counted:0,open:0,diff:0,replenish:0,missing:0,over:0});
   $("pettySummary").innerHTML=funds.length?`<div class="grid kpis">
-    <div class="kpi"><div class="l">اجمالي العهد الثابتة</div><div class="v num">${fmt(totals.fund)} ج</div></div>
-    <div class="kpi"><div class="l">معدود + سندات مفتوحة</div><div class="v num">${fmt(totals.counted+totals.open)} ج</div></div>
+    <div class="kpi"><div class="l">إجمالي العهد الثابتة</div><div class="v num">${fmt(totals.fund)} ج</div></div>
+    <div class="kpi"><div class="l">معدود + سندات لم تستعاض بعد</div><div class="v num">${fmt(totals.counted+totals.open)} ج</div></div>
     <div class="kpi ${Math.abs(totals.diff)>=0.005?"bad":"good"}"><div class="l">صافي فرق العهد</div><div class="v num">${fmt(totals.diff)} ج</div></div>
     <div class="kpi"><div class="l">استعاضة مطلوبة</div><div class="v num">${fmt(totals.replenish)} ج</div></div>
-    <div class="kpi ${totals.missing||totals.over?"bad":"good"}"><div class="l">بلا ايصال / فوق حد الصرف</div><div class="v num">${totals.missing} / ${totals.over}</div></div>
-  </div>`:'<p class="muted">لا عهد نثرية بعد. اضف عهدة بمبلغ ثابت وامين وحد صرف، ثم سجل سنداتها.</p>';
+    <div class="kpi ${totals.missing||totals.over?"bad":"good"}"><div class="l">بلا إيصال / فوق حد الصرف</div><div class="v num">${totals.missing} / ${totals.over}</div></div>
+  </div>`:'<p class="muted">لا عهد نثرية بعد. أضف عهدة بمبلغ ثابت وأمين وحد صرف، ثم سجل سنداتها.</p>';
   $("pettyFundTable").querySelector("tbody").innerHTML=funds.length?funds.map(f=>{const k=pettyCalc(f);
     const cats=Object.entries(k.byCategory).map(([c,v])=>esc(c)+" "+fmt(v)).join(" · ");
     return `<tr><td class="wrap-cell"><strong>${esc(f.name)}</strong><br>${esc(branchName(f.branch))}${cats?"<br>"+cats:""}</td>
@@ -816,23 +834,23 @@ function renderPetty(){
   const vs=[...state.pettyVouchers].sort((a,b)=>a.date.localeCompare(b.date)||a.voucherNo.localeCompare(b.voucherNo));
   $("pettyVoucherTable").querySelector("tbody").innerHTML=vs.length?vs.map(v=>{const f=funds.find(x=>x.id===v.fundId);
     const over=f&&f.perPayoutLimit>0&&v.amount>f.perPayoutLimit&&v.status!=="مستعاض";
-    return `<tr><td class="num">${v.date}</td><td class="wrap-cell">${esc(f?f.name:"عهدة مفقودة")}</td><td class="num">${esc(v.voucherNo)}</td>
+    return `<tr><td class="num">${fmtDate(v.date)}</td><td class="wrap-cell">${esc(f?f.name:"عهدة مفقودة")}</td><td class="num">${esc(v.voucherNo)}</td>
     <td class="wrap-cell">${esc(v.payee)}${v.note?"<br>"+esc(v.note):""}</td><td>${esc(v.category)}</td>
     <td class="num">${fmt(v.amount)}${over?' <span class="pill short">فوق الحد</span>':""}</td>
     <td>${v.receipt==="yes"?'<span class="pill ok">نعم</span>':'<span class="pill short">لا</span>'}</td>
-    <td>${esc(v.approvedBy||"غير مسجل")}</td><td>${esc(v.status)}${v.replenishedDate?" · "+v.replenishedDate:""}</td>
+    <td>${esc(v.approvedBy||"غير مسجل")}</td><td>${esc(v.status)}${v.replenishedDate?" · استعاض في "+fmtDate(v.replenishedDate):""}</td>
     <td class="no-print"><button type="button" class="small ghost" data-act="edit-pv" data-id="${v.id}">تعديل</button>
     <button type="button" class="small danger" data-act="del-pv" data-id="${v.id}">حذف</button></td></tr>`;}).join("")
     :'<tr><td colspan="10">لا سندات بعد.</td></tr>';
 }
 function renderDataState(){
-  $("lockedList").textContent=state.lockedMonths.length?"الشهور المقفلة: "+state.lockedMonths.join("، "):"لا شهور مقفلة حاليا.";
+  $("lockedList").textContent=state.lockedMonths.length?"الشهور المقفلة: "+state.lockedMonths.map(fmtMonth).join("، "):"لا شهور مقفلة حاليا.";
   $("auditLog").innerHTML=state.auditLog.length?state.auditLog.slice(0,30).map(a=>`<p>${esc(a.at.slice(0,16).replace("T"," "))} · <strong>${esc(a.event)}</strong> ${esc(a.detail)}</p>`).join(""):"لا قيود بعد.";
 }
 function renderTxns(){
   const ts=filteredTxns();
   $("txnTable").querySelector("tbody").innerHTML=ts.length?ts.map(t=>`
-    <tr><td class="num">${t.date}</td><td>${esc(branchName(t.branch)||t.branch)}</td>
+    <tr><td class="num">${fmtDate(t.date)}</td><td>${esc(branchName(t.branch)||t.branch)}</td>
       <td><span class="pill ${t.type==="مقبوضات"?"ok":t.type==="مدفوعات"?"short":"info"}">${esc(t.type)}</span></td>
       <td class="wrap-cell">${esc(t.category)}</td><td class="num">${fmt(t.amount)}</td>
       <td class="num">${esc(t.ref)}</td><td class="wrap-cell">${esc(t.note)}${t.evidenceRef?"<br>مستند: "+esc(t.evidenceRef):""}${t.approvedBy?"<br>معتمد: "+esc(t.approvedBy):""}${t.depositStatus?"<br>"+esc(t.depositStatus)+(t.depositBag?" · كيس "+esc(t.depositBag):""):""}</td>
@@ -867,15 +885,15 @@ function zeroChecks(){
     ["المتوقع = افتتاحي + مقبوضات − مدفوعات − تحويلات (كل الإغلاقات)", sum(calcs,k=>k.expected)-expFromFormula],
     ["المعدود = مجموع عد الفئات", sum(calcs,k=>k.counted)-sum(cs,c=>countedOf(c))],
     ["صافي الفروق = المعدود − المتوقع", netDiff-(sum(calcs,k=>k.counted)-sum(calcs,k=>k.expected))],
-    ["استمرارية الافتتاحي: افتتاحي اليوم = معدود أمس لكل فرع (مجموع الفجوات)", continuity],
+    ["استمرارية الافتتاحي: افتتاحي اليوم = معدود أمس لكل فرع (مجموع الأرقام مفقودة)", continuity],
     ["حركة الفترة: أول افتتاحي + مقبوضات − مدفوعات − تحويلات + صافي الفروق − آخر معدود", flow],
     ["حركات بلا إغلاق مطابق (فرع × يوم)", orphan],
     ["إغلاقات مكررة (فرع × يوم)", dupes],
-    ["العهد النثرية: الاستعاضة − (سندات مفتوحة − فرق العهدة)",
+    ["العهد النثرية: الاستعاضة − (سندات لم تستعاض بعد − فرق العهدة)",
       state.pettyFunds.reduce((s,f)=>{const k=pettyCalc(f);return s+(k.replenishment-(k.openTotal-k.diff));},0)],
-    ["الايداع المقترح + الاقل من عهدة الغد والمعدود − المعدود",
+    ["الإيداع المقترح + الاقل من النقدية المتبقية لليوم التالي والمعدود − المعدود",
       calcs.reduce((s,k)=>s+(k.depositToBank+Math.min(k.floatLeft,k.counted)-k.counted),0)],
-    ["صافي فروق الامناء − صافي فروق الاغلاقات",
+    ["صافي فروق الأمناء − صافي فروق الإغلاقات",
       custodianStats().reduce((s,m)=>s+m.net,0)-netDiff]
   ];
 }
@@ -883,24 +901,24 @@ function renderChecks(){
   const cs=state.closings;
   const alerts=[];
   cs.forEach(c=>{ const k=closingCalc(c);
-    if(k.status==="shortage") alerts.push(["red",`عجز ${fmt(-k.diff)} ج — ${branchName(c.branch)} · ${c.date}: يُفسَر ويُعتمد من المشرف قبل أي تسوية.`]);
-    if(k.status==="surplus") alerts.push(["amber",`فائض ${fmt(k.diff)} ج — ${branchName(c.branch)} · ${c.date}: يُفسَر ويُعتمد من المشرف قبل أي تسوية.`]);
-    if(k.done<CHECK_ITEMS.length) alerts.push(["amber",`قائمة إغلاق ناقصة (${k.done}/${CHECK_ITEMS.length}) — ${branchName(c.branch)} · ${c.date}.`]);
-    if(Math.abs(k.diff)>=0.005&&!c.varianceNote)alerts.push(["red",`فرق بلا سبب موثق — ${branchName(c.branch)} · ${c.date}. اكتب سبب العجز او الفائض.`]);
-    if(!c.supervisor||!c.receiver)alerts.push(["amber",`تسليم ناقص الاسماء — ${branchName(c.branch)} · ${c.date}. اكمل المشرف والمستلم.`]);
+    if(k.status==="shortage") alerts.push(["red",`عجز ${fmt(-k.diff)} ج — ${branchName(c.branch)} · ${fmtDate(c.date)}: يفسر ويعتمد من المشرف قبل أي تسوية.`]);
+    if(k.status==="surplus") alerts.push(["amber",`فائض ${fmt(k.diff)} ج — ${branchName(c.branch)} · ${fmtDate(c.date)}: يفسر ويعتمد من المشرف قبل أي تسوية.`]);
+    if(k.done<CHECK_ITEMS.length) alerts.push(["amber",`قائمة إغلاق ناقصة (${k.done}/${CHECK_ITEMS.length}) — ${branchName(c.branch)} · ${fmtDate(c.date)}.`]);
+    if(Math.abs(k.diff)>=0.005&&!c.varianceNote)alerts.push(["red",`فرق بلا سبب موثق — ${branchName(c.branch)} · ${fmtDate(c.date)}. اكتب سبب العجز أو الفائض.`]);
+    if(!c.supervisor||!c.receiver)alerts.push(["amber",`تسليم ناقص الأسماء — ${branchName(c.branch)} · ${fmtDate(c.date)}. أكمل المشرف والمستلم.`]);
   });
   cs.forEach(c=>{const k=closingCalc(c);
-    if(k.investigate&&c.followStatus!=="تم الحل")alerts.push(["red",`فرق خارج حد السماح بمتابعة ${c.followStatus} — ${branchName(c.branch)} · ${c.date} · مسؤول ${c.followOwner||"غير مسجل"} · استحقاق ${c.followDue||"غير مسجل"}.`]);
-    if(!c.verifier)alerts.push(["amber",`لا مراجع ثان للعد — ${branchName(c.branch)} · ${c.date}.`]);
-    if(k.recountDiff!=null&&Math.abs(k.recountDiff)>=0.005)alerts.push(["red",`اعادة عد المراجع تختلف ${fmt(k.recountDiff)} ج عن عد الامين — ${branchName(c.branch)} · ${c.date}. اعد العد بحضور الطرفين.`]);
-    if(k.floatLeft>k.counted+0.005)alerts.push(["red",`عهدة الغد اكبر من المعدود — ${branchName(c.branch)} · ${c.date}.`]);
-    if(k.counted>settingsOf().dropThreshold&&settingsOf().dropThreshold>0)alerts.push(["amber",`نقدية متراكمة ${fmt(k.counted)} ج فوق حد التحويل — ${branchName(c.branch)} · ${c.date}. راجع التحويل للبنك او الخزنة الرئيسية.`]);
+    if(k.investigate&&c.followStatus!=="تم الحل")alerts.push(["red",`فرق خارج الحد المسموح به بمتابعة ${c.followStatus} — ${branchName(c.branch)} · ${fmtDate(c.date)} · مسؤول ${c.followOwner||"غير مسجل"} · موعد المتابعة ${fmtDate(c.followDue)||"غير مسجل"}.`]);
+    if(!c.verifier)alerts.push(["amber",`لا مراجع ثان للعد — ${branchName(c.branch)} · ${fmtDate(c.date)}.`]);
+    if(k.recountDiff!=null&&Math.abs(k.recountDiff)>=0.005)alerts.push(["red",`إعادة عد المراجع تختلف ${fmt(k.recountDiff)} ج عن عد الأمين — ${branchName(c.branch)} · ${fmtDate(c.date)}. أعد العد بحضور الطرفين.`]);
+    if(k.floatLeft>k.counted+0.005)alerts.push(["red",`النقدية المتبقية لليوم التالي أكبر من المعدود — ${branchName(c.branch)} · ${fmtDate(c.date)}.`]);
+    if(k.counted>settingsOf().dropThreshold&&settingsOf().dropThreshold>0)alerts.push(["amber",`نقدية متراكمة ${fmt(k.counted)} ج فوق حد التحويل — ${branchName(c.branch)} · ${fmtDate(c.date)}. راجع التحويل للبنك أو الخزنة الرئيسية.`]);
   });
-  depositRows().filter(t=>t.ageDays>2||t.depositStatus==="متاخر يحتاج متابعة").forEach(t=>
-    alerts.push(["red",`تحويل لم يثبت ظهوره منذ ${t.ageDays} يوم — ${branchName(t.branch)} · ${t.date} · ${fmt(t.amount)} ج · ${t.ref}.`]));
+  depositRows().filter(t=>t.ageDays>2||t.depositStatus==="متأخر يحتاج متابعة").forEach(t=>
+    alerts.push(["red",`تحويل لم يثبت ظهوره منذ ${t.ageDays} يوم — ${branchName(t.branch)} · ${fmtDate(t.date)} · ${fmt(t.amount)} ج · ${t.ref}.`]));
   state.pettyFunds.forEach(f=>{const k=pettyCalc(f);
     if(Math.abs(k.diff)>=0.005)alerts.push(["red",`فرق عهدة نثرية ${fmt(k.diff)} ج — ${f.name}. راجع العد والسندات قبل الاستعاضة.`]);
-    if(k.missingReceipt)alerts.push(["amber",`${k.missingReceipt} سند عهدة بلا ايصال — ${f.name}.`]);
+    if(k.missingReceipt)alerts.push(["amber",`${k.missingReceipt} سند عهدة بلا إيصال — ${f.name}.`]);
     if(k.overLimit)alerts.push(["amber",`${k.overLimit} سند عهدة فوق حد الصرف — ${f.name}.`]);
     if(k.noApprover)alerts.push(["amber",`${k.noApprover} سند عهدة بلا معتمد — ${f.name}.`]);
   });
@@ -924,7 +942,7 @@ document.addEventListener("click",e=>{
     $("cDepositBag").value=c.depositBag||"";$("cVerifier").value=c.verifier||"";$("cRecount").value=c.recount??"";
     $("cVarianceCategory").value=c.varianceCategory||"";$("cFollowOwner").value=c.followOwner||"";
     $("cFollowDue").value=c.followDue||"";$("cFollowStatus").value=c.followStatus||"مفتوح";$("cOpenItems").value=c.openItems||"";
-    $("closingFormTitle").textContent="✏️ تعديل إغلاق — "+(branchName(c.branch)||c.branch)+" · "+c.date;
+    $("closingFormTitle").textContent="✏️ تعديل إغلاق — "+(branchName(c.branch)||c.branch)+" · "+fmtDate(c.date);
     $("closingForm").scrollIntoView({behavior:"smooth"}); }
   if(act==="del-c"){ const dc=state.closings.find(x=>x.id===id); if(dc&&guardLocked(dc.date))return; if(!confirm("حذف هذا الإغلاق؟ حركاته ستبقى وستظهر كحركات بلا إغلاق في الفحوصات.")) return;
     state.closings=state.closings.filter(x=>x.id!==id);
@@ -942,12 +960,12 @@ document.addEventListener("click",e=>{
     $("pfAmount").value=f.fundAmount;$("pfLimit").value=f.perPayoutLimit;$("pfCounted").value=f.countedCash;$("pfNote").value=f.note||"";
     $("pettyFundFormTitle").textContent="✏️ تعديل عهدة — "+f.name;$("pettyFundForm").scrollIntoView({behavior:"smooth"});}
   if(act==="del-pf"){const f=state.pettyFunds.find(x=>x.id===id);if(!f)return;
-    if(state.pettyVouchers.some(v=>v.fundId===id)){toast("لا تحذف عهدة لها سندات. احذف السندات اولا بعد اخذ نسخة.");return;}
+    if(state.pettyVouchers.some(v=>v.fundId===id)){toast("لا تحذف عهدة لها سندات. احذف السندات أولا بعد أخذ نسخة.");return;}
     if(!confirm("حذف هذه العهدة؟"))return;state.pettyFunds=state.pettyFunds.filter(x=>x.id!==id);
     audit("حذف عهدة نثرية",f.name);render();toast("حذفت العهدة.");}
   if(act==="replenish-pf"){const f=state.pettyFunds.find(x=>x.id===id);if(!f)return;const k=pettyCalc(f);
-    if(!k.open.length){toast("لا سندات مفتوحة للاستعاضة.");return;}
-    if(!confirm("استعاضة "+f.name+" بمبلغ "+fmt(k.replenishment)+" ج بعد مراجعة "+k.open.length+" سند؟ ستصبح السندات مستعاضة ويرجع المعدود الى مبلغ العهدة."))return;
+    if(!k.open.length){toast("لا سندات لم تستعاض بعد للاستعاضة.");return;}
+    if(!confirm("استعاضة "+f.name+" بمبلغ "+fmt(k.replenishment)+" ج بعد مراجعة "+k.open.length+" سند؟ ستصبح السندات مستعاضة ويرجع المعدود إلى مبلغ العهدة."))return;
     const today=new Date().toISOString().slice(0,10);
     k.open.forEach(v=>{v.status="مستعاض";v.replenishedDate=today;});
     f.countedCash=f.fundAmount;audit("استعاضة عهدة نثرية",f.name+" "+fmt(k.replenishment));
@@ -978,10 +996,10 @@ $("closingForm").addEventListener("submit",e=>{
   if((old&&guardLocked(old.date))||guardLocked(data.date))return;
   const errors=validateClosingData(data,id||null);
   if(errors.length){toast(errors.join("، "));return;}
-  if(id){ Object.assign(old,data); audit("تعديل اغلاق",branchName(data.branch)+" "+data.date); toast("حفظ تعديل الاغلاق."); }
+  if(id){ Object.assign(old,data); audit("تعديل إغلاق",branchName(data.branch)+" "+data.date); toast("حفظ تعديل الإغلاق."); }
   else{ const c={id:uid("C"),...data,blindRevealed:false,denoms:Object.fromEntries(DENOMS.map(d=>[String(d),0])),
       checklist:CHECK_ITEMS.map(()=>false)};
-    state.closings.push(c); state.selectedId=c.id; audit("انشاء اغلاق",branchName(data.branch)+" "+data.date); toast("اضيف الاغلاق — عد فئاته الان بالاسفل."); }
+    state.closings.push(c); state.selectedId=c.id; audit("إنشاء إغلاق",branchName(data.branch)+" "+data.date); toast("أضيف الإغلاق — عد فئاته الأن بالأسفل."); }
   if(state.mode==="empty")state.mode="real";
   e.target.reset(); $("cId").value=""; $("closingFormTitle").textContent="➕ إغلاق يومي جديد"; render();
 });
@@ -997,7 +1015,7 @@ $("txnForm").addEventListener("submit",e=>{
   if((old&&guardLocked(old.date))||guardLocked(data.date))return;
   const errors=validateTxnData(data); if(errors.length){toast(errors.join("، "));return;}
   if(id){ Object.assign(old,data); audit("تعديل حركة",data.ref); toast("حفظ تعديل الحركة."); }
-  else{ state.txns.push({id:uid("T"),...data}); audit("انشاء حركة",data.ref); toast("اضيفت الحركة."); }
+  else{ state.txns.push({id:uid("T"),...data}); audit("إنشاء حركة",data.ref); toast("اضيفت الحركة."); }
   if(state.mode==="empty")state.mode="real";
   e.target.reset(); $("tId").value=""; $("txnFormTitle").textContent="➕ حركة خزينة جديدة"; render();
 });
@@ -1006,14 +1024,14 @@ $("tCancel").addEventListener("click",()=>{ $("txnForm").reset(); $("tId").value
 ["fBranch","fDate","fStatus","fType"].forEach(id=>$(id).addEventListener("change",render));
 $("fSearch").addEventListener("input",render);
 $("btnRevealCount").addEventListener("click",()=>{const c=selectedClosing();if(!c)return;
-  if(guardLocked(c.date))return;c.blindRevealed=true;audit("اظهار فرق العد الاعمى",branchName(c.branch)+" "+c.date);render();});
+  if(guardLocked(c.date))return;c.blindRevealed=true;audit("إظهار فرق العد من دون رؤية المتوقع",branchName(c.branch)+" "+fmtDate(c.date));render();});
 $("btnBlindReset").addEventListener("click",()=>{const c=selectedClosing();if(!c)return;
-  if(guardLocked(c.date))return;c.blindRevealed=false;render();toast("اخفي المتوقع لعد اعمى جديد.");});
+  if(guardLocked(c.date))return;c.blindRevealed=false;render();toast("تم إخفاء المبلغ المتوقع لبدء عد جديد.");});
 $("settingsForm").addEventListener("submit",e=>{e.preventDefault();
   const data={tolerance:Number($("sTolerance").value),standardFloat:Number($("sStandardFloat").value),
     dropThreshold:Number($("sDropThreshold").value)};
-  if(Object.values(data).some(v=>!isFinite(v)||v<0)){toast("حدود الرقابة يجب ان تكون ارقاما غير سالبة.");return;}
-  state.settings=data;audit("حدود رقابة","سماح "+data.tolerance+" عهدة غد "+data.standardFloat);
+  if(Object.values(data).some(v=>!isFinite(v)||v<0)){toast("حدود الرقابة يجب أن تكون ارقاما غير سالبة.");return;}
+  state.settings=data;audit("حدود رقابة","سماح "+data.tolerance+" نقدية متبقية لليوم التالي "+data.standardFloat);
   if(state.mode==="empty")state.mode="real";render();toast("حفظت حدود الرقابة.");});
 $("pettyFundForm").addEventListener("submit",e=>{e.preventDefault();const id=$("pfId").value;
   const data={branch:$("pfBranch").value,name:$("pfName").value.trim(),custodian:$("pfCustodian").value.trim(),
@@ -1021,7 +1039,7 @@ $("pettyFundForm").addEventListener("submit",e=>{e.preventDefault();const id=$("
     countedCash:Number($("pfCounted").value),note:$("pfNote").value.trim()};
   const errors=validatePettyFundData(data);if(errors.length){toast(errors.join("، "));return;}
   if(id){Object.assign(state.pettyFunds.find(f=>f.id===id),data);audit("تعديل عهدة نثرية",data.name);}
-  else{state.pettyFunds.push({id:uid("PF"),...data});audit("انشاء عهدة نثرية",data.name);}
+  else{state.pettyFunds.push({id:uid("PF"),...data});audit("إنشاء عهدة نثرية",data.name);}
   if(state.mode==="empty")state.mode="real";e.target.reset();$("pfId").value="";
   $("pettyFundFormTitle").textContent="➕ عهدة نثرية جديدة";render();toast("حفظت العهدة.");});
 $("pfCancel").addEventListener("click",()=>{$("pettyFundForm").reset();$("pfId").value="";
@@ -1035,7 +1053,7 @@ $("pettyVoucherForm").addEventListener("submit",e=>{e.preventDefault();const id=
   if(guardLocked(data.date))return;
   const errors=validatePettyVoucherData(data,id||null);if(errors.length){toast(errors.join("، "));return;}
   if(id){Object.assign(old,data);audit("تعديل سند عهدة",data.voucherNo);}
-  else{state.pettyVouchers.push({id:uid("PV"),...data});audit("انشاء سند عهدة",data.voucherNo);}
+  else{state.pettyVouchers.push({id:uid("PV"),...data});audit("إنشاء سند عهدة",data.voucherNo);}
   if(state.mode==="empty")state.mode="real";e.target.reset();$("pvId").value="";
   $("pettyVoucherFormTitle").textContent="➕ سند صرف جديد";render();toast("حفظ السند.");});
 $("pvCancel").addEventListener("click",()=>{$("pettyVoucherForm").reset();$("pvId").value="";
@@ -1054,86 +1072,155 @@ function downloadCsv(name,headers,rows){
   const lines=[headers.join(",")].concat(rows.map(r=>r.map(csvCell).join(",")));
   downloadBlob(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"}),name);
 }
+const IMPORT_HEADERS=["نوع السجل","التاريخ","الفرع","نوع الحركة","الفئة","المبلغ","المرجع","ملحوظة","مرجع المستند","من اعتمد","حالة وصول التحويل","رقم كيس الإيداع",
+ "الرصيد الافتتاحي","أمين الخزينة","المشرف","المستلم التالي","سبب العجز أو الفائض","ملحوظة التسليم","الوردية","الدرج أو الخزنة الفرعية","النقدية المتبقية لليوم التالي","المراجع الثاني","إعادة عد المراجع","تصنيف الفرق","مسؤول متابعة الفرق","موعد متابعة الفرق","حالة متابعة الفرق","بنود مفتوحة للتسليم","ظهر المتوقع بعد العد",
+ "عدد فئة 200","عدد فئة 100","عدد فئة 50","عدد فئة 20","عدد فئة 10","عدد فئة 5","عدد فئة 1","عدد فئة 0.5","بنود قائمة الإغلاق المكتملة",
+ "بند إغلاق 1","بند إغلاق 2","بند إغلاق 3","بند إغلاق 4","بند إغلاق 5",
+ "اسم العهدة","مبلغ العهدة الثابت","حد الصرف للسند الواحد","النقدية المعدودة","رقم السند","المستلم","يوجد إيصال","حالة السند","تاريخ الاستعاضة"];
+const branchLabel=code=>code+" - "+branchName(code);
+function unifiedRows(kind){
+  const blank=()=>IMPORT_HEADERS.map(()=>"");
+  const set=(row,idx,val)=>{row[idx]=val;};
+  if(kind==="transaction")return state.txns.map(t=>{const r=blank();
+    r[0]="حركة خزينة";r[1]=fmtDate(t.date);r[2]=branchLabel(t.branch);r[3]=t.type;r[4]=t.category;r[5]=t.amount;
+    r[6]=t.ref;r[7]=t.note;r[8]=t.evidenceRef;r[9]=t.approvedBy;r[10]=t.depositStatus;r[11]=t.depositBag;return r;});
+  if(kind==="closing")return state.closings.map(c=>{const k=closingCalc(c);const r=blank();
+    r[0]="إغلاق يومي";r[1]=fmtDate(c.date);r[2]=branchLabel(c.branch);r[7]=c.note;r[11]=c.depositBag;
+    r[12]=c.opening;r[13]=c.custodian;r[14]=c.supervisor;r[15]=c.receiver;r[16]=c.varianceNote;r[17]=c.handoverNote;
+    r[18]=c.shift;r[19]=c.drawer;r[20]=c.floatLeft;r[21]=c.verifier;r[22]=c.recount??"";r[23]=c.varianceCategory;
+    r[24]=c.followOwner;r[25]=fmtDate(c.followDue);r[26]=c.followStatus;r[27]=c.openItems;r[28]=c.blindRevealed?"نعم":"لا";
+    DENOMS.forEach((d,di)=>{r[29+di]=Number(c.denoms[String(d)])||0;});
+    r[37]=k.done;CHECK_ITEMS.forEach((_,ci)=>{r[38+ci]=c.checklist[ci]?"نعم":"لا";});return r;});
+  const funds=state.pettyFunds.map(f=>{const r=blank();
+    r[0]="عهدة نثرية";r[2]=branchLabel(f.branch);r[7]=f.note;r[13]=f.custodian;
+    r[43]=f.name;r[44]=f.fundAmount;r[45]=f.perPayoutLimit;r[46]=f.countedCash;return r;});
+  const vouchers=state.pettyVouchers.map(v=>{const f=state.pettyFunds.find(x=>x.id===v.fundId);const r=blank();
+    r[0]="سند صرف عهدة";r[1]=fmtDate(v.date);r[2]=f?branchLabel(f.branch):"";r[4]=v.category;r[5]=v.amount;
+    r[6]=v.voucherNo;r[7]=v.note;r[9]=v.approvedBy;r[43]=f?f.name:"";r[47]=v.voucherNo;r[48]=v.payee;
+    r[49]=v.receipt==="yes"?"نعم":"لا";r[50]=v.status;r[51]=fmtDate(v.replenishedDate);return r;});
+  return funds.concat(vouchers);
+}
 $("btnExport").addEventListener("click",()=>{
-  downloadCsv("cash-treasury-transactions.csv",["record_type","date","branch","type","category","amount","reference","note","evidence_ref","approved_by","deposit_status","deposit_bag"],
-    state.txns.map(t=>["transaction",t.date,t.branch,t.type,t.category,t.amount,t.ref,t.note,t.evidenceRef,t.approvedBy,t.depositStatus,t.depositBag]));
-  toast("صدرت "+state.txns.length+" حركة CSV.");
+  downloadCsv("cash-treasury-transactions.csv",IMPORT_HEADERS,unifiedRows("transaction"));
+  toast("تم تصدير "+state.txns.length+" حركة إلى ملف CSV، والتواريخ فيه بصيغة يوم/شهر/سنة.");
 });
 $("btnExportClosings").addEventListener("click",()=>{
-  downloadCsv("cash-treasury-closings.csv",
-   ["record_type","date","branch","opening","custodian","supervisor","receiver","variance_note","handover_note","note","shift","drawer","float_left","deposit_bag","verifier","recount","variance_category","follow_owner","follow_due","follow_status","open_items","d200","d100","d50","d20","d10","d5","d1","d0_5","checklist_done"],
-   state.closings.map(c=>{const k=closingCalc(c);return ["closing",c.date,c.branch,c.opening,c.custodian,c.supervisor,c.receiver,c.varianceNote,c.handoverNote,c.note,
-     c.shift,c.drawer,c.floatLeft,c.depositBag,c.verifier,c.recount??"",c.varianceCategory,c.followOwner,c.followDue,c.followStatus,c.openItems,
-     ...DENOMS.map(d=>Number(c.denoms[String(d)])||0),k.done];}));
-  toast("صدرت "+state.closings.length+" اغلاقا CSV.");
+  downloadCsv("cash-treasury-closings.csv",IMPORT_HEADERS,unifiedRows("closing"));
+  toast("تم تصدير "+state.closings.length+" إغلاق إلى ملف CSV، والتواريخ فيه بصيغة يوم/شهر/سنة.");
 });
 $("btnExportPetty").addEventListener("click",()=>{
-  const rows=state.pettyFunds.map(f=>["petty_fund","",f.branch,"","","","","",f.custodian,"","","","","","","","","","","","",
-    f.name,f.fundAmount,f.perPayoutLimit,f.countedCash,"","","","",""])
-    .concat(state.pettyVouchers.map(v=>{const f=state.pettyFunds.find(x=>x.id===v.fundId);
-      return ["petty_voucher",v.date,f?f.branch:"","",v.category,v.amount,v.voucherNo,v.note,"",v.approvedBy,"","","","","","","","","","","",
-        f?f.name:"","","","",v.voucherNo,v.payee,v.receipt,v.status,v.replenishedDate];}));
-  downloadCsv("cash-treasury-petty.csv",
-    ["record_type","date","branch","type","category","amount","reference","note","custodian","approved_by","deposit_status","deposit_bag","shift","drawer","float_left","verifier","recount","variance_category","follow_owner","follow_due","follow_status","fund_name","fund_amount","per_payout_limit","counted_cash","voucher_no","payee","receipt","voucher_status","replenished_date"],rows);
-  toast("صدرت العهد والسندات CSV.");
+  downloadCsv("cash-treasury-petty.csv",IMPORT_HEADERS,unifiedRows("petty"));
+  toast("تم تصدير العهد النثرية وسنداتها إلى ملف CSV، والتواريخ فيه بصيغة يوم/شهر/سنة.");
 });
 function parseCSV(text){
+  const firstLine=String(text||"").split(/\r?\n/)[0]||"";
+  const delim=(firstLine.split(";").length>firstLine.split(",").length)?";":",";
   const rows=[]; let row=[],cell="",quoted=false;
   const s=String(text||"").replace(/^\ufeff/,"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
   for(let i=0;i<s.length;i++){ const ch=s[i];
     if(quoted){ if(ch==='"'){ if(s[i+1]==='"'){cell+='"';i++;} else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted=true;
-    else if(ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n"){ row.push(cell); cell=""; if(row.some(c=>c.trim()!=="")) rows.push(row); row=[]; }
     else cell+=ch; }
   row.push(cell); if(row.some(c=>c.trim()!=="")) rows.push(row);
   return rows;
 }
-const normHeader=s=>String(s??"").trim().toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/[ً-ٟ]/g,"").replace(/[_-]+/g," ").replace(/\s+/g," ");
+const normHeader=s=>arDigits(s).trim().toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[ً-ٰٟـ]/g,"").replace(/[_\-\/()%.:,;|]+/g," ").replace(/\s+/g," ").trim();
 const ALIASES={
- record_type:["record type","record_type","نوع السجل","السجل"],date:["date","التاريخ","اليوم"],branch:["branch","الفرع","رمز الفرع","اسم الفرع"],
- type:["type","النوع","نوع الحركة"],category:["category","الفئة","البيان"],amount:["amount","المبلغ"],reference:["reference","ref","المرجع"],
- opening:["opening","الافتتاحي","الرصيد الافتتاحي"],custodian:["custodian","امين الخزينة"],supervisor:["supervisor","المشرف"],
- receiver:["receiver","المستلم"],variance_note:["variance note","سبب الفرق","سبب العجز او الفائض"],
- handover_note:["handover note","ملحوظة التسليم"],note:["note","ملحوظة"],checklist_done:["checklist done","بنود مكتملة"],
- shift:["shift","الوردية"],drawer:["drawer","الدرج","الخزنة الفرعية"],
- float_left:["float left","عهدة الغد","العهدة المتروكة"],deposit_bag:["deposit bag","رقم كيس الايداع","كيس الايداع"],
- verifier:["verifier","المراجع الثاني"],recount:["recount","اعادة العد"],
- variance_category:["variance category","تصنيف الفرق"],follow_owner:["follow owner","مسؤول متابعة الفرق"],
- follow_due:["follow due","تاريخ متابعة الفرق"],follow_status:["follow status","حالة متابعة الفرق"],
- open_items:["open items","بنود مفتوحة"],evidence_ref:["evidence ref","مرجع المستند"],
- approved_by:["approved by","المعتمد"],deposit_status:["deposit status","حالة ظهور التحويل"],
- fund_name:["fund name","اسم العهدة"],fund_amount:["fund amount","مبلغ العهدة الثابت"],
- per_payout_limit:["per payout limit","حد الصرف"],counted_cash:["counted cash","النقدية المعدودة"],
- voucher_no:["voucher no","رقم السند"],payee:["payee","المستلم"],receipt:["receipt","يوجد ايصال","الايصال"],
- voucher_status:["voucher status","حالة السند"],replenished_date:["replenished date","تاريخ الاستعاضة"],
- d200:["d200","فئة 200"],d100:["d100","فئة 100"],d50:["d50","فئة 50"],d20:["d20","فئة 20"],d10:["d10","فئة 10"],
- d5:["d5","فئة 5"],d1:["d1","فئة 1"],d0_5:["d0 5","d0.5","فئة 0.5"]};
+ record_type:["record type","record_type","نوع السجل","السجل"],
+ date:["date","transaction date","التاريخ","اليوم","تاريخ الحركة","تاريخ الإغلاق"],
+ branch:["branch","الفرع","رمز الفرع","اسم الفرع"],
+ type:["type","transaction type","النوع","نوع الحركة"],
+ category:["category","الفئة","البيان","فئة المصروف","فئة الحركة"],
+ amount:["amount","المبلغ","قيمة الحركة"],
+ reference:["reference","ref","المرجع","رقم المرجع"],
+ opening:["opening","opening balance","الرصيد الافتتاحي","الافتتاحي"],
+ custodian:["custodian","أمين الخزينة","أمين العهدة","الأمين"],
+ supervisor:["supervisor","المشرف","المشرف المعتمد"],
+ receiver:["receiver","next receiver","المستلم التالي","المستلم"],
+ variance_note:["variance note","سبب الفرق","سبب العجز أو الفائض"],
+ handover_note:["handover note","ملحوظة التسليم"],
+ note:["note","notes","ملحوظة","ملاحظات"],
+ checklist_done:["checklist done","بنود قائمة الإغلاق المكتملة","بنود مكتملة"],
+ check1:["check1","بند إغلاق 1"],check2:["check2","بند إغلاق 2"],check3:["check3","بند إغلاق 3"],
+ check4:["check4","بند إغلاق 4"],check5:["check5","بند إغلاق 5"],
+ blind_revealed:["blind revealed","ظهر المتوقع بعد العد"],
+ shift:["shift","الوردية"],drawer:["drawer","الدرج","الخزنة الفرعية","الدرج أو الخزنة الفرعية"],
+ float_left:["float left","النقدية المتبقية لليوم التالي","عهدة الغد","العهدة المتروكة"],
+ deposit_bag:["deposit bag","رقم كيس الإيداع","كيس الإيداع"],
+ verifier:["verifier","المراجع الثاني","المراجع الثاني للعد"],
+ recount:["recount","إعادة عد المراجع","إعادة العد"],
+ variance_category:["variance category","تصنيف الفرق"],
+ follow_owner:["follow owner","مسؤول متابعة الفرق"],
+ follow_due:["follow due","موعد متابعة الفرق","تاريخ متابعة الفرق"],
+ follow_status:["follow status","حالة متابعة الفرق"],
+ open_items:["open items","بنود مفتوحة للتسليم","بنود مفتوحة"],
+ evidence_ref:["evidence ref","مرجع المستند"],
+ approved_by:["approved by","من اعتمد","المعتمد","من اعتمد الصرف"],
+ deposit_status:["deposit status","حالة وصول التحويل","حالة ظهور التحويل"],
+ fund_name:["fund name","اسم العهدة"],
+ fund_amount:["fund amount","مبلغ العهدة الثابت","المبلغ الثابت"],
+ per_payout_limit:["per payout limit","حد الصرف للسند الواحد","حد الصرف"],
+ counted_cash:["counted cash","النقدية المعدودة"],
+ voucher_no:["voucher no","voucher number","رقم السند"],
+ payee:["payee","المستلم"],
+ receipt:["receipt","يوجد إيصال","الإيصال"],
+ voucher_status:["voucher status","حالة السند"],
+ replenished_date:["replenished date","تاريخ الاستعاضة"],
+ d200:["d200","عدد فئة 200","فئة 200"],d100:["d100","عدد فئة 100","فئة 100"],
+ d50:["d50","عدد فئة 50","فئة 50"],d20:["d20","عدد فئة 20","فئة 20"],
+ d10:["d10","عدد فئة 10","فئة 10"],d5:["d5","عدد فئة 5","فئة 5"],
+ d1:["d1","عدد فئة 1","فئة 1"],d0_5:["d0 5","d0.5","عدد فئة 0.5","فئة 0.5"]};
 function parseAmountAr(v){
   if(v==null||String(v).trim()==="")return null;
-  let s=String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/٫/g,".").trim();
-  const neg=/^\(.*\)$/.test(s);s=s.replace(/^\(|\)$/g,"");
-  s=s.replace(/(EGP|ج\.?م\.?|جنيه|\$)/gi,"").replace(/٬|,/g,"").trim();
+  let s=arDigits(v).replace(/٫/g,".").replace(/[\u00a0\s]/g,"").trim();
+  let neg=false;
+  if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}
+  if(/-$/.test(s)){neg=true;s=s.slice(0,-1);}
+  s=s.replace(/(EGP|ج\.?م\.?|جنيه|\$|%|٪)/gi,"").replace(/٬/g,",").trim();
+  if(/^[+-]?\d+,\d{1,2}$/.test(s))s=s.replace(",",".");
+  else s=s.replace(/,/g,"");
   if(!/^[+-]?\d+(\.\d+)?$/.test(s))return NaN;
   const n=parseFloat(s);return Math.round((neg?-Math.abs(n):n)*100)/100;
 }
 function excelDateToISO(v){
-  const s=String(v??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
-  if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
-  let m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-  if(m)return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
-  const n=parseFloat(s);
-  if(!isNaN(n)&&n>20000&&n<80000)return new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000).toISOString().slice(0,10);
+  if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);
+  let s=arDigits(v).trim();if(!s)return s;
+  s=s.replace(/\s+\d{1,2}:\d{2}(:\d{2})?(\s*[AP]M)?$/i,"").trim();
+  let m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+  if(m)return m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0");
+  m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/);
+  if(m){const y=m[3].length===2?"20"+m[3]:m[3];
+    return y+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");}
+  const months={"يناير":1,"فبراير":2,"مارس":3,"ابريل":4,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"اغسطس":8,"أغسطس":8,"سبتمبر":9,"اكتوبر":10,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12,
+    jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+  m=s.match(/^(\d{1,2})[\s\-]+([^\s\-]+)[\s\-]+(\d{4})$/);
+  if(m&&months[m[2].toLowerCase()])return m[3]+"-"+String(months[m[2].toLowerCase()]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
+  if(/^\d+(\.\d+)?$/.test(s)){
+    const n=parseFloat(s);
+    if(n>20000&&n<80000)return new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000).toISOString().slice(0,10);
+  }
   return s;
 }
 function importPreview(rows){
-  if(!rows||rows.length<2)throw new Error("الملف لا يحتوي صف عناوين وصفوف بيانات");
+  if(!rows||rows.length<2)throw new Error("الملف لا يحتوي على صف عناوين وصفوف بيانات. تأكد أن أول صف فيه عناوين الأعمدة وأن تحته بيانات.");
   const head=rows[0].map(normHeader),idx={};
-  Object.keys(ALIASES).forEach(f=>{idx[f]=-1;ALIASES[f].forEach(a=>{const i=head.indexOf(normHeader(a));if(i>=0&&idx[f]<0)idx[f]=i;});});
-  if(idx.date<0||idx.branch<0)throw new Error("يلزم عمودا التاريخ والفرع");
+  const usedCols=new Set();Object.keys(ALIASES).forEach(f=>{idx[f]=-1;for(const a of ALIASES[f]){const i=head.indexOf(normHeader(a));if(i>=0&&!usedCols.has(i)){idx[f]=i;usedCols.add(i);break;}}});
+  if(idx.date<0||idx.branch<0)throw new Error("لم نتعرف على عمود التاريخ أو عمود الفرع في عناوين الأعمدة. سم العمودين التاريخ والفرع.");
   const accepted=[],rejected=[],newBranches={};
   const branchOf=v=>{
-    v=String(v||"").trim(); if(state.branches[v])return v;
+    v=String(v||"").trim();
+    const codeName=v.match(/^([A-Za-z0-9_-]+)\s*-\s*(.+)$/);
+    if(codeName){
+      if(state.branches[codeName[1]]){
+        if(/^فرع \d+$/.test(state.branches[codeName[1]]))newBranches[codeName[1]]=codeName[2].trim();
+        return codeName[1];
+      }
+      if(!newBranches[codeName[1]])newBranches[codeName[1]]=codeName[2].trim();
+      return codeName[1];
+    }
+    if(state.branches[v])return v;
     const byName=Object.keys(state.branches).find(k=>state.branches[k]===v); if(byName)return byName;
     const pending=Object.keys(newBranches).find(k=>newBranches[k]===v); if(pending)return pending;
     if(!v)return "";
@@ -1145,51 +1232,54 @@ function importPreview(rows){
   rows.slice(1).forEach((r,n)=>{
     const rowNo=n+2,get=f=>idx[f]>=0?String(r[idx[f]]??"").trim():"",errors=[];
     const rawType=normHeader(get("record_type"));
-    const kind=/petty fund|عهدة نثرية/.test(rawType)?"petty_fund":
-      /petty voucher|سند عهدة/.test(rawType)?"petty_voucher":
+    const kind=/petty fund|عهده نثريه/.test(rawType)?"petty_fund":
+      /petty voucher|سند صرف|سند عهده/.test(rawType)?"petty_voucher":
       /closing|اغلاق/.test(rawType)?"closing":"transaction";
     const date=kind==="petty_fund"?"":excelDateToISO(get("date")),branch=branchOf(get("branch"));
-    if(kind!=="petty_fund"&&!validDate(date))errors.push("تاريخ غير صالح: "+(get("date")||"فارغ"));
-    if(!branch)errors.push("الفرع فارغ");
-    if(validDate(date)&&isLocked(date))errors.push("الشهر "+date.slice(0,7)+" مقفل");
+    if(kind!=="petty_fund"&&!validDate(date))errors.push("التاريخ غير صحيح: «"+(get("date")||"فارغ")+"». اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
+    if(!branch)errors.push("اسم الفرع أو رمزه فارغ");
+    if(validDate(date)&&isLocked(date))errors.push("شهر "+fmtMonth(date)+" مقفل، فلا يمكن الاستيراد داخله. افتح قفل الشهر أولا إن كان التصحيح مقصودا");
     if(kind==="closing"){
       const opening=parseAmountAr(get("opening"));
-      if(opening==null||isNaN(opening)||opening<0)errors.push("الافتتاحي يجب ان يكون رقما غير سالب");
-      if(!get("custodian"))errors.push("امين الخزينة مطلوب");
+      if(opening==null||isNaN(opening)||opening<0)errors.push("الرصيد الافتتاحي يجب أن يكون رقما غير سالب");
+      if(!get("custodian"))errors.push("اسم أمين الخزينة مطلوب");
       const key=branch+"|"+date;
-      if(!errors.length&&closingKeys.has(key))errors.push("اغلاق مكرر للفرع واليوم");
+      if(!errors.length&&closingKeys.has(key))errors.push("يوجد إغلاق لهذا الفرع في هذا اليوم بالفعل");
       const denoms={};
       DENOMS.forEach(d=>{const f=d===0.5?"d0_5":"d"+d;const v=get(f)===""?0:parseAmountAr(get(f));
-        if(v==null||isNaN(v)||!Number.isInteger(v)||v<0)errors.push("عدد فئة "+d+" غير صالح");else denoms[String(d)]=v;});
+        if(v==null||isNaN(v)||!Number.isInteger(v)||v<0)errors.push("عدد فئة "+d+" يجب أن يكون عددا صحيحا غير سالب");else denoms[String(d)]=v;});
       let done=get("checklist_done")===""?0:parseAmountAr(get("checklist_done"));
-      if(done==null||isNaN(done)||!Number.isInteger(done)||done<0||done>CHECK_ITEMS.length)errors.push("بنود مكتملة يجب ان تكون من 0 الى "+CHECK_ITEMS.length);
+      if(done==null||isNaN(done)||!Number.isInteger(done)||done<0||done>CHECK_ITEMS.length)errors.push("عدد بنود قائمة الإغلاق المكتملة يجب أن يكون من 0 إلى "+CHECK_ITEMS.length);
       if(errors.length){rejected.push({row:rowNo,errors});return;}
       closingKeys.add(key);
       const floatLeft=get("float_left")===""?settingsOf().standardFloat:parseAmountAr(get("float_left"));
       const recount=get("recount")===""?null:parseAmountAr(get("recount"));
-      if(floatLeft==null||isNaN(floatLeft)||floatLeft<0)errors.push("عهدة الغد غير صالحة");
-      if(recount!=null&&(isNaN(recount)||recount<0))errors.push("اعادة العد غير صالحة");
+      if(floatLeft==null||isNaN(floatLeft)||floatLeft<0)errors.push("النقدية المتبقية لليوم التالي يجب أن تكون رقما غير سالب");
+      if(recount!=null&&(isNaN(recount)||recount<0))errors.push("إعادة عد المراجع يجب أن تكون رقما غير سالب");
       const followDue=get("follow_due")?excelDateToISO(get("follow_due")):"";
-      if(followDue&&!validDate(followDue))errors.push("تاريخ متابعة الفرق غير صالح");
-      if(get("verifier")&&get("verifier")===get("custodian"))errors.push("المراجع الثاني يجب ان يكون غير امين الخزينة");
+      if(followDue&&!validDate(followDue))errors.push("موعد متابعة الفرق غير صحيح. اكتبه بصيغة يوم/شهر/سنة");
+      if(get("verifier")&&get("verifier")===get("custodian"))errors.push("المراجع الثاني يجب أن يكون شخصا آخر غير أمين الخزينة");
       if(errors.length){closingKeys.delete(key);rejected.push({row:rowNo,errors});return;}
       accepted.push({kind,sourceRow:rowNo,data:{id:uid("C"),branch,date,opening,custodian:get("custodian"),
         supervisor:get("supervisor"),receiver:get("receiver"),varianceNote:get("variance_note"),
         handoverNote:get("handover_note"),note:get("note"),shift:get("shift")||"وردية واحدة",
         drawer:get("drawer")||"خزنة الفرع",floatLeft,depositBag:get("deposit_bag"),
-        verifier:get("verifier"),recount,blindRevealed:true,varianceCategory:get("variance_category"),
+        verifier:get("verifier"),recount,blindRevealed:/^(لا|no|false|0)$/i.test(get("blind_revealed"))?false:true,varianceCategory:get("variance_category").replace("خطا عد","خطأ عد").replace("ايصال ناقص","إيصال ناقص").replace("اخرى موثقة","أخرى موثقة"),
         followOwner:get("follow_owner"),followDue,followStatus:get("follow_status")||"مفتوح",
         openItems:get("open_items"),denoms,
-        checklist:CHECK_ITEMS.map((_,i)=>i<done)}});
+        checklist:CHECK_ITEMS.map((_,i)=>{
+          const cv=get("check"+(i+1));
+          return cv===""?i<done:/^(نعم|yes|true|1)$/i.test(cv);
+        })}});
     }else if(kind==="petty_fund"){
       const data={id:uid("PF"),branch,name:get("fund_name")||get("category"),custodian:get("custodian"),
         fundAmount:parseAmountAr(get("fund_amount")),perPayoutLimit:parseAmountAr(get("per_payout_limit"))??0,
         countedCash:parseAmountAr(get("counted_cash"))??0,note:get("note")};
       const known=state.branches[branch]||newBranches[branch];if(!known)errors.push("الفرع غير معروف");
-      if(!data.name)errors.push("اسم العهدة مطلوب");if(!data.custodian)errors.push("امين العهدة مطلوب");
-      if(data.fundAmount==null||isNaN(data.fundAmount)||data.fundAmount<=0)errors.push("مبلغ العهدة يجب ان يكون اكبر من صفر");
-      if(isNaN(data.perPayoutLimit)||data.perPayoutLimit<0)errors.push("حد الصرف غير صالح");
-      if(isNaN(data.countedCash)||data.countedCash<0)errors.push("النقدية المعدودة غير صالحة");
+      if(!data.name)errors.push("اسم العهدة النثرية مطلوب");if(!data.custodian)errors.push("اسم أمين العهدة مطلوب");
+      if(data.fundAmount==null||isNaN(data.fundAmount)||data.fundAmount<=0)errors.push("مبلغ العهدة الثابت يجب أن يكون أكبر من صفر");
+      if(isNaN(data.perPayoutLimit)||data.perPayoutLimit<0)errors.push("حد الصرف للسند الواحد يجب أن يكون رقما غير سالب");
+      if(isNaN(data.countedCash)||data.countedCash<0)errors.push("النقدية المعدودة يجب أن تكون رقما غير سالب");
       if(errors.length){rejected.push({row:rowNo,errors});return;}
       accepted.push({kind,sourceRow:rowNo,data});
     }else if(kind==="petty_voucher"){
@@ -1204,29 +1294,30 @@ function importPreview(rows){
         payee:get("payee")||get("receiver"),category:get("category"),amount,receipt,
         approvedBy:get("approved_by"),status:get("voucher_status")||"مفتوح",
         replenishedDate:get("replenished_date")?excelDateToISO(get("replenished_date")):"",note:get("note")};
-      if(!fundId)errors.push("العهدة غير معروفة: "+(fundName||"فارغة"));
+      if(!fundId)errors.push("العهدة النثرية غير معروفة: «"+(fundName||"فارغة")+"». تأكد أن اسم العهدة مطابق لعهدة موجودة أو موجود في صف عهدة قبل السند");
       if(!data.voucherNo)errors.push("رقم السند مطلوب");
       if(fundId&&(state.pettyVouchers.some(v=>v.fundId===fundId&&v.voucherNo===data.voucherNo)
         ||accepted.some(x=>x.kind==="petty_voucher"&&x.data.fundId===fundId&&x.data.voucherNo===data.voucherNo)))
-        errors.push("رقم السند مكرر في نفس العهدة");
+        errors.push("رقم السند مكرر في العهدة نفسها");
       if(!data.payee)errors.push("المستلم مطلوب");if(!data.category)errors.push("فئة المصروف مطلوبة");
-      if(amount==null||isNaN(amount)||amount<=0)errors.push("مبلغ السند يجب ان يكون اكبر من صفر");
-      if(!receipt)errors.push("حالة الايصال يجب ان تكون نعم او لا");
-      if(!["مفتوح","مستعاض"].includes(data.status))errors.push("حالة السند غير معروفة");
+      if(amount==null||isNaN(amount)||amount<=0)errors.push("مبلغ سند الصرف يجب أن يكون أكبر من صفر");
+      if(!receipt)errors.push("حدد هل يوجد إيصال للسند: نعم أو لا");
+      if(!["مفتوح","مستعاض"].includes(data.status))errors.push("حالة السند غير معروفة. اكتب مفتوح أو مستعاض");
       if(errors.length){rejected.push({row:rowNo,errors});return;}
       accepted.push({kind,sourceRow:rowNo,data});
     }else{
       const amount=parseAmountAr(get("amount"));
-      const data={id:uid("T"),date,branch,type:get("type"),category:get("category"),amount,ref:get("reference"),note:get("note"),
-        evidenceRef:get("evidence_ref"),approvedBy:get("approved_by"),depositStatus:get("deposit_status"),depositBag:get("deposit_bag")};
+      const typeRaw=normHeader(get("type"));const typeMap={receipts:"مقبوضات",receipt:"مقبوضات",payments:"مدفوعات",payment:"مدفوعات",transfers:"تحويلات صادرة",transfer:"تحويلات صادرة"};
+      const data={id:uid("T"),date,branch,type:typeMap[typeRaw]||get("type"),category:get("category"),amount,ref:get("reference"),note:get("note"),
+        evidenceRef:get("evidence_ref"),approvedBy:get("approved_by"),depositStatus:get("deposit_status").replace("متأخر","متأخر").replace("او الخزنة","أو الخزنة"),depositBag:get("deposit_bag")};
       // validate against known+new branches
       const known=state.branches[branch]||newBranches[branch];
       if(!known)errors.push("الفرع غير معروف");
-      if(!["مقبوضات","مدفوعات","تحويلات صادرة"].includes(data.type))errors.push("نوع الحركة غير معروف: "+data.type);
-      if(!data.category)errors.push("الفئة مطلوبة");
-      if(amount==null||isNaN(amount)||amount<=0)errors.push("المبلغ يجب ان يكون اكبر من صفر");
-      if(!data.ref)errors.push("المرجع مطلوب");
-      if(data.depositStatus&&!["في الطريق","ظهر في البنك او الخزنة الرئيسية","متاخر يحتاج متابعة"].includes(data.depositStatus))errors.push("حالة ظهور التحويل غير معروفة");
+      if(!["مقبوضات","مدفوعات","تحويلات صادرة"].includes(data.type))errors.push("نوع الحركة غير معروف: «"+data.type+"». اكتب مقبوضات أو مدفوعات أو تحويلات صادرة");
+      if(!data.category)errors.push("فئة المصروف مطلوبة");
+      if(amount==null||isNaN(amount)||amount<=0)errors.push("مبلغ الحركة يجب أن يكون أكبر من صفر");
+      if(!data.ref)errors.push("مرجع الحركة مطلوب");
+      if(data.depositStatus&&!["في الطريق","ظهر في البنك أو الخزنة الرئيسية","متأخر يحتاج متابعة"].includes(data.depositStatus))errors.push("حالة وصول التحويل غير معروفة. اكتب في الطريق أو ظهر في البنك أو الخزنة الرئيسية أو متأخر يحتاج متابعة");
       if(errors.length){rejected.push({row:rowNo,errors});return;}
       accepted.push({kind,sourceRow:rowNo,data});
     }
@@ -1238,11 +1329,11 @@ function showImportPreview(rows,name){
   pendingImportName=name;
   try{pendingImport=importPreview(rows);}catch(err){toast("تعذر الاستيراد: "+err.message);return;}
   const r=pendingImport;
-  let html=`<h3>معاينة الاستيراد — ${esc(name)}</h3><p>صفوف صالحة: <strong>${r.accepted.length}</strong> · اخطاء: <strong>${r.rejected.length}</strong> · فروع جديدة: <strong>${Object.keys(r.newBranches).length}</strong>. لا يطبق شيء قبل التاكيد.</p>`;
+  let html=`<h3>مراجعة البيانات قبل إضافتها — ${esc(name)}</h3><p>صفوف صحيحة: <strong>${r.accepted.length}</strong> · أخطاء: <strong>${r.rejected.length}</strong> · فروع جديدة: <strong>${Object.keys(r.newBranches).length}</strong>. لن يضاف شيء قبل أن تؤكد الإضافة.</p>`;
   if(r.accepted.length)html+='<div class="table-scroll"><table style="min-width:640px"><thead><tr><th>صف</th><th>السجل</th><th>التاريخ</th><th>الفرع</th><th>التفاصيل</th></tr></thead><tbody>'
-    +r.accepted.slice(0,30).map(x=>`<tr><td>${x.sourceRow}</td><td>${x.kind==="closing"?"اغلاق":x.kind==="petty_fund"?"عهدة":x.kind==="petty_voucher"?"سند عهدة":"حركة"}</td><td>${x.data.date||"—"}</td><td>${esc(state.branches[x.data.branch]||r.newBranches[x.data.branch]||x.data.branch)}</td><td class="wrap-cell">${esc(x.kind==="closing"?("افتتاحي "+fmt(x.data.opening)):x.kind==="petty_fund"?("عهدة "+x.data.name+" "+fmt(x.data.fundAmount)):x.kind==="petty_voucher"?("سند "+x.data.voucherNo+" "+fmt(x.data.amount)):(x.data.type+" "+fmt(x.data.amount)+" "+x.data.ref))}</td></tr>`).join("")
-    +"</tbody></table></div>"+(r.accepted.length>30?'<p class="small muted">تعرض اول 30 صفا.</p>':"");
-  if(r.rejected.length)html+='<p><strong>اخطاء مرقمة بالصف:</strong></p><ul>'+r.rejected.map(x=>`<li>صف ${x.row}: ${esc(x.errors.join("، "))}</li>`).join("")+"</ul>";
+    +r.accepted.slice(0,30).map(x=>`<tr><td>${x.sourceRow}</td><td>${x.kind==="closing"?"إغلاق يومي":x.kind==="petty_fund"?"عهدة نثرية":x.kind==="petty_voucher"?"سند صرف عهدة":"حركة خزينة"}</td><td>${fmtDate(x.data.date)||"—"}</td><td>${esc(state.branches[x.data.branch]||r.newBranches[x.data.branch]||x.data.branch)}</td><td class="wrap-cell">${esc(x.kind==="closing"?("افتتاحي "+fmt(x.data.opening)):x.kind==="petty_fund"?("عهدة "+x.data.name+" "+fmt(x.data.fundAmount)):x.kind==="petty_voucher"?("سند "+x.data.voucherNo+" "+fmt(x.data.amount)):(x.data.type+" "+fmt(x.data.amount)+" "+x.data.ref))}</td></tr>`).join("")
+    +"</tbody></table></div>"+(r.accepted.length>30?'<p class="small muted">تعرض أول 30 صف.</p>':"");
+  if(r.rejected.length)html+='<p><strong>الأخطاء مرقمة برقم الصف:</strong></p><ul>'+r.rejected.map(x=>`<li>صف ${x.row}: ${esc(x.errors.join("، "))}</li>`).join("")+"</ul>";
   $("importPreview").innerHTML=html;$("importActions").hidden=false;
   $("btnApplyImport").disabled=!r.accepted.length;
 }
@@ -1255,26 +1346,58 @@ $("btnApplyImport").addEventListener("click",()=>{
     else if(x.kind==="petty_voucher"){state.pettyVouchers.push(x.data);np++;}
     else{state.txns.push(x.data);nt++;}});
   if(state.mode==="empty")state.mode="real";
-  audit("استيراد",pendingImportName+" — اغلاقات "+nc+" وحركات "+nt+" وعهد وسندات "+np);
+  audit("استيراد",pendingImportName+" — إغلاقات "+nc+" وحركات "+nt+" وعهد وسندات "+np);
   pendingImport=null;$("importPreview").innerHTML="";$("importActions").hidden=true;render();
-  toast("طبق الاستيراد: "+nc+" اغلاق و"+nt+" حركة و"+np+" عهدة او سند.");
+  toast("تم الاستيراد: "+nc+" إغلاق و"+nt+" حركة و"+np+" عهدة أو سند.");
 });
-$("btnCancelImport").addEventListener("click",()=>{pendingImport=null;$("importPreview").innerHTML="";$("importActions").hidden=true;toast("الغي الاستيراد ولم يطبق شيء.");});
-function rowsFromSpreadsheetML(text){
-  const doc=new DOMParser().parseFromString(text,"text/xml"),rows=[];
-  doc.querySelectorAll("Row").forEach(r=>{const cells=[];
-    r.querySelectorAll("Cell").forEach(c=>{const ix=c.getAttribute("ss:Index")||c.getAttribute("Index");
-      if(ix)while(cells.length<Number(ix)-1)cells.push("");
-      const d=c.querySelector("Data");cells.push(d?d.textContent:"");});
-    if(cells.join("").trim())rows.push(cells);});
-  // skip title/subtitle rows from our export: find header row containing date
-  const hi=rows.findIndex(r=>r.some(c=>["date","التاريخ","اليوم"].includes(normHeader(c))));
-  return hi>0?rows.slice(hi):rows;
+$("btnCancelImport").addEventListener("click",()=>{pendingImport=null;$("importPreview").innerHTML="";$("importActions").hidden=true;toast("تم إلغاء الاستيراد ولم يطبق شيء.");});
+function xmlUnescape(s){
+  return String(s??"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"')
+    .replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(Number(n))).replace(/&amp;/g,"&");
 }
+function sheetsFromSpreadsheetML(text){
+  const sheets=[],wsRe=/<Worksheet[^>]*ss:Name="([^"]*)"[^>]*>([\s\S]*?)<\/Worksheet>/g;let wm;
+  while((wm=wsRe.exec(String(text||"")))!==null){
+    const rows=[],rowRe=/<Row[^>]*>([\s\S]*?)<\/Row>|<Row[^>]*\/>/g;let rm;
+    while((rm=rowRe.exec(wm[2]))!==null){
+      const cells=[],cellRe=/<Cell([^>]*)>([\s\S]*?)<\/Cell>|<Cell([^>]*)\/>/g;let cm;
+      while((cm=cellRe.exec(rm[1]||""))!==null){
+        const attrs=cm[1]||cm[3]||"",inner=cm[2]||"";
+        const idxM=attrs.match(/ss:Index="(\d+)"/);
+        if(idxM)while(cells.length<Number(idxM[1])-1)cells.push("");
+        const mergeM=attrs.match(/ss:MergeAcross="(\d+)"/);
+        const dm=inner.match(/<Data[^>]*>([\s\S]*?)<\/Data>/);
+        cells.push(dm?xmlUnescape(dm[1].replace(/<[^>]+>/g,"")):"");
+        if(mergeM)for(let k=0;k<Number(mergeM[1]);k++)cells.push("");
+      }
+      if(cells.join("").trim())rows.push(cells);
+    }
+    sheets.push({name:xmlUnescape(wm[1]),rows});
+  }
+  return sheets;
+}
+function pickImportRows(sheets){
+  let best=null;
+  (sheets||[]).forEach(sh=>{
+    (sh.rows||[]).slice(0,12).forEach((row,hi)=>{
+      const head=row.map(c=>normHeader(c));
+      let score=0;
+      Object.keys(ALIASES).forEach(f=>{if(ALIASES[f].some(a=>head.includes(normHeader(a))))score++;});
+      if(head.some(h=>["date","التاريخ","اليوم"].includes(h)))score+=4;
+      if(head.some(h=>["branch","الفرع"].includes(h)))score+=4;
+      if(/بيانات للاستيراد|import/i.test(sh.name||""))score+=8;
+      if(sh.rows.length-hi<2)score-=10;
+      if(!best||score>best.score)best={score,rows:sh.rows.slice(hi),sheet:sh.name||""};
+    });
+  });
+  if(!best||best.score<8)throw new Error("لم نجد في الملف ورقة فيها عناوين أعمدة مفهومة وصفوف بيانات. تأكد أن أول صف فيه عناوين مثل التاريخ والفرع والمبلغ.");
+  return best.rows;
+}
+function rowsFromSpreadsheetML(text){return pickImportRows(sheetsFromSpreadsheetML(text));}
 function unzipEntries(buf){
   const dv=new DataView(buf),bytes=new Uint8Array(buf),entries={};let eocd=-1;
   for(let i=buf.byteLength-22;i>=0;i--)if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
-  if(eocd<0)throw new Error("ملف xlsx غير صالح");
+  if(eocd<0)throw new Error("ملف Excel غير صحيح أو تالف. احفظه من Excel بصيغة xlsx ثم حاول مرة أخرى.");
   const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);
   for(let n=0;n<count;n++){
     if(dv.getUint32(off,true)!==0x02014b50)break;
@@ -1288,7 +1411,7 @@ function unzipEntries(buf){
 function inflateEntry(entry){
   if(entry.method===0)return Promise.resolve(entry.data.buffer);
   if(entry.method!==8||typeof DecompressionStream==="undefined")
-    return Promise.reject(new Error("المتصفح لا يدعم فك xlsx، استخدم CSV او xls"));
+    return Promise.reject(new Error("هذا المتصفح لا يستطيع فتح ملف xlsx. استخدم متصفحا حديثا، أو احفظ الملف بصيغة CSV ثم استورده."));
   return new Response(new Blob([entry.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
 }
 function rowsFromXlsx(buf){
@@ -1296,12 +1419,13 @@ function rowsFromXlsx(buf){
   const sharedP=entries["xl/sharedStrings.xml"]
     ?inflateEntry(entries["xl/sharedStrings.xml"]).then(b=>{
       const doc=new DOMParser().parseFromString(new TextDecoder().decode(b),"text/xml");
-      return Array.prototype.map.call(doc.querySelectorAll("si"),si=>si.textContent);})
+      return Array.prototype.map.call(doc.querySelectorAll("si"),si=>si.textContent);
+    })
     :Promise.resolve([]);
   const names=Object.keys(entries).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort();
-  if(!names.length)throw new Error("لا شيت داخل ملف xlsx");
+  if(!names.length)throw new Error("لا توجد ورقة داخل ملف Excel. تأكد أن الملف بصيغة xlsx صحيحة.");
   return Promise.all(names.map(n=>Promise.all([sharedP,inflateEntry(entries[n])]))).then(all=>{
-    for(const [shared,b] of all){
+    const sheets=all.map(([shared,b],si)=>{
       const doc=new DOMParser().parseFromString(new TextDecoder().decode(b),"text/xml"),rows=[];
       doc.querySelectorAll("row").forEach(r=>{const cells=[];
         r.querySelectorAll("c").forEach(c=>{const ref=c.getAttribute("r")||"";let col=0;
@@ -1312,54 +1436,64 @@ function rowsFromXlsx(buf){
           cells[col-1]=val;});
         for(let j=0;j<cells.length;j++)if(cells[j]==null)cells[j]="";
         if(cells.join("").trim())rows.push(cells);});
-      const hi=rows.findIndex(r=>r.some(c=>["date","التاريخ","اليوم"].includes(normHeader(c))));
-      if(hi>=0&&rows.length-hi>=2)return rows.slice(hi);
-    }
-    throw new Error("لم اجد شيتا بعمود تاريخ وصفوف بيانات");
+      return {name:"sheet"+(si+1),rows};
+    });
+    return pickImportRows(sheets);
   });
 }
 $("fileImport").addEventListener("change",ev=>{
   const f=ev.target.files[0];if(!f)return;
   const done=rows=>{showImportPreview(rows,f.name);ev.target.value="";};
   const fail=err=>{toast("تعذر قراءة الملف: "+err.message);ev.target.value="";};
-  if(/\.xlsx$/i.test(f.name))f.arrayBuffer().then(rowsFromXlsx).then(done).catch(fail);
-  else f.text().then(t=>done(/<\?xml|<Workbook/i.test(t.slice(0,500))?rowsFromSpreadsheetML(t):parseCSV(t))).catch(fail);
+  f.arrayBuffer().then(buf=>{
+    const b=new Uint8Array(buf.slice(0,8));
+    const isZip=b[0]===0x50&&b[1]===0x4B;
+    const isOle=b[0]===0xD0&&b[1]===0xCF&&b[2]===0x11&&b[3]===0xE0;
+    if(isOle)throw new Error("هذا ملف Excel قديم بصيغة xls لا يستطيع التطبيق قراءته. افتحه في Excel واحفظه بصيغة xlsx أو CSV، ثم استورده.");
+    if(isZip)return rowsFromXlsx(buf);
+    const text=new TextDecoder("utf-8").decode(buf);
+    if(/<\?xml|<Workbook/i.test(text.slice(0,1000)))return rowsFromSpreadsheetML(text);
+    return parseCSV(text);
+  }).then(done).catch(fail);
 });
 function exportSheets(){
   const cs=[...state.closings].sort((a,b)=>a.date.localeCompare(b.date)||a.branch.localeCompare(b.branch));
   const sum=(a,f)=>a.reduce((s,x,i)=>s+f(x,i),0);
   const calcs=cs.map(closingCalc);
+  const modeLabel={sample:"بيانات SAMPLE تجريبية",empty:"فارغ",real:"بيانات فعلية"}[state.mode]||state.mode;
   return [
-   {name:"ملخص",rows:[["المؤشر","القيمة"],["الوضع",state.mode],["عدد الاغلاقات",cs.length],["عدد الحركات",state.txns.length],
-     ["مقبوضات",sum(state.txns,t=>t.type==="مقبوضات"?t.amount:0)],
-     ["مدفوعات",sum(state.txns,t=>t.type==="مدفوعات"?t.amount:0)],
-     ["تحويلات صادرة",sum(state.txns,t=>t.type==="تحويلات صادرة"?t.amount:0)],
-     ["متوقع",sum(calcs,k=>k.expected)],["معدود",sum(calcs,k=>k.counted)],
-     ["صافي الفرق",sum(calcs,k=>k.diff)],["حد السماح",settingsOf().tolerance],
-     ["خارج حد السماح",calcs.filter(k=>k.investigate).length],
-     ["ايداع مقترح بعد عهدة الغد",sum(calcs,k=>k.depositToBank)],
-     ["تحويلات لم يثبت ظهورها",depositRows().length],
-     ["استعاضة عهد نثرية",state.pettyFunds.reduce((s,f)=>s+Math.max(0,pettyCalc(f).replenishment),0)],
-     ["شهور مقفلة",state.lockedMonths.join("، ")]]},
-   {name:"الاغلاقات",rows:[["date","branch","opening","receipts","payments","transfers","expected","counted","difference","status","custodian","supervisor","receiver","variance_note","handover_note","note","checklist_done"]]
+   {name:"ملخص",rows:[["المؤشر","القيمة"],["الوضع",modeLabel],["عدد الإغلاقات",cs.length],["عدد الحركات",state.txns.length],
+     ["المقبوضات",sum(state.txns,t=>t.type==="مقبوضات"?t.amount:0)],
+     ["المدفوعات",sum(state.txns,t=>t.type==="مدفوعات"?t.amount:0)],
+     ["التحويلات الصادرة",sum(state.txns,t=>t.type==="تحويلات صادرة"?t.amount:0)],
+     ["المبلغ المتوقع في الخزنة",sum(calcs,k=>k.expected)],["النقدية المعدودة فعليا",sum(calcs,k=>k.counted)],
+     ["صافي الفرق (المعدود ناقص المتوقع)",sum(calcs,k=>k.diff)],["الحد المسموح به للفرق",settingsOf().tolerance],
+     ["إغلاقات تجاوز فرقها الحد المسموح به",calcs.filter(k=>k.investigate).length],
+     ["الإيداع المقترح بعد ترك نقدية لليوم التالي",sum(calcs,k=>k.depositToBank)],
+     ["تحويلات لم يثبت وصولها بعد",depositRows().length],
+     ["مبلغ استعاضة العهد النثرية",state.pettyFunds.reduce((s,f)=>s+Math.max(0,pettyCalc(f).replenishment),0)],
+     ["الشهور المقفلة (شهر/سنة)",state.lockedMonths.map(fmtMonth).join("، ")]]},
+   {name:"بيانات للاستيراد",rows:[IMPORT_HEADERS]
+     .concat(unifiedRows("closing")).concat(unifiedRows("transaction")).concat(unifiedRows("petty"))},
+   {name:"الإغلاقات اليومية",rows:[["التاريخ","الفرع","الرصيد الافتتاحي","المقبوضات","المدفوعات","التحويلات الصادرة","المبلغ المتوقع في الخزنة","النقدية المعدودة فعليا","الفرق","الحالة","أمين الخزينة","المشرف","المستلم التالي","سبب العجز أو الفائض","ملحوظة التسليم","ملحوظة","بنود قائمة الإغلاق المكتملة"]]
      .concat(cs.map((c,i)=>{const k=calcs[i];return [c.date,branchName(c.branch),c.opening,k.receipts,k.payments,k.transfers,k.expected,k.counted,k.diff,
        k.status==="exact"?"مطابق":k.status==="shortage"?"عجز":"فائض",c.custodian,c.supervisor,c.receiver,c.varianceNote,c.handoverNote,c.note,k.done];}))},
-   {name:"الحركات",rows:[["date","branch","type","category","amount","reference","note"]]
+   {name:"حركات الخزينة",rows:[["التاريخ","الفرع","نوع الحركة","الفئة","المبلغ","المرجع","ملحوظة"]]
      .concat(state.txns.map(t=>[t.date,branchName(t.branch),t.type,t.category,t.amount,t.ref,t.note]))},
-   {name:"عد الفئات",rows:[["date","branch","denomination","count","value"]]
+   {name:"عد فئات النقدية",rows:[["التاريخ","الفرع","فئة النقدية","العدد","القيمة"]]
      .concat(cs.flatMap(c=>DENOMS.map(d=>[c.date,branchName(c.branch),d,Number(c.denoms[String(d)])||0,d*(Number(c.denoms[String(d)])||0)])))},
-   {name:"قائمة الاغلاق والتسليم",rows:[["date","branch","item","done","custodian","supervisor","receiver","handover_note"]]
+   {name:"قائمة الإغلاق والتسليم",rows:[["التاريخ","الفرع","بند قائمة الإغلاق","تم؟","أمين الخزينة","المشرف","المستلم التالي","ملحوظة التسليم"]]
      .concat(cs.flatMap(c=>CHECK_ITEMS.map((item,i)=>[c.date,branchName(c.branch),item,c.checklist[i]?"نعم":"لا",c.custodian,c.supervisor,c.receiver,c.handoverNote])))},
-   {name:"متابعة الفرق والايداع",rows:[["date","branch","custodian","difference","within_tolerance","variance_category","follow_owner","follow_due","follow_status","float_left","deposit_to_bank","deposit_bag","verifier","recount_difference"]]
+   {name:"متابعة الفرق والإيداع",rows:[["التاريخ","الفرع","أمين الخزينة","الفرق","داخل الحد المسموح به؟","تصنيف الفرق","مسؤول متابعة الفرق","موعد متابعة الفرق","حالة متابعة الفرق","النقدية المتبقية لليوم التالي","الإيداع المقترح","رقم كيس الإيداع","المراجع الثاني","فرق إعادة عد المراجع"]]
      .concat(cs.map((c,i)=>{const k=calcs[i];return [c.date,branchName(c.branch),c.custodian,k.diff,k.withinTolerance?"نعم":"لا",c.varianceCategory,c.followOwner,c.followDue,c.followStatus,k.floatLeft,k.depositToBank,c.depositBag,c.verifier,k.recountDiff??""];}))
-     .concat([["تحويلات لم يثبت ظهورها"],["date","branch","amount","reference","deposit_bag","deposit_status","age_days","evidence_ref","approved_by"]]
+     .concat([["تحويلات لم يثبت وصولها بعد"],["التاريخ","الفرع","المبلغ","المرجع","رقم كيس الإيداع","حالة وصول التحويل","عدد الأيام حتى آخر تاريخ مسجل","مرجع المستند","من اعتمد التحويل"]]
        .concat(depositRows().map(t=>[t.date,branchName(t.branch),t.amount,t.ref,t.depositBag,t.depositStatus,t.ageDays,t.evidenceRef,t.approvedBy])))},
-   {name:"العهدة النثرية",rows:[["fund_name","branch","custodian","fund_amount","counted_cash","open_vouchers","expected_cash","difference","replenishment","per_payout_limit","missing_receipt","over_limit"]]
+   {name:"العهدة النثرية",rows:[["اسم العهدة","الفرع","أمين العهدة","مبلغ العهدة الثابت","النقدية المعدودة","سندات لم تستعاض بعد","النقدية المتوقعة","الفرق","مبلغ الاستعاضة","حد الصرف للسند الواحد","سندات بلا إيصال","سندات تجاوزت حد الصرف"]]
      .concat(state.pettyFunds.map(f=>{const k=pettyCalc(f);return [f.name,branchName(f.branch),f.custodian,f.fundAmount,k.counted,k.openTotal,k.expectedCash,k.diff,k.replenishment,f.perPayoutLimit,k.missingReceipt,k.overLimit];}))},
-   {name:"سندات العهدة",rows:[["date","fund_name","voucher_no","payee","category","amount","receipt","approved_by","status","replenished_date","note"]]
+   {name:"سندات العهدة",rows:[["التاريخ","اسم العهدة","رقم السند","المستلم","فئة المصروف","المبلغ","يوجد إيصال؟","من اعتمد الصرف","حالة السند","تاريخ الاستعاضة","ملحوظة"]]
      .concat(state.pettyVouchers.map(v=>{const f=state.pettyFunds.find(x=>x.id===v.fundId);
        return [v.date,f?f.name:"",v.voucherNo,v.payee,v.category,v.amount,v.receipt==="yes"?"نعم":"لا",v.approvedBy,v.status,v.replenishedDate,v.note];}))},
-   {name:"الفحوصات",rows:[["الفحص","النتيجة"]].concat(zeroChecks())}
+   {name:"فحوصات الفرق الصفري",rows:[["الفحص","النتيجة (يجب أن تكون صفرا)"]].concat(zeroChecks())}
   ];
 }
 function buildExcelXml(sheets){
@@ -1369,15 +1503,20 @@ function buildExcelXml(sheets){
     +'<Style ss:ID="head"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#064E3B" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:WrapText="1"/></Style>'
     +'<Style ss:ID="band"><Interior ss:Color="#F7F2E4" ss:Pattern="Solid"/></Style>'
     +'<Style ss:ID="num"><NumberFormat ss:Format="#,##0.00"/></Style>'
-    +'<Style ss:ID="numb"><NumberFormat ss:Format="#,##0.00"/><Interior ss:Color="#F7F2E4" ss:Pattern="Solid"/></Style></Styles>';
+    +'<Style ss:ID="numb"><NumberFormat ss:Format="#,##0.00"/><Interior ss:Color="#F7F2E4" ss:Pattern="Solid"/></Style>'
+    +'<Style ss:ID="date"><NumberFormat ss:Format="dd/mm/yyyy"/></Style>'
+    +'<Style ss:ID="dateb"><Interior ss:Color="#F7F2E4" ss:Pattern="Solid"/><NumberFormat ss:Format="dd/mm/yyyy"/></Style></Styles>';
   sheets.forEach(sh=>{
     const cols=Math.max(...sh.rows.map(r=>r.length),1);
     out+='<Worksheet ss:Name="'+escX(sh.name)+'"><Table>';
     for(let i=0;i<cols;i++){let w=14;sh.rows.forEach(r=>w=Math.max(w,Math.min(String(r[i]??"").length,42)));out+='<Column ss:Width="'+(w*7.5)+'"/>';}
     out+='<Row ss:Height="26"><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="title"><Data ss:Type="String">'
-      +escX("SafeDay رقابة الخزينة اليومية — "+sh.name)+'</Data></Cell></Row>';
+      +escX("SafeDay — رقابة الخزينة اليومية للفروع — "+sh.name)+'</Data></Cell></Row>';
     sh.rows.forEach((r,ri)=>{
       out+="<Row>"+r.map(v=>{
+        const isoDate=ri>0&&typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&validDate(v)?v:
+          (ri>0&&typeof v==="string"&&/^\d{2}\/\d{2}\/\d{4}$/.test(v)&&validDate(excelDateToISO(v))?excelDateToISO(v):null);
+        if(isoDate)return '<Cell ss:StyleID="'+(ri%2?"dateb":"date")+'"><Data ss:Type="DateTime">'+isoDate+'T00:00:00.000</Data></Cell>';
         const num=typeof v==="number"&&isFinite(v);
         const style=ri===0?"head":num?(ri%2?"numb":"num"):(ri%2?"band":"");
         return '<Cell'+(style?' ss:StyleID="'+style+'"':"")+'><Data ss:Type="'+(num?"Number":"String")+'">'+escX(v)+"</Data></Cell>";
@@ -1390,34 +1529,34 @@ function buildExcelXml(sheets){
 $("btnExportExcel").addEventListener("click",()=>{
   downloadBlob(new Blob(["\ufeff"+buildExcelXml(exportSheets())],{type:"application/vnd.ms-excel;charset=utf-8"}),
     "cash-treasury-daily-control-report.xls");
-  toast("صدر تقرير Excel منسق من "+exportSheets().length+" شيتات.");
+  toast("تم تصدير تقرير Excel منسق من "+exportSheets().length+" أوراق عمل. التواريخ خلايا تاريخ حقيقية بصيغة يوم/شهر/سنة، وورقة «بيانات للاستيراد» تعيد استيراد السجلات كما هي.");
 });
 function makeBackup(){return {app:"cash-treasury-daily-control",version:3,exportedAt:new Date().toISOString(),state};}
 function restoreBackup(obj){
   if(!obj||typeof obj!=="object")throw new Error("ملف نسخة غير صالح");
-  if(obj.app&&obj.app!=="cash-treasury-daily-control")throw new Error("ملف نسخة من تطبيق اخر");
+  if(obj.app&&obj.app!=="cash-treasury-daily-control")throw new Error("ملف نسخة من تطبيق آخر");
   const s=migrateState(JSON.parse(JSON.stringify(obj.state||obj)));
-  if(!s)throw new Error("نسخة غير صالحة: اغلاقات او حركات مفقودة");
+  if(!s)throw new Error("نسخة غير صالحة: إغلاقات أو حركات مفقودة");
   s.lockedMonths.forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))throw new Error("شهر مقفل غير صالح: "+m);});
   const ids=new Set(),keys=new Set();
   const saved=state;state=s;
   try{
     s.closings.forEach(c=>{
-      if(!c.id||ids.has(c.id))throw new Error("معرف اغلاق مكرر او مفقود");ids.add(c.id);
-      const errs=validateClosingData(c,c.id);if(errs.length)throw new Error("اغلاق غير صالح: "+errs.join("، "));
-      const key=c.branch+"|"+c.date;if(keys.has(key))throw new Error("اغلاق مكرر في النسخة");keys.add(key);
+      if(!c.id||ids.has(c.id))throw new Error("معرف إغلاق مكرر أو مفقود");ids.add(c.id);
+      const errs=validateClosingData(c,c.id);if(errs.length)throw new Error("إغلاق غير صالح: "+errs.join("، "));
+      const key=c.branch+"|"+c.date;if(keys.has(key))throw new Error("إغلاق مكرر في النسخة");keys.add(key);
       DENOMS.forEach(d=>{const v=Number(c.denoms[String(d)]||0);if(!Number.isInteger(v)||v<0)throw new Error("عدد فئة غير صالح في النسخة");c.denoms[String(d)]=v;});
     });
     s.txns.forEach(t=>{
-      if(!t.id||ids.has(t.id))throw new Error("معرف حركة مكرر او مفقود");ids.add(t.id);
+      if(!t.id||ids.has(t.id))throw new Error("معرف حركة مكرر أو مفقود");ids.add(t.id);
       const errs=validateTxnData(t);if(errs.length)throw new Error("حركة غير صالحة ("+(t.ref||t.id)+"): "+errs.join("، "));
     });
     s.pettyFunds.forEach(f=>{
-      if(!f.id||ids.has(f.id))throw new Error("معرف عهدة مكرر او مفقود");ids.add(f.id);
+      if(!f.id||ids.has(f.id))throw new Error("معرف عهدة مكرر أو مفقود");ids.add(f.id);
       const errs=validatePettyFundData(f);if(errs.length)throw new Error("عهدة غير صالحة: "+errs.join("، "));
     });
     s.pettyVouchers.forEach(v=>{
-      if(!v.id||ids.has(v.id))throw new Error("معرف سند مكرر او مفقود");ids.add(v.id);
+      if(!v.id||ids.has(v.id))throw new Error("معرف سند مكرر أو مفقود");ids.add(v.id);
       const errs=validatePettyVoucherData(v,v.id);if(errs.length)throw new Error("سند غير صالح ("+(v.voucherNo||v.id)+"): "+errs.join("، "));
       if(!["مفتوح","مستعاض"].includes(v.status))throw new Error("حالة سند غير صالحة في النسخة");
     });
@@ -1427,7 +1566,7 @@ function restoreBackup(obj){
 $("btnBackup").addEventListener("click",()=>{
   downloadBlob(new Blob([JSON.stringify(makeBackup(),null,2)],{type:"application/json"}),
     "cash-treasury-backup.json");
-  audit("نسخة JSON","");save();renderDataState();toast("نزلت نسخة JSON احتياطية.");
+  audit("نسخة احتياطية JSON","");save();renderDataState();toast("نزلت نسخة احتياطية JSON.");
 });
 $("fileRestore").addEventListener("change",ev=>{
   const f=ev.target.files[0];if(!f)return;
@@ -1435,7 +1574,7 @@ $("fileRestore").addEventListener("change",ev=>{
     const s=restoreBackup(JSON.parse(t));
     if((state.closings.length||state.txns.length||state.pettyFunds.length)&&state.mode!=="sample"
       &&!confirm("الاستعادة ستستبدل بياناتك الحالية. متابعة؟"))return;
-    state=s;audit("استعادة نسخة JSON",f.name);render();toast("استعيدت النسخة بنجاح.");
+    state=s;audit("استعادة نسخة احتياطية JSON",f.name);render();toast("استعيدت النسخة بنجاح.");
   }).catch(err=>toast("تعذرت الاستعادة: "+err.message)).finally(()=>ev.target.value="");
 });
 $("branchForm").addEventListener("submit",e=>{
@@ -1443,34 +1582,34 @@ $("branchForm").addEventListener("submit",e=>{
   if(!code||!name){toast("رمز الفرع واسمه مطلوبان.");return;}
   if(state.branches[code]){toast("رمز الفرع موجود بالفعل.");return;}
   state.branches[code]=name;if(state.mode==="empty")state.mode="real";
-  audit("اضافة فرع",code+" "+name);e.target.reset();render();toast("اضيف الفرع.");
+  audit("إضافة فرع",code+" "+name);e.target.reset();render();toast("أضيف الفرع.");
 });
 $("btnLockMonth").addEventListener("click",()=>{
-  const m=$("lockMonth").value;if(!/^\d{4}-\d{2}$/.test(m)){toast("اختر شهرا اولا.");return;}
-  if(state.lockedMonths.includes(m)){toast("الشهر مقفل بالفعل.");return;}
-  if(!confirm("قفل شهر "+m+"؟ لن تعدل اغلاقاته او حركاته او عد فئاته حتى فتح موثق."))return;
-  state.lockedMonths.push(m);state.lockedMonths.sort();audit("قفل شهر",m);render();toast("قفل الشهر "+m+".");
+  const m=$("lockMonth").value;if(!/^\d{4}-\d{2}$/.test(m)){toast("اختر شهر أولا.");return;}
+  if(state.lockedMonths.includes(m)){toast("شهر "+fmtMonth(m)+" مقفل بالفعل.");return;}
+  if(!confirm("قفل شهر "+m+"؟ لن تعدل إغلاقاته أو حركاته أو عد فئاته حتى فتح موثق."))return;
+  state.lockedMonths.push(m);state.lockedMonths.sort();audit("قفل شهر",fmtMonth(m));render();toast("تم قفل شهر "+fmtMonth(m)+".");
 });
 $("btnUnlockMonth").addEventListener("click",()=>{
   const m=$("lockMonth").value,reason=$("unlockReason").value.trim();
-  if(!state.lockedMonths.includes(m)){toast("الشهر غير مقفل.");return;}
+  if(!state.lockedMonths.includes(m)){toast("شهر "+fmtMonth(m)+" غير مقفل.");return;}
   if(!reason){toast("سبب فتح القفل مطلوب.");return;}
   if(!confirm("فتح قفل شهر "+m+" بسبب: "+reason+"؟"))return;
-  state.lockedMonths=state.lockedMonths.filter(x=>x!==m);audit("فتح قفل شهر",m+" — "+reason);
+  state.lockedMonths=state.lockedMonths.filter(x=>x!==m);audit("فتح قفل شهر",fmtMonth(m)+" — "+reason);
   $("unlockReason").value="";render();toast("فتح قفل الشهر وسجل السبب.");
 });
 $("btnPrint").addEventListener("click",()=>window.print());
 $("btnPrintHandover").addEventListener("click",()=>window.print());
 $("btnReset").addEventListener("click",()=>{
   if((state.closings.length||state.txns.length||state.pettyFunds.length)&&state.mode!=="sample"
-    &&!confirm("تحميل SAMPLE سيستبدل بياناتك الحالية. خذ نسخة JSON اولا ان احتجتها. متابعة؟"))return;
-  state=seed();audit("تحميل SAMPLE","");render();toast("حملت SAMPLE الاختيارية الموسومة.");
+    &&!confirm("استخدام بيانات SAMPLE التجريبية سيستبدل بياناتك الحالية. احفظ نسخة احتياطية JSON أولا إن احتجتها. متابعة؟"))return;
+  state=seed();audit("استخدام بيانات SAMPLE التجريبية","");render();toast("حملت بيانات SAMPLE التجريبية الاختيارية.");
 });
 $("btnClear").addEventListener("click",()=>{
-  if(!confirm("مسح كل الاغلاقات والحركات والفروع والشهور المقفلة والبدء فارغا؟ خذ نسخة JSON اولا ان احتجتها."))return;
-  const typed=prompt("للتاكيد الثاني اكتب كلمة مسح بالضبط:");
-  if(typed!=="مسح"){toast("الغي المسح لان كلمة التاكيد غير صحيحة.");return;}
-  state=emptyState();render();toast("مسحت كل البيانات. البداية فارغة.");
+  if(!confirm("مسح كل الإغلاقات والحركات والفروع والشهور المقفلة والبدء من دون بيانات؟ احفظ نسخة احتياطية JSON أولا إن احتجتها."))return;
+  const typed=prompt("للتأكيد الثاني اكتب كلمة مسح بالضبط:");
+  if(typed!=="مسح"){toast("تم إلغاء المسح لأن كلمة التأكيد غير صحيحة.");return;}
+  state=emptyState();render();toast("مسحت كل البيانات. البداية من دون بيانات.");
 });
 
 render();
