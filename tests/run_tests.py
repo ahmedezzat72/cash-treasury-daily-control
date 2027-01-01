@@ -56,7 +56,7 @@ check("fluid KPI/chart layout", "auto-fit,minmax" in html and "clamp(" in html)
 check("print stylesheet", "@media print" in html)
 check("localStorage save/load", "localStorage.getItem" in html and "localStorage.setItem" in html)
 for el in ["btnExport", "btnExportExcel", "btnExportClosings", "btnExportPetty", "btnExportCustody", "btnTheme",
-           "custodyForm", "custodyTable", "custodySummary", "countControlTable",
+           "custodyForm", "custodyTable", "custodySummary", "countControlTable", "forecastForm", "forecastTable", "forecastWeekTable", "envelopeForm", "envelopeTable", "btnExportForecast",
            "cCountType", "cLastVoucherNo", "cUnpostedReceipts", "cUnpostedPayments",
            "cChequesInSafe", "cCustodyOutside", "cWitness", "cKeysSeals",
            "btnRevealCount", "settingsForm", "custodianTable", "followTable", "depositTable",
@@ -86,7 +86,7 @@ check("v3 blind count verifier recount", all(x in html for x in ["blindRevealed"
 check("v3 tolerance follow deposit", all(x in html for x in ["settingsOf","investigate","depositToBank","depositRows","custodianStats","followOwner"]))
 check("v3 petty imprest", all(x in html for x in ["pettyCalc","pettyFunds","pettyVouchers","replenish-pf","perPayoutLimit"]))
 check("v3 dark tabular focus 44", 'data-theme="dark"' in html and "safeday-theme" in html and ":focus-visible" in html and "tabular-nums" in html)
-check("v4 backup version and migration", "version:4" in html and "s.pettyFunds" in html
+check("v5 backup version and migration", "version:5" in html and "forecastItems" in html and "envelopes" in html and "s.pettyFunds" in html
       and "s.custodyRequests" in html and "DEFAULT_SETTINGS" in html)
 check("v4 cut off unposted adjusted separate accountability", all(x in html for x in
       ["lastVoucherNo", "unpostedReceipts", "unpostedPayments", "chequesInSafe",
@@ -95,6 +95,9 @@ check("v4 cut off unposted adjusted separate accountability", all(x in html for 
 check("v4 custody request register", all(x in html for x in
       ["custodyRequests", "validateCustodyRequestData", "custodyCalc",
        "custodyTotals", "derivedStatus", "overdue", "settledAmount"]))
+check("v5 forecast scenarios envelopes", all(x in html for x in
+      ["forecastCalc", "forecastOccurrences", "envelopeCalc", "safetyBuffer",
+       "تاخير المقبوضات 7 ايام", "زيادة المدفوعات 10%", "غير موزع على هدف"]))
 check("v4 detail count control before control summary",
       html.index('id="countControlTable"') < html.index('id="controlSummary"'))
 check("no shadda in README", "\u0651" not in readme)
@@ -192,9 +195,35 @@ let imp4=importPreview(rows4);
 console.log('import4',imp4.accepted.length,imp4.rejected.length,imp4.rejected[0].row,
   imp4.accepted[1].data.countType,imp4.accepted[1].data.lastVoucherNo,
   imp4.accepted[1].data.chequesInSafe,imp4.accepted[0].data.status);
-// backup v3 restore + foreign reject
+// v5 forecast + envelopes + scenario + validation + import
+state=seed();let fc=forecastCalc();
+console.log('forecast',fc.asOf,fc.opening,fc.totalIn,fc.totalOut,fc.ending,
+  fc.lowest.week,fc.lowest.end,fc.firstBelow.week,fc.weeks.length);
+let env=envelopeCalc();
+console.log('envelopes',env.available,env.assigned,env.unassigned,env.target,env.remaining);
+state.settings.forecastScenario='stress';let stress=forecastCalc();
+console.log('stress',Math.round(stress.totalIn),Math.round(stress.totalOut),
+  Math.round(stress.ending),Math.round(stress.lowest.end));
+state.settings.forecastScenario='base';
+console.log('forecastvalid',
+  validateForecastData({branch:'B1',date:'2027-01-31',direction:'in',category:'X',
+    amount:100,confidence:101,repeat:'monthly',repeats:2,status:'expected'}).length>0,
+  validateEnvelopeData({branch:'B1',name:'X',target:100,assigned:101,
+    dueDate:'2027-02-01',priority:'عالية'}).length>0,
+  addMonthsISO('2027-01-31',1),addMonthsISO('2026-12-31',2));
+state=seed();
+let rows5=[['record_type','date','branch','category','amount','direction','confidence','repeat','repeats','forecast_status','forecast_owner','envelope_name','target','assigned','envelope_due','envelope_priority'],
+['forecast_item','2027-01-06','B1','تحصيل اختبار','1000','داخل','50','اسبوعي','4','متوقع','مسؤول','','','','',''],
+['envelope','','B1','','','','','','','','','هدف اختبار','2000','500','2027-01-20','عالية'],
+['forecast_item','2027-01-06','B1','خطا','1000','داخل','150','اسبوعي','4','متوقع','مسؤول','','','','','']];
+let imp5=importPreview(rows5);
+console.log('import5',imp5.accepted.length,imp5.rejected.length,imp5.rejected[0].row,
+  imp5.accepted[0].data.direction,imp5.accepted[1].data.assigned);
+// backup v5 restore + foreign reject
 state=seed();let bak=makeBackup();console.log('backup',bak.version,restoreBackup(JSON.parse(JSON.stringify(bak))).pettyFunds.length,
-  restoreBackup(JSON.parse(JSON.stringify(bak))).custodyRequests.length);
+  restoreBackup(JSON.parse(JSON.stringify(bak))).custodyRequests.length,
+  restoreBackup(JSON.parse(JSON.stringify(bak))).forecastItems.length,
+  restoreBackup(JSON.parse(JSON.stringify(bak))).envelopes.length);
 try{restoreBackup({app:'other',state:bak.state});console.log('foreign','accepted')}catch(e){console.log('foreign','rejected')}
 // export sheets
 console.log('sheets',exportSheets().map(x=>x.name).join('|'));
@@ -215,6 +244,8 @@ rtPrev.accepted.forEach(x=>{if(x.kind==='closing')state.closings.push(x.data);
  else if(x.kind==='petty_fund')state.pettyFunds.push(x.data);
  else if(x.kind==='petty_voucher')state.pettyVouchers.push(x.data);
  else if(x.kind==='custody_request')state.custodyRequests.push(x.data);
+ else if(x.kind==='forecast_item')state.forecastItems.push(x.data);
+ else if(x.kind==='envelope')state.envelopes.push(x.data);
  else state.txns.push(x.data);});
 const rtCs=state.closings.map(closingCalc);
 console.log('roundtrip',rtPrev.accepted.length,rtPrev.rejected.length,
@@ -224,6 +255,7 @@ console.log('roundtrip',rtPrev.accepted.length,rtPrev.rejected.length,
   state.txns.filter(x=>x.type==='تحويلات صادرة').reduce((a,x)=>a+x.amount,0),
   rtCs.reduce((a,k)=>a+k.diff,0),rtCs.reduce((a,k)=>a+k.done,0),
   state.custodyRequests.length,custodyTotals().remaining,
+  state.forecastItems.length,state.envelopes.length,forecastCalc().ending,envelopeCalc().unassigned,
   rtCs.reduce((a,k)=>a+k.accountability,0),
   Object.values(state.branches).join('|'));
 `;
@@ -237,22 +269,27 @@ eval(src+body);
     for token in ["receipts 183250","outside25 2","deposit 54800","petty2diff -25 replenish 2085",
                   "adjusted 63800 50 50","separate 4300 1150 69250","counttypes 1 1 0",
                   "custody 4 9500 3300 6200 1 2500","custodyvalid true true true",
-                  "depositsPending 3 46000","mig 4 0 25 1000 true 0 daily 0 0",
-                  "mig4 4 2 0 daily 0","import 2 1 4","import4 2 1 3 surprise V-9 300 approved",
-                  "backup 4 2 4","foreign rejected","excelxml true"]:
+                  "depositsPending 3 46000","mig 5 0 25 1000 true 0 daily 0 0",
+                  "mig4 5 2 0 daily 0",
+                  "forecast 2026-12-24 16900 292500 183800 125600 2 7700 2 13",
+                  "envelopes 16900 11500 5400 40000 28500",
+                  "stress 270000 202180 84720 -20220",
+                  "forecastvalid true true 2027-02-28 2027-02-28",
+                  "import5 2 1 4 in 500","import 2 1 4","import4 2 1 3 surprise V-9 300 approved",
+                  "backup 5 2 4 6 3","foreign rejected","excelxml true"]:
         check(f"node logic {token}",token in out,out)
     check("node dates DD/MM/YYYY + import formats",
           "fmtdate 21/12/2026 12/2026 2026-12-21 2026-12-21 2026-12-21 2026-12-21" in out, out)
     check("node Excel real date/number cells + import sheet",
           "xmltypes true true true true" in out, out)
     check("node own Excel export re-imports, totals preserved",
-          "roundtrip 67 0 9 45 2 7 183250 48850 147000 0 43 4 6200 69250" in out
+          "roundtrip 76 0 9 45 2 7 183250 48850 147000 0 43 4 6200 6 3 125600 5400 69250" in out
           and "فرع النيل — SAMPLE" in out, out)
     check("node export detail sheets before summary",
           "sheets بيانات للاستيراد|الإغلاقات اليومية" in out
-          and out.index("طلبات العهدة") < out.index("|ملخص|"), out)
+          and out.index("اهداف توزيع النقدية") < out.index("|ملخص|"), out)
     check("node zero checks all zero",
-          "zero " + ",".join(["0"] * 14) in out, out)
+          "zero " + ",".join(["0"] * 17) in out, out)
 
 # ---------- seed math (single source: build_workbook.py) ----------
 print("== seed math ==")
@@ -348,7 +385,7 @@ check("readme homepage placeholder",
       "https://ahmedezzat72.github.io/cash-treasury-daily-control/" in readme)
 check("readme description + topics",
       "Description:" in readme and "Topics:" in readme and "cash-management" in readme)
-check("readme seed KPIs", all(v in readme for v in ["183,250", "48,850", "147,000", "43", "69,250", "6,200"]))
+check("readme seed KPIs", all(v in readme for v in ["183,250", "48,850", "147,000", "43", "69,250", "6,200", "292,500", "125,600", "5,400"]))
 check("readme honest scope", "بمساعدة أدوات ذكاء اصطناعي" in readme and "SAMPLE" in readme)
 
 # ---------- workbook structure ----------
@@ -359,8 +396,9 @@ expected_sheets = ["Home", "Settings", "Daily Closings", "Treasury Transactions"
                    "Denomination Count", "Closing Checklist", "Handover Signatures",
                    "Count Control", "Variance and Deposit Follow Up",
                    "Petty Cash Funds", "Petty Cash Vouchers", "Custody Requests",
-                   "Summary", "Guide"]
-check("14 English sheets Home first detail before Summary Guide last",
+                   "Cash Forecast Items", "Forecast Occurrences",
+                   "13 Week Forecast", "Cash Envelopes", "Summary", "Guide"]
+check("18 English sheets Home first detail before Summary Guide last",
       wb.sheetnames == expected_sheets, str(wb.sheetnames))
 check("home links to sheets", wb["Home"]["A5"].hyperlink is not None)
 check("back to home link", wb["Daily Closings"]["H2"].hyperlink is not None)
@@ -408,6 +446,14 @@ cust = wb["Custody Requests"]
 check("custody remaining formula", str(cust["K4"].value).endswith("D4-J4)"))
 check("custody derived overdue formula",
       "Overdue" in str(cust["L4"].value) and "TODAY()" in str(cust["L4"].value))
+check("forecast item weighted formula", "F4*G4/100" in str(wb["Cash Forecast Items"]["H4"].value))
+check("occurrence monthly EDATE + weekly formula",
+      "EDATE" in str(wb["Forecast Occurrences"]["C4"].value)
+      and "+7*($B4-1)" in str(wb["Forecast Occurrences"]["C4"].value))
+check("13 week SUMIFS by date and direction",
+      "SUMIFS" in str(wb["13 Week Forecast"]["E4"].value)
+      and "Forecast Occurrences" in str(wb["13 Week Forecast"]["E4"].value))
+check("envelope remaining formula", str(wb["Cash Envelopes"]["E4"].value).endswith("C4-D4)"))
 check("count control detail references closings",
       "Daily Closings" in str(wb["Count Control"]["J4"].value))
 
@@ -474,6 +520,18 @@ if soffice:
                        labels.get("Overdue Custody Requests"))))
             pf = wb2["Petty Cash Funds"]
             check("recalc petty diffs 0 / -25", approx(pf["I4"].value,0) and approx(pf["I5"].value,-25),str((pf["I4"].value,pf["I5"].value)))
+            check("recalc forecast in/out/closing/lowest",
+                  approx(labels.get("Forecast Weighted In 13 Weeks"), 292500)
+                  and approx(labels.get("Forecast Weighted Out 13 Weeks"), 183800)
+                  and approx(labels.get("Forecast Closing Week 13"), 125600)
+                  and approx(labels.get("Lowest Forecast Closing Cash"), 7700),
+                  str((labels.get("Forecast Weighted In 13 Weeks"),
+                       labels.get("Forecast Weighted Out 13 Weeks"),
+                       labels.get("Forecast Closing Week 13"),
+                       labels.get("Lowest Forecast Closing Cash"))))
+            check("recalc envelopes assigned/unassigned",
+                  approx(labels.get("Cash Assigned to Goals"), 11500)
+                  and approx(labels.get("Unassigned Cash"), 5400))
             check("recalc checklist 43 / 45",
                   str(labels.get("Checklist Items Complete")).replace(" ", "") == "43/45",
                   str(labels.get("Checklist Items Complete")))
@@ -483,11 +541,12 @@ if soffice:
                            (k and k.startswith("Counted in Closings")) or
                            (k and k.startswith("Closing Receipts")) or
                            (k and k.startswith("Count Types")) or
-                           (k and k.startswith("Checklist Complete"))]
+                           (k and k.startswith("Checklist Complete")) or
+                           (k and k.startswith("Cash Envelopes"))]
             zero_vals = [labels[k] for k in zero_labels
                          if isinstance(labels[k], (int, float))]
             check("recalc all zero-difference checks = 0.00",
-                  len(zero_vals) >= 12 and all(approx(v, 0) for v in zero_vals),
+                  len(zero_vals) >= 14 and all(approx(v, 0) for v in zero_vals),
                   str(list(zip(zero_labels, zero_vals))))
 else:
     print("  skip libreoffice recalc (not available)")

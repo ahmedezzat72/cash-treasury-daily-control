@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SafeDay — رقابة الخزينة اليومية للفروع | الإصدار 4 للاستخدام الحقيقي</title>
-<meta name="description" content="نظام رقابة خزينة يومية للفروع: قطع برقم اخر سند، حركات غير مرحلة ومتوقع معدل، شيكات وعهد خارج الخزنة منفصلة عن النقدية المعدودة، عد يومي ومفاجئ وتسليم بشاهد ومفاتيح واختام، سجل طلبات عهدة باعتماد وتسوية، عهدة مصروفات نثرية وفحوصات الفرق الصفري. يبدأ فارغا وبيانات SAMPLE تجريبية اختيارية.">
+<title>SafeDay — رقابة الخزينة اليومية للفروع | الإصدار 5 للاستخدام الحقيقي</title>
+<meta name="description" content="نظام رقابة خزينة يومية للفروع مع توقع نقدية 13 اسبوعا وسيناريوهات وتوزيع النقدية على اهداف: قطع برقم اخر سند، حركات غير مرحلة ومتوقع معدل، شيكات وعهد خارج الخزنة منفصلة عن النقدية المعدودة، عد يومي ومفاجئ وتسليم بشاهد ومفاتيح واختام، سجل طلبات عهدة باعتماد وتسوية، عهدة مصروفات نثرية وفحوصات الفرق الصفري. يبدأ فارغا وبيانات SAMPLE تجريبية اختيارية.">
 <style>
 :root{
   --ink:#10231c; --emerald:#064e3b; --emerald2:#0a6b50; --deep:#04231b;
@@ -141,9 +141,9 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
   <div class="wrap">
     <div class="eyebrow">SAFEDAY · DAILY TREASURY CONTROL</div>
     <h1>🔐 خزنة اليوم — رقابة الخزينة اليومية للفروع</h1>
-    <p><span class="badge">الإصدار 4 — 31/12/2026 · استخدام حقيقي</span> <span class="badge" id="modeBadge">بداية من دون بيانات</span></p>
+    <p><span class="badge">الإصدار 5 — 01/01/2027 · استخدام حقيقي</span> <span class="badge" id="modeBadge">بداية من دون بيانات</span></p>
     <p>إغلاق يومي لكل فرع على حدة: الرصيد الافتتاحي، والمقبوضات والمدفوعات، والتحويلات إلى البنك أو الخزنة الرئيسية،
-       وعد فئات النقدية من دون رؤية المبلغ المتوقع أولا، ثم مراجعة ثانية، وقطع برقم اخر سند وحركات غير مرحلة تعدل المتوقع قبل حساب الفرق، وشيكات داخل الخزنة وعهد خارجها تظهر منفصلة ولا تضاف الى النقدية المعدودة، وعد يومي او مفاجئ او تسليم بشاهد مستقل ومفاتيح واختام، وسجل طلبات عهدة بطلب واعتماد وصرف وتسوية، وحد مسموح به للفرق ومتابعة للفرق والإيداع، وعهدة مصروفات نثرية ثابتة بسندات واستعاضة، وقائمة إغلاق وتسليم بالتوقيعات، وقفل للشهر وفحوصات الفرق الصفري. أدخل بياناتك بنفسك، أو جرب أولا ببيانات SAMPLE التجريبية الاختيارية. التواريخ بصيغة يوم/شهر/سنة.</p>
+       وعد فئات النقدية من دون رؤية المبلغ المتوقع أولا، ثم مراجعة ثانية، وقطع برقم اخر سند وحركات غير مرحلة تعدل المتوقع قبل حساب الفرق، وشيكات داخل الخزنة وعهد خارجها تظهر منفصلة ولا تضاف الى النقدية المعدودة، وعد يومي او مفاجئ او تسليم بشاهد مستقل ومفاتيح واختام، وسجل طلبات عهدة بطلب واعتماد وصرف وتسوية، وحد مسموح به للفرق ومتابعة للفرق والإيداع، وعهدة مصروفات نثرية ثابتة بسندات واستعاضة، وقائمة إغلاق وتسليم بالتوقيعات، وقفل للشهر وفحوصات الفرق الصفري، وتوقع نقدية متدحرج 13 اسبوعا ببنود متكررة ونسبة ثقة وسيناريوهات تاخير المقبوضات او زيادة المدفوعات، وتوزيع النقدية المعدودة على اهداف محددة حتى يظهر غير الموزع. أدخل بياناتك بنفسك، أو جرب أولا ببيانات SAMPLE التجريبية الاختيارية. التواريخ بصيغة يوم/شهر/سنة.</p>
     <div class="formula">الافتتاحي + المقبوضات − المدفوعات − التحويلات = المتوقع · المتوقع المعدل = المتوقع + مقبوضات غير مرحلة − مدفوعات غير مرحلة ← الفرق = المعدود − المتوقع المعدل</div>
     <div class="hero-actions">
       <a class="btn gold" href="#closings">ابدأ من إغلاقات اليوم</a>
@@ -157,7 +157,7 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
 <main class="wrap">
 <nav class="toc" aria-label="أقسام النظام">
   <a href="#kpis">المؤشرات</a><a href="#closings">الإغلاقات اليومية</a><a href="#count">عد الفئات</a>
-  <a href="#checklist">قائمة الإغلاق</a><a href="#control">متابعة الفرق والإيداع</a><a href="#petty">العهدة النثرية</a><a href="#custody">طلبات العهدة</a><a href="#txns">حركات الخزينة</a><a href="#checks">فحوصات الفرق الصفري</a><a href="#handover">التسليم والتوقيعات</a><a href="#data">البيانات</a><a href="#guide">دليل الاستخدام</a>
+  <a href="#checklist">قائمة الإغلاق</a><a href="#control">متابعة الفرق والإيداع</a><a href="#petty">العهدة النثرية</a><a href="#custody">طلبات العهدة</a><a href="#forecast">توقع 13 اسبوعا</a><a href="#txns">حركات الخزينة</a><a href="#checks">فحوصات الفرق الصفري</a><a href="#handover">التسليم والتوقيعات</a><a href="#data">البيانات</a><a href="#guide">دليل الاستخدام</a>
 </nav>
 
 <section class="card" id="filters">
@@ -336,6 +336,51 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     </div><div class="toolbar"><button type="submit">حفظ طلب العهدة</button><button type="button" class="ghost" id="crCancel">إلغاء التعديل</button></div></form>
 </section>
 
+
+<section class="card" id="forecast">
+  <h2>🔭 توقع النقدية 13 اسبوعا وتوزيعها على اهداف</h2>
+  <p class="muted small">التفاصيل اولا ثم الملخص. سجل كل مبلغ متوقع دخوله او خروجه بتاريخه المتوقع فعلا لا بتاريخ الاستحقاق وحده، مع نسبة ثقة وتكرار اسبوعي او شهري عند الحاجة. المبلغ المرجح = المبلغ × نسبة الثقة. السيناريو لا يغير بياناتك: تاخير المقبوضات 7 ايام، او زيادة المدفوعات 10%، او الاثنان معا. هذا توقع يدوي من بنودك، لا اتصال بالبنك ولا وعد بتحقق المبالغ.</p>
+  <form id="forecastSettingsForm" class="no-print"><div class="grid form-grid">
+    <div><label for="fcAsOf">بداية التوقع</label><input id="fcAsOf" type="date"></div>
+    <div><label for="fcOpening">رصيد بداية التوقع (ج) اتركه فارغا لاستخدام اخر معدود لكل فرع</label><input id="fcOpening" type="number" min="0" step="0.5" placeholder="تلقائي من اخر عد"></div>
+    <div><label for="fcBuffer">حد الامان الادنى للنقدية (ج)</label><input id="fcBuffer" type="number" min="0" step="100" required></div>
+    <div><label for="fcScenario">السيناريو</label><select id="fcScenario"><option value="base">الاساسي كما سجلته</option><option value="late">تاخير المقبوضات 7 ايام</option><option value="cost">زيادة المدفوعات 10%</option><option value="stress">ضغط: تاخير وزيادة معا</option></select></div>
+  </div><div class="toolbar"><button type="submit">تحديث التوقع</button></div></form>
+  <div id="forecastSummary"></div>
+  <h3>تفاصيل الاسابيع الثلاثة عشر</h3>
+  <div class="table-scroll"><table id="forecastWeekTable" style="min-width:860px"><thead><tr><th>الاسبوع</th><th>من الى</th><th>رصيد اول المدة</th><th>داخل مرجح</th><th>خارج مرجح</th><th>صافي</th><th>رصيد اخر المدة</th><th>الحالة مقابل حد الامان</th></tr></thead><tbody></tbody></table></div>
+  <h3>بنود التوقع المتكررة وغير المتكررة</h3>
+  <div class="table-scroll"><table id="forecastTable" style="min-width:1080px"><thead><tr><th>التاريخ المتوقع</th><th>الفرع</th><th>داخل او خارج</th><th>الفئة</th><th>المبلغ</th><th>الثقة %</th><th>المرجح لكل مرة</th><th>التكرار</th><th>الحالة</th><th>المسؤول</th><th class="no-print">إجراءات</th></tr></thead><tbody></tbody></table></div>
+  <form id="forecastForm" class="no-print"><h3 id="forecastFormTitle">➕ بند توقع جديد</h3><input type="hidden" id="fcId">
+    <div class="grid form-grid">
+      <div><label for="fcBranch">الفرع</label><select id="fcBranch" required></select></div>
+      <div><label for="fcDate">التاريخ المتوقع</label><input id="fcDate" type="date" required></div>
+      <div><label for="fcDirection">داخل او خارج</label><select id="fcDirection"><option value="in">داخل</option><option value="out">خارج</option></select></div>
+      <div><label for="fcCategory">الفئة</label><input id="fcCategory" required placeholder="تحصيل عميل / ايجار / مرتبات"></div>
+      <div><label for="fcAmount">المبلغ (ج)</label><input id="fcAmount" type="number" min="0.5" step="0.5" required></div>
+      <div><label for="fcConfidence">نسبة الثقة %</label><input id="fcConfidence" type="number" min="0" max="100" step="5" value="80" required></div>
+      <div><label for="fcRepeat">التكرار</label><select id="fcRepeat"><option value="once">مرة واحدة</option><option value="weekly">اسبوعي</option><option value="monthly">شهري</option></select></div>
+      <div><label for="fcRepeats">عدد المرات شاملة الاولى</label><input id="fcRepeats" type="number" min="1" max="52" step="1" value="1" required></div>
+      <div><label for="fcStatus">الحالة</label><select id="fcStatus"><option value="expected">متوقع</option><option value="confirmed">مؤكد</option><option value="done">تم فعلا ولا يحسب</option><option value="cancelled">ملغي ولا يحسب</option></select></div>
+      <div><label for="fcOwner">المسؤول عن المتابعة</label><input id="fcOwner" placeholder="اسم المسؤول"></div>
+      <div><label for="fcNote">ملحوظة ومصدر التوقع</label><input id="fcNote" placeholder="وعد عميل / عقد / متوسط سابق"></div>
+    </div><div class="toolbar"><button type="submit">حفظ بند التوقع</button><button type="button" class="ghost" id="fcCancel">إلغاء التعديل</button></div></form>
+  <h3>توزيع النقدية على اهداف محددة</h3>
+  <p class="muted small">اعط كل مبلغ موجود مهمة واضحة: عهدة غد، ايداع بنكي، ايجار قادم، مرتبات، او احتياطي. الموزع لا يزيد النقدية ولا ينقصها، وغير الموزع = اخر نقدية معدودة لكل فرع مجمعة − مجموع المخصص. اذا زاد المخصص على الموجود ظهر بالسالب كتحذير صريح.</p>
+  <div id="envelopeSummary"></div>
+  <div class="table-scroll"><table id="envelopeTable" style="min-width:900px"><thead><tr><th>الهدف</th><th>الفرع</th><th>المستهدف</th><th>المخصص فعلا</th><th>المتبقي للهدف</th><th>نسبة التغطية</th><th>تاريخ الاحتياج</th><th>الاولوية</th><th class="no-print">إجراءات</th></tr></thead><tbody></tbody></table></div>
+  <form id="envelopeForm" class="no-print"><h3 id="envelopeFormTitle">➕ هدف توزيع جديد</h3><input type="hidden" id="envId">
+    <div class="grid form-grid">
+      <div><label for="envBranch">الفرع</label><select id="envBranch" required></select></div>
+      <div><label for="envName">اسم الهدف</label><input id="envName" required placeholder="مرتبات الشهر / ايجار / احتياطي"></div>
+      <div><label for="envTarget">المبلغ المستهدف (ج)</label><input id="envTarget" type="number" min="0.5" step="0.5" required></div>
+      <div><label for="envAssigned">المخصص من النقدية الموجودة (ج)</label><input id="envAssigned" type="number" min="0" step="0.5" value="0" required></div>
+      <div><label for="envDue">تاريخ الاحتياج</label><input id="envDue" type="date"></div>
+      <div><label for="envPriority">الاولوية</label><select id="envPriority"><option>عالية</option><option>متوسطة</option><option>منخفضة</option></select></div>
+      <div><label for="envNote">ملحوظة</label><input id="envNote"></div>
+    </div><div class="toolbar"><button type="submit">حفظ الهدف</button><button type="button" class="ghost" id="envCancel">إلغاء التعديل</button></div></form>
+</section>
+
 <section class="card" id="txns">
   <h2>🔁 حركات الخزينة — مقبوضات / مدفوعات / تحويلات</h2>
   <p class="muted small">التحويلات الصادرة = إيداع بنكي أو تحويل للخزنة الرئيسية، وتخصم من المتوقع. التحويل الوارد يسجل ضمن المقبوضات بفئته.</p>
@@ -382,6 +427,7 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     <button id="btnExportClosings" type="button" class="ghost">تصدير الإغلاقات CSV</button>
     <button id="btnExportPetty" type="button" class="ghost">تصدير العهد والسندات CSV</button>
     <button id="btnExportCustody" type="button" class="ghost">تصدير طلبات العهدة CSV</button>
+    <button id="btnExportForecast" type="button" class="ghost">تصدير التوقع والاهداف CSV</button>
     <label class="btn ghost" for="fileImport" style="margin:0">⬆️ استيراد ملف Excel أو CSV</label>
     <input id="fileImport" type="file" accept=".csv,.xlsx,.xls,text/csv" hidden>
     <button id="btnBackup" type="button" class="ghost">💾 نسخة احتياطية JSON</button>
@@ -396,7 +442,7 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     <button id="btnApplyImport" type="button">إضافة الصفوف الصحيحة</button>
     <button id="btnCancelImport" type="button" class="ghost">إلغاء الاستيراد</button>
   </div>
-  <p class="small muted">تقبل أعمدة الاستيراد عناوين عربية أو إنجليزية للإغلاقات اليومية وحركات الخزينة والعهد النثرية وسندات صرفها وطلبات العهدة. راجع الصفوف والأخطاء المرقمة قبل إضافة أي شيء.</p>
+  <p class="small muted">تقبل أعمدة الاستيراد عناوين عربية أو إنجليزية للإغلاقات اليومية وحركات الخزينة والعهد النثرية وسندات صرفها وطلبات العهدة وبنود توقع النقدية واهداف توزيعها. راجع الصفوف والأخطاء المرقمة قبل إضافة أي شيء.</p>
   <h3>الفروع</h3>
   <form id="branchForm"><div class="grid form-grid">
     <div><label for="bCode">رمز الفرع</label><input id="bCode" required placeholder="B4"></div>
@@ -431,6 +477,8 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     <li>عند قطع اليوم سجل رقم اخر سند، وراجع اي مقبوضات او مدفوعات غير مرحلة قبل الحكم على الفرق: المتوقع المعدل = المتوقع + مقبوضات غير مرحلة − مدفوعات غير مرحلة، والفرق يقاس على المتوقع المعدل.</li>
     <li>الشيكات داخل الخزنة تعد منفصلة ولا تضاف الى النقدية، والعهد خارج الخزنة تذكر منفصلة ايضا. اجمالي المساءلة = المعدود + الشيكات المنفصلة + العهد خارج الخزنة، وهو اثبات مساءلة لا بديل عن عد النقدية.</li>
     <li>سجل نوع العد: يومي او مفاجئ او تسليم، مع شاهد مستقل غير أمين الخزينة، وحالة المفاتيح والاختام عند التسليم. كل درج يعد على حدة ولا تجمع الادراج في عد واحد.</li>
+    <li>لتوقع 13 اسبوعا سجل الداخل والخارج بالتاريخ المتوقع فعلا ونسبة ثقة صادقة، وكرر البنود الاسبوعية او الشهرية بعدد مرات واضح. راجع ادنى رصيد واول اسبوع ينزل تحت حد الامان، وجرب سيناريو تاخير المقبوضات قبل اعتماد اي صرف كبير.</li>
+    <li>وزع النقدية المعدودة على اهداف بتاريخ احتياج واولوية. غير الموزع الموجب يعني مبلغا بلا مهمة، والسالب يعني انك خصصت اكثر مما هو موجود فعلا.</li>
     <li>طلب العهدة يمر بمطلوب ثم معتمد ثم مصروف ثم مسوى، والمعتمد غير طالب العهدة. تابع تاريخ الاستحقاق والمتبقي، فالمصروف غير المسوى بعد الاستحقاق يظهر متأخرا تلقائيا.</li>
   </ol>
 </section>
@@ -444,7 +492,7 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
      <a href="https://github.com/ahmedezzat72" target="_blank" rel="noopener">GitHub</a></p>
 </section>
 </main>
-<footer>SafeDay — رقابة الخزينة اليومية للفروع · الإصدار 4 · ملف واحد بلا مكتبات خارجية</footer>
+<footer>SafeDay — رقابة الخزينة اليومية للفروع · الإصدار 5 · ملف واحد بلا مكتبات خارجية</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -461,6 +509,8 @@ const CHECK_ITEMS = [
 ];
 const COUNT_TYPES = {daily:"عد يومي",surprise:"عد مفاجئ",handover:"عد تسليم"};
 const CUSTODY_STATUS = {requested:"مطلوب",approved:"معتمد",paid:"مصروف",settled:"مسوى",overdue:"متأخر"};
+const FORECAST_STATUS={expected:"متوقع",confirmed:"مؤكد",done:"تم فعلا",cancelled:"ملغي"};
+const REPEAT_LABEL={once:"مرة واحدة",weekly:"اسبوعي",monthly:"شهري"};
 const LS_KEY = "safeday-cash-treasury-v1";
 const $ = id => document.getElementById(id);
 const fmt = n => (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -544,23 +594,39 @@ function seed(){
     {id:"CR2",requester:"موظف صيانة — SAMPLE",department:"الصيانة",purpose:"اصلاح عاجل — SAMPLE",amount:2500,requestDate:"2026-12-22",neededDate:"2026-12-24",dueDate:"2026-12-28",approver:"مشرف — SAMPLE",status:"approved",settledAmount:0},
     {id:"CR3",requester:"موظف اداري — SAMPLE",department:"الادارة",purpose:"رسوم وخدمات — SAMPLE",amount:1800,requestDate:"2026-12-19",neededDate:"2026-12-20",dueDate:"2026-12-22",approver:"مشرف — SAMPLE",status:"settled",settledAmount:1800},
     {id:"CR4",requester:"موظف مبيعات — SAMPLE",department:"المبيعات",purpose:"مصروفات انتقال — SAMPLE",amount:1200,requestDate:"2026-12-23",neededDate:"2026-12-26",dueDate:"2026-12-30",approver:"",status:"requested",settledAmount:0}];
-  return {version:4,mode:"sample",branches:{...SAMPLE_BRANCHES},closings,txns,pettyFunds,pettyVouchers,custodyRequests,
-    settings:{tolerance:25,standardFloat:1000,dropThreshold:15000},
+  const forecastItems=[
+    {id:"FC1",branch:"B1",date:"2026-12-24",direction:"in",category:"تحصيل مبيعات SAMPLE",amount:18000,confidence:90,repeat:"weekly",repeats:13,status:"expected",owner:"مشرف — SAMPLE",note:"متوسط اسبوعي SAMPLE"},
+    {id:"FC2",branch:"B2",date:"2026-12-25",direction:"in",category:"تحصيل عملاء SAMPLE",amount:9000,confidence:70,repeat:"weekly",repeats:13,status:"expected",owner:"مشرف — SAMPLE",note:"وعد تحصيل SAMPLE"},
+    {id:"FC3",branch:"B1",date:"2026-12-28",direction:"out",category:"مرتبات SAMPLE",amount:22000,confidence:100,repeat:"monthly",repeats:3,status:"confirmed",owner:"مشرف — SAMPLE",note:"التزام شهري SAMPLE"},
+    {id:"FC4",branch:"B3",date:"2027-01-01",direction:"out",category:"ايجار SAMPLE",amount:12000,confidence:100,repeat:"monthly",repeats:3,status:"confirmed",owner:"مشرف — SAMPLE",note:"عقد SAMPLE"},
+    {id:"FC5",branch:"B3",date:"2026-12-26",direction:"out",category:"مشتريات SAMPLE",amount:7000,confidence:80,repeat:"weekly",repeats:13,status:"expected",owner:"مشرف — SAMPLE",note:"طلبات متوقعة SAMPLE"},
+    {id:"FC6",branch:"B2",date:"2027-01-05",direction:"out",category:"صيانة كبيرة SAMPLE",amount:15000,confidence:60,repeat:"once",repeats:1,status:"expected",owner:"مشرف — SAMPLE",note:"عرض سعر SAMPLE"}];
+  const envelopes=[
+    {id:"ENV1",branch:"B1",name:"مرتبات قادمة SAMPLE",target:22000,assigned:5000,dueDate:"2026-12-28",priority:"عالية",note:"SAMPLE"},
+    {id:"ENV2",branch:"B3",name:"ايجار قادم SAMPLE",target:12000,assigned:4000,dueDate:"2027-01-01",priority:"عالية",note:"SAMPLE"},
+    {id:"ENV3",branch:"B2",name:"احتياطي تشغيل SAMPLE",target:6000,assigned:2500,dueDate:"2027-01-10",priority:"متوسطة",note:"SAMPLE"}];
+  return {version:5,mode:"sample",branches:{...SAMPLE_BRANCHES},closings,txns,pettyFunds,pettyVouchers,custodyRequests,forecastItems,envelopes,
+    settings:{tolerance:25,standardFloat:1000,dropThreshold:15000,safetyBuffer:10000,forecastAsOf:"2026-12-24",forecastOpening:null,forecastScenario:"base"},
     selectedId:"C1",lockedMonths:[],auditLog:[]};
 }
-const DEFAULT_SETTINGS={tolerance:25,standardFloat:1000,dropThreshold:15000};
-function emptyState(){return {version:4,mode:"empty",branches:{B1:"فرع 1"},closings:[],txns:[],pettyFunds:[],pettyVouchers:[],custodyRequests:[],
+const DEFAULT_SETTINGS={tolerance:25,standardFloat:1000,dropThreshold:15000,safetyBuffer:10000,forecastAsOf:"",forecastOpening:null,forecastScenario:"base"};
+function emptyState(){return {version:5,mode:"empty",branches:{B1:"فرع 1"},closings:[],txns:[],pettyFunds:[],pettyVouchers:[],custodyRequests:[],forecastItems:[],envelopes:[],
   settings:{...DEFAULT_SETTINGS},selectedId:null,lockedMonths:[],auditLog:[]};}
 function migrateState(s){
   if(!s||!Array.isArray(s.closings)||!Array.isArray(s.txns))return null;
-  s.version=4; if(!s.branches||typeof s.branches!=="object"||!Object.keys(s.branches).length)s.branches={...SAMPLE_BRANCHES};
+  s.version=5; if(!s.branches||typeof s.branches!=="object"||!Object.keys(s.branches).length)s.branches={...SAMPLE_BRANCHES};
   if(!Array.isArray(s.lockedMonths))s.lockedMonths=[];
   if(!Array.isArray(s.auditLog))s.auditLog=[];
   if(!Array.isArray(s.pettyFunds))s.pettyFunds=[];
   if(!Array.isArray(s.pettyVouchers))s.pettyVouchers=[];
   if(!Array.isArray(s.custodyRequests))s.custodyRequests=[];
+  if(!Array.isArray(s.forecastItems))s.forecastItems=[];
+  if(!Array.isArray(s.envelopes))s.envelopes=[];
   s.settings={...DEFAULT_SETTINGS,...(s.settings||{})};
-  ["tolerance","standardFloat","dropThreshold"].forEach(k=>{s.settings[k]=Number(s.settings[k]);if(!isFinite(s.settings[k])||s.settings[k]<0)s.settings[k]=DEFAULT_SETTINGS[k];});
+  ["tolerance","standardFloat","dropThreshold","safetyBuffer"].forEach(k=>{s.settings[k]=Number(s.settings[k]);if(!isFinite(s.settings[k])||s.settings[k]<0)s.settings[k]=DEFAULT_SETTINGS[k];});
+  if(s.settings.forecastOpening!=null&&s.settings.forecastOpening!==""){s.settings.forecastOpening=Number(s.settings.forecastOpening);if(!isFinite(s.settings.forecastOpening)||s.settings.forecastOpening<0)s.settings.forecastOpening=null;}else s.settings.forecastOpening=null;
+  if(!validDate(s.settings.forecastAsOf))s.settings.forecastAsOf="";
+  if(!["base","late","cost","stress"].includes(s.settings.forecastScenario))s.settings.forecastScenario="base";
   s.closings.forEach(c=>{c.supervisor=c.supervisor||"";c.receiver=c.receiver||"";c.varianceNote=c.varianceNote||"";c.handoverNote=c.handoverNote||"";
     c.shift=c.shift||"وردية واحدة";c.drawer=c.drawer||"خزنة الفرع";c.floatLeft=isFinite(Number(c.floatLeft))?Number(c.floatLeft):s.settings.standardFloat;
     c.depositBag=c.depositBag||"";c.verifier=c.verifier||"";c.recount=(c.recount===""||c.recount==null)?null:Number(c.recount);
@@ -585,7 +651,14 @@ function migrateState(s){
     r.neededDate=r.neededDate||"";r.dueDate=r.dueDate||"";r.approver=r.approver||"";
     r.status=["requested","approved","paid","settled"].includes(r.status)?r.status:"requested";
     r.settledAmount=Number(r.settledAmount)||0;});
-  if(!s.mode)s.mode=(s.closings.length||s.txns.length||s.custodyRequests.length)?"real":"empty";
+  s.forecastItems.forEach(f=>{f.branch=f.branch||Object.keys(s.branches)[0];f.date=f.date||"";f.direction=f.direction==="out"?"out":"in";
+    f.category=f.category||"";f.amount=Number(f.amount)||0;f.confidence=Math.min(100,Math.max(0,Number(f.confidence)||0));
+    f.repeat=["once","weekly","monthly"].includes(f.repeat)?f.repeat:"once";
+    f.repeats=Math.min(52,Math.max(1,parseInt(f.repeats)||1));
+    f.status=FORECAST_STATUS[f.status]?f.status:"expected";f.owner=f.owner||"";f.note=f.note||"";});
+  s.envelopes.forEach(e=>{e.branch=e.branch||Object.keys(s.branches)[0];e.name=e.name||"";e.target=Number(e.target)||0;
+    e.assigned=Number(e.assigned)||0;e.dueDate=e.dueDate||"";e.priority=["عالية","متوسطة","منخفضة"].includes(e.priority)?e.priority:"متوسطة";e.note=e.note||"";});
+  if(!s.mode)s.mode=(s.closings.length||s.txns.length||s.custodyRequests.length||s.forecastItems.length||s.envelopes.length)?"real":"empty";
   return s;
 }
 let state = load();
@@ -650,6 +723,65 @@ function custodyTotals(){
     remaining:rows.reduce((s,x)=>s+x.k.remaining,0),
     overdue:rows.filter(x=>x.k.overdue),
     overdueRemaining:rows.filter(x=>x.k.overdue).reduce((s,x)=>s+x.k.remaining,0)};}
+
+function addDaysISO(iso,n){const d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function addMonthsISO(iso,n){const [y,m,d]=iso.split("-").map(Number);const t=new Date(Date.UTC(y,m-1+n,1));
+  const last=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();
+  return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),Math.min(d,last))).toISOString().slice(0,10);}
+function latestCountedTotal(){let total=0;Object.keys(state.branches).forEach(b=>{
+  const list=state.closings.filter(c=>c.branch===b).sort((a,b2)=>a.date.localeCompare(b2.date));
+  if(list.length)total+=countedOf(list[list.length-1]);});return total;}
+function forecastOccurrences(scenario){
+  const out=[];
+  (state.forecastItems||[]).forEach(f=>{
+    if(!["expected","confirmed"].includes(f.status)||!validDate(f.date))return;
+    const repeats=Math.min(52,Math.max(1,parseInt(f.repeats)||1));
+    for(let i=0;i<repeats;i++){
+      let date=f.repeat==="weekly"?addDaysISO(f.date,i*7):f.repeat==="monthly"?addMonthsISO(f.date,i):f.date;
+      let amount=(Number(f.amount)||0)*(Math.min(100,Math.max(0,Number(f.confidence)||0))/100);
+      if(f.direction==="in"&&["late","stress"].includes(scenario))date=addDaysISO(date,7);
+      if(f.direction==="out"&&["cost","stress"].includes(scenario))amount*=1.10;
+      out.push({id:f.id,date,direction:f.direction,category:f.category,branch:f.branch,weighted:amount,gross:Number(f.amount)||0});
+    }});
+  return out.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function forecastCalc(){
+  const st=settingsOf();
+  const asOf=validDate(st.forecastAsOf)?st.forecastAsOf:(latestDate()?addDaysISO(latestDate(),1):todayISO());
+  const opening=st.forecastOpening!=null?Number(st.forecastOpening):latestCountedTotal();
+  const scenario=["base","late","cost","stress"].includes(st.forecastScenario)?st.forecastScenario:"base";
+  const occ=forecastOccurrences(scenario);
+  const end=addDaysISO(asOf,13*7-1);
+  const before=occ.filter(o=>o.date<asOf), after=occ.filter(o=>o.date>end);
+  let balance=opening;
+  const weeks=[];
+  for(let w=0;w<13;w++){
+    const from=addDaysISO(asOf,w*7),to=addDaysISO(from,6);
+    const rows=occ.filter(o=>o.date>=from&&o.date<=to);
+    const inflow=rows.filter(o=>o.direction==="in").reduce((x,o)=>x+o.weighted,0);
+    const outflow=rows.filter(o=>o.direction==="out").reduce((x,o)=>x+o.weighted,0);
+    const start=balance;balance=start+inflow-outflow;
+    weeks.push({week:w+1,from,to,start,inflow,outflow,net:inflow-outflow,end:balance,below:balance<st.safetyBuffer-0.005});
+  }
+  const lowest=weeks.reduce((m,w)=>w.end<m.end?w:m,weeks[0]);
+  const firstBelow=weeks.find(w=>w.below)||null;
+  const totalIn=weeks.reduce((x,w)=>x+w.inflow,0),totalOut=weeks.reduce((x,w)=>x+w.outflow,0);
+  const payDays=[...new Set(state.txns.filter(t=>t.type==="مدفوعات").map(t=>t.date))].length;
+  const avgDailyOut=payDays?state.txns.filter(t=>t.type==="مدفوعات").reduce((x,t)=>x+(Number(t.amount)||0),0)/payDays:0;
+  return {asOf,end,opening,scenario,buffer:st.safetyBuffer,weeks,lowest,firstBelow,totalIn,totalOut,
+    ending:balance,beforeCount:before.length,afterCount:after.length,
+    beforeNet:before.reduce((x,o)=>x+(o.direction==="in"?o.weighted:-o.weighted),0),
+    afterNet:after.reduce((x,o)=>x+(o.direction==="in"?o.weighted:-o.weighted),0),
+    coverDays:avgDailyOut>0?opening/avgDailyOut:null,avgDailyOut};
+}
+function envelopeCalc(){
+  const rows=(state.envelopes||[]).map(e=>({...e,remaining:(Number(e.target)||0)-(Number(e.assigned)||0),
+    coverage:(Number(e.target)||0)>0?(Number(e.assigned)||0)/(Number(e.target)||0):0}));
+  const available=latestCountedTotal();
+  const assigned=rows.reduce((x,e)=>x+(Number(e.assigned)||0),0);
+  const target=rows.reduce((x,e)=>x+(Number(e.target)||0),0);
+  return {rows,available,assigned,target,unassigned:available-assigned,remaining:target-assigned};
+}
 /*PURE-END*/
 function validateClosingData(d,selfId){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");if(!validDate(d.date))e.push("التاريخ غير صحيح. اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
  if(!isFinite(d.opening)||d.opening<0)e.push("الرصيد الافتتاحي يجب أن يكون رقما غير سالب");if(!String(d.custodian||"").trim())e.push("أمين الخزينة مطلوب");
@@ -699,6 +831,24 @@ function validateCustodyRequestData(d){const e=[];
  if(d.status==="settled"&&isFinite(d.amount)&&Math.abs((Number(d.settledAmount)||0)-d.amount)>0.005)e.push("حالة مسوى تتطلب ان يساوي المبلغ المسوى مبلغ طلب العهدة بالكامل");
  if((Number(d.settledAmount)||0)>0.005&&!["paid","settled"].includes(d.status))e.push("لا يسجل مبلغ مسوى الا بعد صرف العهدة");
  return e;}
+
+function validateForecastData(d){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");
+ if(!validDate(d.date))e.push("التاريخ المتوقع غير صحيح. اكتبه بصيغة يوم/شهر/سنة");
+ if(!["in","out"].includes(d.direction))e.push("حدد هل البند داخل او خارج");
+ if(!String(d.category||"").trim())e.push("فئة بند التوقع مطلوبة");
+ if(!isFinite(d.amount)||d.amount<=0)e.push("مبلغ بند التوقع يجب ان يكون اكبر من صفر");
+ if(!isFinite(d.confidence)||d.confidence<0||d.confidence>100)e.push("نسبة الثقة يجب ان تكون من 0 الى 100");
+ if(!["once","weekly","monthly"].includes(d.repeat))e.push("نوع التكرار غير معروف");
+ if(!Number.isInteger(d.repeats)||d.repeats<1||d.repeats>52)e.push("عدد مرات التكرار يجب ان يكون من 1 الى 52");
+ if(d.repeat==="once"&&d.repeats!==1)e.push("البند الذي يحدث مرة واحدة عدد مراته 1");
+ if(!FORECAST_STATUS[d.status])e.push("حالة بند التوقع غير معروفة");return e;}
+function validateEnvelopeData(d){const e=[];if(!state.branches[d.branch])e.push("الفرع غير معروف");
+ if(!String(d.name||"").trim())e.push("اسم هدف التوزيع مطلوب");
+ if(!isFinite(d.target)||d.target<=0)e.push("المبلغ المستهدف يجب ان يكون اكبر من صفر");
+ if(!isFinite(d.assigned)||d.assigned<0)e.push("المخصص يجب ان يكون رقما غير سالب");
+ if(d.assigned>d.target+0.005)e.push("المخصص لا يجوز ان يزيد على المستهدف للهدف نفسه");
+ if(d.dueDate&&!validDate(d.dueDate))e.push("تاريخ الاحتياج غير صحيح. اكتبه بصيغة يوم/شهر/سنة");
+ if(!["عالية","متوسطة","منخفضة"].includes(d.priority))e.push("اولوية الهدف غير معروفة");return e;}
 function closingCalc(c){
   const f=flowsOf(c), expected=c.opening+f.receipts-f.payments-f.transfers,
         counted=countedOf(c),
@@ -750,7 +900,7 @@ function filteredTxns(){
 function render(){
   save(); $("modeBadge").textContent=state.mode==="sample"?"وضع SAMPLE التجريبي":state.mode==="empty"?"بداية من دون بيانات":"بيانات فعلية محلية";
   renderFilterOptions(); renderKpis(); renderClosings();
-  renderCount(); renderChecklist(); renderHandover(); renderControl(); renderPetty(); renderCustody(); renderTxns(); renderChecks(); renderDataState();
+  renderCount(); renderChecklist(); renderHandover(); renderControl(); renderPetty(); renderCustody(); renderForecast(); renderTxns(); renderChecks(); renderDataState();
 }
 function renderFilterOptions(){
   const curB=$("fBranch").value, curD=$("fDate").value;
@@ -760,7 +910,7 @@ function renderFilterOptions(){
   const dates=[...new Set(state.closings.map(c=>c.date).concat(state.txns.map(t=>t.date)))].sort();
   $("fDate").innerHTML='<option value="">كل الأيام</option>'+dates.map(d=>`<option>${d}</option>`).join("");
   $("fDate").value=dates.includes(curD)?curD:"";
-  ["cBranch","tBranch","pfBranch"].forEach(id=>{ const v=$(id).value;
+  ["cBranch","tBranch","pfBranch","fcBranch","envBranch"].forEach(id=>{ const v=$(id).value;
     $(id).innerHTML=Object.entries(state.branches).map(([k,val])=>`<option value="${k}">${esc(val)}</option>`).join("");
     if(v) $(id).value=v; });
 }
@@ -798,7 +948,9 @@ function renderKpis(){
     ["عهد خارج الخزنة",fmt(sum(calcs,k=>k.custodyOutside))+" ج",""],
     ["اجمالي المساءلة (معدود + شيكات + عهد خارجية)",fmt(sum(calcs,k=>k.accountability))+" ج",""],
     ["طلبات عهدة متبقية للتسوية",custodyTotals().count+" طلب · "+fmt(custodyTotals().remaining)+" ج",custodyTotals().overdue.length?"bad":""],
-    ["طلبات عهدة متأخرة",custodyTotals().overdue.length+" · "+fmt(custodyTotals().overdueRemaining)+" ج",custodyTotals().overdue.length?"bad":"good"]
+    ["طلبات عهدة متأخرة",custodyTotals().overdue.length+" · "+fmt(custodyTotals().overdueRemaining)+" ج",custodyTotals().overdue.length?"bad":"good"],
+    ["ادنى رصيد متوقع في 13 اسبوعا",fmt(forecastCalc().lowest.end)+" ج · اسبوع "+forecastCalc().lowest.week,forecastCalc().firstBelow?"bad":"good"],
+    ["نقدية بلا هدف مخصص",fmt(envelopeCalc().unassigned)+" ج",envelopeCalc().unassigned<-0.005?"bad":""]
   ];
   $("kpiGrid").innerHTML=kpis.map(([l,v,cls])=>
     `<div class="kpi ${cls}"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join("");
@@ -1016,6 +1168,55 @@ function renderCustody(){
     <button type="button" class="small danger" data-act="del-cr" data-id="${r.id}">حذف</button></td></tr>`).join("")
     :'<tr><td colspan="11">لا طلبات عهدة بعد.</td></tr>';
 }
+
+function renderForecast(){
+  const fc=forecastCalc(), env=envelopeCalc(), st=settingsOf();
+  if(document.activeElement!==$("fcAsOf"))$("fcAsOf").value=fc.asOf;
+  if(document.activeElement!==$("fcOpening"))$("fcOpening").value=st.forecastOpening==null?"":st.forecastOpening;
+  if(document.activeElement!==$("fcBuffer"))$("fcBuffer").value=st.safetyBuffer;
+  $("fcScenario").value=fc.scenario;
+  const scenarioLabel={base:"الاساسي",late:"تاخير المقبوضات 7 ايام",cost:"زيادة المدفوعات 10%",stress:"ضغط مزدوج"}[fc.scenario];
+  $("forecastSummary").innerHTML=`<div class="grid kpis">
+    <div class="kpi"><div class="l">رصيد بداية التوقع ${fmtDate(fc.asOf)}</div><div class="v num">${fmt(fc.opening)} ج</div></div>
+    <div class="kpi"><div class="l">داخل مرجح 13 اسبوعا</div><div class="v num">${fmt(fc.totalIn)} ج</div></div>
+    <div class="kpi"><div class="l">خارج مرجح 13 اسبوعا</div><div class="v num">${fmt(fc.totalOut)} ج</div></div>
+    <div class="kpi ${fc.firstBelow?"bad":"good"}"><div class="l">ادنى رصيد · اسبوع ${fc.lowest.week}</div><div class="v num">${fmt(fc.lowest.end)} ج</div></div>
+    <div class="kpi ${fc.firstBelow?"bad":"good"}"><div class="l">اول نزول تحت حد الامان ${fmt(fc.buffer)} ج</div><div class="v num">${fc.firstBelow?"اسبوع "+fc.firstBelow.week+" · "+fmtDate(fc.firstBelow.from):"لا يوجد"}</div></div>
+    <div class="kpi"><div class="l">رصيد نهاية الاسبوع 13 · سيناريو ${scenarioLabel}</div><div class="v num">${fmt(fc.ending)} ج</div></div>
+    <div class="kpi"><div class="l">ايام تغطية النقدية بمتوسط المدفوعات اليومية المسجلة من دون التحويلات</div><div class="v num">${fc.coverDays==null?"لا بيانات":fmt(fc.coverDays)+" يوم"}</div></div>
+    <div class="kpi ${(fc.beforeCount||fc.afterCount)?"bad":"good"}"><div class="l">بنود خارج نافذة 13 اسبوعا لا تحسب فيها</div><div class="v num">قبل ${fc.beforeCount} · بعد ${fc.afterCount}</div></div>
+  </div>`;
+  $("forecastWeekTable").querySelector("tbody").innerHTML=fc.weeks.map(w=>`<tr>
+    <td class="num"><strong>${w.week}</strong></td><td class="num">${fmtDate(w.from)} الى ${fmtDate(w.to)}</td>
+    <td class="num">${fmt(w.start)}</td><td class="num">${fmt(w.inflow)}</td><td class="num">${fmt(w.outflow)}</td>
+    <td>${diffHtml(w.net)}</td><td class="num"><strong>${fmt(w.end)}</strong></td>
+    <td>${w.below?'<span class="pill short">تحت حد الامان</span>':'<span class="pill ok">فوق حد الامان</span>'}</td></tr>`).join("");
+  const items=[...(state.forecastItems||[])].sort((a,b)=>a.date.localeCompare(b.date)||a.category.localeCompare(b.category));
+  $("forecastTable").querySelector("tbody").innerHTML=items.length?items.map(f=>`<tr>
+    <td class="num">${fmtDate(f.date)}</td><td>${esc(branchName(f.branch))}</td>
+    <td><span class="pill ${f.direction==="in"?"ok":"short"}">${f.direction==="in"?"داخل":"خارج"}</span></td>
+    <td class="wrap-cell"><strong>${esc(f.category)}</strong>${f.note?"<br>"+esc(f.note):""}</td>
+    <td class="num">${fmt(f.amount)}</td><td class="num">${fmt(f.confidence)}%</td>
+    <td class="num">${fmt(f.amount*f.confidence/100)}</td>
+    <td>${esc(REPEAT_LABEL[f.repeat]||f.repeat)} × ${f.repeats}</td><td>${esc(FORECAST_STATUS[f.status]||f.status)}</td>
+    <td class="wrap-cell">${esc(f.owner||"غير مسجل")}</td>
+    <td class="no-print"><button type="button" class="small ghost" data-act="edit-fc" data-id="${f.id}">تعديل</button>
+    <button type="button" class="small danger" data-act="del-fc" data-id="${f.id}">حذف</button></td></tr>`).join("")
+    :'<tr><td colspan="11">لا بنود توقع بعد. اضف الداخل والخارج المتوقعين بتاريخ ونسبة ثقة.</td></tr>';
+  $("envelopeSummary").innerHTML=`<div class="grid kpis">
+    <div class="kpi"><div class="l">اخر نقدية معدودة لكل فرع مجمعة</div><div class="v num">${fmt(env.available)} ج</div></div>
+    <div class="kpi"><div class="l">مخصص لاهداف</div><div class="v num">${fmt(env.assigned)} ج</div></div>
+    <div class="kpi ${env.unassigned<-0.005?"bad":"good"}"><div class="l">غير موزع على هدف</div><div class="v num">${fmt(env.unassigned)} ج</div></div>
+    <div class="kpi"><div class="l">متبقي لاكمال كل الاهداف</div><div class="v num">${fmt(env.remaining)} ج</div></div>
+  </div>`;
+  $("envelopeTable").querySelector("tbody").innerHTML=env.rows.length?env.rows.map(e=>`<tr>
+    <td class="wrap-cell"><strong>${esc(e.name)}</strong>${e.note?"<br>"+esc(e.note):""}</td><td>${esc(branchName(e.branch))}</td>
+    <td class="num">${fmt(e.target)}</td><td class="num">${fmt(e.assigned)}</td><td class="num">${fmt(e.remaining)}</td>
+    <td class="num">${fmt(e.coverage*100)}%</td><td class="num">${fmtDate(e.dueDate)||"—"}</td><td>${esc(e.priority)}</td>
+    <td class="no-print"><button type="button" class="small ghost" data-act="edit-env" data-id="${e.id}">تعديل</button>
+    <button type="button" class="small danger" data-act="del-env" data-id="${e.id}">حذف</button></td></tr>`).join("")
+    :'<tr><td colspan="9">لا اهداف توزيع بعد.</td></tr>';
+}
 function renderDataState(){
   $("lockedList").textContent=state.lockedMonths.length?"الشهور المقفلة: "+state.lockedMonths.map(fmtMonth).join("، "):"لا شهور مقفلة حاليا.";
   $("auditLog").innerHTML=state.auditLog.length?state.auditLog.slice(0,30).map(a=>`<p>${esc(a.at.slice(0,16).replace("T"," "))} · <strong>${esc(a.event)}</strong> ${esc(a.detail)}</p>`).join(""):"لا قيود بعد.";
@@ -1076,7 +1277,13 @@ function zeroChecks(){
     ["الإيداع المقترح + الاقل من النقدية المتبقية لليوم التالي والمعدود − المعدود",
       calcs.reduce((s,k)=>s+(k.depositToBank+Math.min(k.floatLeft,k.counted)-k.counted),0)],
     ["صافي فروق الأمناء − صافي فروق الإغلاقات",
-      custodianStats().reduce((s,m)=>s+m.net,0)-netDiff]
+      custodianStats().reduce((s,m)=>s+m.net,0)-netDiff],
+    ["توقع 13 اسبوعا: رصيد النهاية − (البداية + داخل مرجح − خارج مرجح)",
+      forecastCalc().ending-(forecastCalc().opening+forecastCalc().totalIn-forecastCalc().totalOut)],
+    ["توزيع النقدية: المخصص + غير الموزع − اخر نقدية معدودة",
+      envelopeCalc().assigned+envelopeCalc().unassigned-envelopeCalc().available],
+    ["اهداف التوزيع: المخصص + المتبقي للاهداف − المستهدف",
+      envelopeCalc().assigned+envelopeCalc().remaining-envelopeCalc().target]
   ];
 }
 function renderChecks(){
@@ -1109,6 +1316,8 @@ function renderChecks(){
     if(["approved","paid"].includes(r.status)&&r.approver&&r.approver.trim()===r.requester.trim())
       alerts.push(["red",`معتمد طلب العهدة هو الطالب نفسه: ${r.requester}. الاعتماد يجب ان يكون من شخص اخر.`]);
   });
+  if(forecastCalc().firstBelow)alerts.push(["red",`توقع النقدية ينزل تحت حد الامان في الاسبوع ${forecastCalc().firstBelow.week} بداية ${fmtDate(forecastCalc().firstBelow.from)} وادنى رصيد ${fmt(forecastCalc().lowest.end)} ج. راجع توقيت المقبوضات والمدفوعات قبل الصرف.`]);
+  if(envelopeCalc().unassigned<-0.005)alerts.push(["red",`خصصت لاهداف ${fmt(-envelopeCalc().unassigned)} ج اكثر من اخر نقدية معدودة. خفض التخصيص او حدث العد.`]);
   depositRows().filter(t=>t.ageDays>2||t.depositStatus==="متأخر يحتاج متابعة").forEach(t=>
     alerts.push(["red",`تحويل لم يثبت ظهوره منذ ${t.ageDays} يوم — ${branchName(t.branch)} · ${fmtDate(t.date)} · ${fmt(t.amount)} ج · ${t.ref}.`]));
   state.pettyFunds.forEach(f=>{const k=pettyCalc(f);
@@ -1147,6 +1356,23 @@ document.addEventListener("click",e=>{
     state.closings=state.closings.filter(x=>x.id!==id);
     if(state.selectedId===id) state.selectedId=(state.closings[0]||{}).id||null;
     render(); toast("حُذف الإغلاق."); }
+
+  if(act==="edit-fc"){const f=(state.forecastItems||[]).find(x=>x.id===id);if(!f)return;
+    $("fcId").value=f.id;$("fcBranch").value=f.branch;$("fcDate").value=f.date;$("fcDirection").value=f.direction;
+    $("fcCategory").value=f.category;$("fcAmount").value=f.amount;$("fcConfidence").value=f.confidence;
+    $("fcRepeat").value=f.repeat;$("fcRepeats").value=f.repeats;$("fcStatus").value=f.status;
+    $("fcOwner").value=f.owner||"";$("fcNote").value=f.note||"";
+    $("forecastFormTitle").textContent="✏️ تعديل بند توقع — "+f.category;$("forecastForm").scrollIntoView({behavior:"smooth"});}
+  if(act==="del-fc"){const f=(state.forecastItems||[]).find(x=>x.id===id);if(!f)return;
+    if(!confirm("حذف بند التوقع "+f.category+"؟"))return;
+    state.forecastItems=state.forecastItems.filter(x=>x.id!==id);audit("حذف بند توقع",f.category);render();toast("حذف بند التوقع.");}
+  if(act==="edit-env"){const e=(state.envelopes||[]).find(x=>x.id===id);if(!e)return;
+    $("envId").value=e.id;$("envBranch").value=e.branch;$("envName").value=e.name;$("envTarget").value=e.target;
+    $("envAssigned").value=e.assigned;$("envDue").value=e.dueDate||"";$("envPriority").value=e.priority;$("envNote").value=e.note||"";
+    $("envelopeFormTitle").textContent="✏️ تعديل هدف — "+e.name;$("envelopeForm").scrollIntoView({behavior:"smooth"});}
+  if(act==="del-env"){const e=(state.envelopes||[]).find(x=>x.id===id);if(!e)return;
+    if(!confirm("حذف هدف التوزيع "+e.name+"؟"))return;
+    state.envelopes=state.envelopes.filter(x=>x.id!==id);audit("حذف هدف توزيع",e.name);render();toast("حذف الهدف.");}
   if(act==="edit-t"){ const t=state.txns.find(x=>x.id===id); if(!t) return;
     $("tId").value=t.id; $("tDate").value=t.date; $("tBranch").value=t.branch; $("tType").value=t.type;
     $("tCategory").value=t.category; $("tAmount").value=t.amount; $("tRef").value=t.ref; $("tNote").value=t.note;
@@ -1245,7 +1471,7 @@ $("settingsForm").addEventListener("submit",e=>{e.preventDefault();
   const data={tolerance:Number($("sTolerance").value),standardFloat:Number($("sStandardFloat").value),
     dropThreshold:Number($("sDropThreshold").value)};
   if(Object.values(data).some(v=>!isFinite(v)||v<0)){toast("حدود الرقابة يجب أن تكون ارقاما غير سالبة.");return;}
-  state.settings=data;audit("حدود رقابة","سماح "+data.tolerance+" نقدية متبقية لليوم التالي "+data.standardFloat);
+  state.settings={...settingsOf(),...data};audit("حدود رقابة","سماح "+data.tolerance+" نقدية متبقية لليوم التالي "+data.standardFloat);
   if(state.mode==="empty")state.mode="real";render();toast("حفظت حدود الرقابة.");});
 $("pettyFundForm").addEventListener("submit",e=>{e.preventDefault();const id=$("pfId").value;
   const data={branch:$("pfBranch").value,name:$("pfName").value.trim(),custodian:$("pfCustodian").value.trim(),
@@ -1285,6 +1511,38 @@ $("custodyForm").addEventListener("submit",e=>{e.preventDefault();const id=$("cr
   $("custodyFormTitle").textContent="➕ طلب عهدة جديد";render();toast("حفظ طلب العهدة.");});
 $("crCancel").addEventListener("click",()=>{$("custodyForm").reset();$("crId").value="";
   $("custodyFormTitle").textContent="➕ طلب عهدة جديد";});
+
+$("forecastSettingsForm").addEventListener("submit",e=>{e.preventDefault();
+  const openingRaw=$("fcOpening").value.trim();
+  const data={forecastAsOf:$("fcAsOf").value,forecastOpening:openingRaw===""?null:Number(openingRaw),
+    safetyBuffer:Number($("fcBuffer").value),forecastScenario:$("fcScenario").value};
+  if(data.forecastAsOf&&!validDate(data.forecastAsOf)){toast("بداية التوقع غير صحيحة.");return;}
+  if(data.forecastOpening!=null&&(!isFinite(data.forecastOpening)||data.forecastOpening<0)){toast("رصيد بداية التوقع يجب ان يكون رقما غير سالب او فارغا.");return;}
+  if(!isFinite(data.safetyBuffer)||data.safetyBuffer<0){toast("حد الامان يجب ان يكون رقما غير سالب.");return;}
+  state.settings={...settingsOf(),...data};audit("اعدادات توقع النقدية",data.forecastScenario+" حد امان "+data.safetyBuffer);
+  if(state.mode==="empty")state.mode="real";render();toast("حدث التوقع والسيناريو من دون تغيير بنودك.");});
+$("forecastForm").addEventListener("submit",e=>{e.preventDefault();const id=$("fcId").value;
+  const data={branch:$("fcBranch").value,date:$("fcDate").value,direction:$("fcDirection").value,
+    category:$("fcCategory").value.trim(),amount:Number($("fcAmount").value),confidence:Number($("fcConfidence").value),
+    repeat:$("fcRepeat").value,repeats:Number($("fcRepeats").value),status:$("fcStatus").value,
+    owner:$("fcOwner").value.trim(),note:$("fcNote").value.trim()};
+  const errors=validateForecastData(data);if(errors.length){toast(errors.join("، "));return;}
+  if(id){Object.assign(state.forecastItems.find(f=>f.id===id),data);audit("تعديل بند توقع",data.category);}
+  else{state.forecastItems.push({id:uid("FC"),...data});audit("إنشاء بند توقع",data.category);}
+  if(state.mode==="empty")state.mode="real";e.target.reset();$("fcId").value="";$("fcConfidence").value=80;$("fcRepeats").value=1;
+  $("forecastFormTitle").textContent="➕ بند توقع جديد";render();toast("حفظ بند التوقع.");});
+$("fcCancel").addEventListener("click",()=>{$("forecastForm").reset();$("fcId").value="";$("fcConfidence").value=80;$("fcRepeats").value=1;
+  $("forecastFormTitle").textContent="➕ بند توقع جديد";});
+$("envelopeForm").addEventListener("submit",e=>{e.preventDefault();const id=$("envId").value;
+  const data={branch:$("envBranch").value,name:$("envName").value.trim(),target:Number($("envTarget").value),
+    assigned:Number($("envAssigned").value||0),dueDate:$("envDue").value,priority:$("envPriority").value,note:$("envNote").value.trim()};
+  const errors=validateEnvelopeData(data);if(errors.length){toast(errors.join("، "));return;}
+  if(id){Object.assign(state.envelopes.find(x=>x.id===id),data);audit("تعديل هدف توزيع",data.name);}
+  else{state.envelopes.push({id:uid("ENV"),...data});audit("إنشاء هدف توزيع",data.name);}
+  if(state.mode==="empty")state.mode="real";e.target.reset();$("envId").value="";$("envAssigned").value=0;
+  $("envelopeFormTitle").textContent="➕ هدف توزيع جديد";render();toast("حفظ هدف التوزيع.");});
+$("envCancel").addEventListener("click",()=>{$("envelopeForm").reset();$("envId").value="";$("envAssigned").value=0;
+  $("envelopeFormTitle").textContent="➕ هدف توزيع جديد";});
 (function initTheme(){let theme="light";try{theme=localStorage.getItem("safeday-theme")||"light";}catch(e){}
   const apply=t=>{document.documentElement.dataset.theme=t;$("btnTheme").textContent=t==="dark"?"☀️ الوضع الفاتح":"🌙 الوضع الليلي";
     $("btnTheme").setAttribute("aria-pressed",t==="dark"?"true":"false");};
@@ -1305,7 +1563,9 @@ const IMPORT_HEADERS=["نوع السجل","التاريخ","الفرع","نوع 
  "بند إغلاق 1","بند إغلاق 2","بند إغلاق 3","بند إغلاق 4","بند إغلاق 5",
  "اسم العهدة","مبلغ العهدة الثابت","حد الصرف للسند الواحد","النقدية المعدودة","رقم السند","المستلم","يوجد إيصال","حالة السند","تاريخ الاستعاضة",
  "رقم اخر سند","مقبوضات غير مرحلة","مدفوعات غير مرحلة","شيكات داخل الخزنة","عهد خارج الخزنة","نوع العد","شاهد العد","المفاتيح والاختام",
- "طالب العهدة","القسم","غرض العهدة","تاريخ الاحتياج","تاريخ استحقاق التسوية","حالة طلب العهدة","المبلغ المسوى"];
+ "طالب العهدة","القسم","غرض العهدة","تاريخ الاحتياج","تاريخ استحقاق التسوية","حالة طلب العهدة","المبلغ المسوى",
+ "داخل او خارج","نسبة الثقة","تكرار التوقع","عدد مرات التكرار","حالة بند التوقع","مسؤول التوقع",
+ "اسم هدف التوزيع","المبلغ المستهدف","المخصص للهدف","تاريخ احتياج الهدف","اولوية الهدف"];
 const branchLabel=code=>code+" - "+branchName(code);
 function unifiedRows(kind){
   const blank=()=>IMPORT_HEADERS.map(()=>"");
@@ -1322,6 +1582,13 @@ function unifiedRows(kind){
     r[37]=k.done;CHECK_ITEMS.forEach((_,ci)=>{r[38+ci]=c.checklist[ci]?"نعم":"لا";});
     r[52]=c.lastVoucherNo;r[53]=k.unpostedReceipts;r[54]=k.unpostedPayments;r[55]=k.chequesInSafe;
     r[56]=k.custodyOutside;r[57]=COUNT_TYPES[c.countType]||COUNT_TYPES.daily;r[58]=c.witness;r[59]=c.keysSeals;return r;});
+  if(kind==="forecast")return (state.forecastItems||[]).map(f=>{const r=blank();
+    r[0]="بند توقع نقدية";r[1]=fmtDate(f.date);r[2]=branchLabel(f.branch);r[4]=f.category;r[5]=f.amount;r[7]=f.note;
+    r[67]=f.direction==="in"?"داخل":"خارج";r[68]=f.confidence;r[69]=REPEAT_LABEL[f.repeat]||f.repeat;r[70]=f.repeats;
+    r[71]=FORECAST_STATUS[f.status]||f.status;r[72]=f.owner;return r;})
+    .concat((state.envelopes||[]).map(e=>{const r=blank();
+    r[0]="هدف توزيع نقدية";r[1]=fmtDate(e.dueDate);r[2]=branchLabel(e.branch);r[7]=e.note;
+    r[73]=e.name;r[74]=e.target;r[75]=e.assigned;r[76]=fmtDate(e.dueDate);r[77]=e.priority;return r;}));
   if(kind==="custody")return (state.custodyRequests||[]).map(req=>{const r=blank();
     r[0]="طلب عهدة";r[1]=fmtDate(req.requestDate);r[5]=req.amount;r[9]=req.approver;
     r[60]=req.requester;r[61]=req.department;r[62]=req.purpose;r[63]=fmtDate(req.neededDate);
@@ -1346,6 +1613,10 @@ $("btnExportClosings").addEventListener("click",()=>{
 $("btnExportPetty").addEventListener("click",()=>{
   downloadCsv("cash-treasury-petty.csv",IMPORT_HEADERS,unifiedRows("petty"));
   toast("تم تصدير العهد النثرية وسنداتها إلى ملف CSV، والتواريخ فيه بصيغة يوم/شهر/سنة.");
+});
+$("btnExportForecast").addEventListener("click",()=>{
+  downloadCsv("cash-treasury-forecast-envelopes.csv",IMPORT_HEADERS,unifiedRows("forecast"));
+  toast("تم تصدير "+(state.forecastItems||[]).length+" بند توقع و"+(state.envelopes||[]).length+" هدف توزيع إلى ملف CSV، والتواريخ فيه بصيغة يوم/شهر/سنة.");
 });
 $("btnExportCustody").addEventListener("click",()=>{
   downloadCsv("cash-treasury-custody-requests.csv",IMPORT_HEADERS,unifiedRows("custody"));
@@ -1422,6 +1693,17 @@ const ALIASES={
  custody_due_date:["due date","custody due date","تاريخ استحقاق التسوية","تاريخ الاستحقاق"],
  custody_status:["custody status","حالة طلب العهدة"],
  custody_settled:["settled amount","المبلغ المسوى","المسوى"],
+ forecast_direction:["direction","in out","داخل او خارج","اتجاه التوقع"],
+ forecast_confidence:["confidence","confidence percent","نسبة الثقة","الثقة"],
+ forecast_repeat:["repeat","recurrence","تكرار التوقع","التكرار"],
+ forecast_repeats:["repeats","occurrences","عدد مرات التكرار","عدد المرات"],
+ forecast_status:["forecast status","حالة بند التوقع"],
+ forecast_owner:["forecast owner","مسؤول التوقع","مسؤول المتابعة"],
+ envelope_name:["envelope name","goal name","اسم هدف التوزيع","اسم الهدف"],
+ envelope_target:["target amount","target","المبلغ المستهدف","المستهدف"],
+ envelope_assigned:["assigned amount","assigned","المخصص للهدف","المخصص"],
+ envelope_due:["goal due date","تاريخ احتياج الهدف"],
+ envelope_priority:["goal priority","اولوية الهدف","الأولوية"],
  d200:["d200","عدد فئة 200","فئة 200"],d100:["d100","عدد فئة 100","فئة 100"],
  d50:["d50","عدد فئة 50","فئة 50"],d20:["d20","عدد فئة 20","فئة 20"],
  d10:["d10","عدد فئة 10","فئة 10"],d5:["d5","عدد فئة 5","فئة 5"],
@@ -1486,15 +1768,17 @@ function importPreview(rows){
   rows.slice(1).forEach((r,n)=>{
     const rowNo=n+2,get=f=>idx[f]>=0?String(r[idx[f]]??"").trim():"",errors=[];
     const rawType=normHeader(get("record_type"));
-    const kind=/custody request|طلب عهده/.test(rawType)?"custody_request":
+    const kind=/forecast|توقع نقديه|بند توقع/.test(rawType)?"forecast_item":
+      /envelope|goal|هدف توزيع/.test(rawType)?"envelope":
+      /custody request|طلب عهده/.test(rawType)?"custody_request":
       /petty fund|عهده نثريه/.test(rawType)?"petty_fund":
       /petty voucher|سند صرف|سند عهده/.test(rawType)?"petty_voucher":
       /closing|اغلاق/.test(rawType)?"closing":"transaction";
-    const date=kind==="petty_fund"?"":excelDateToISO(get("date")),
+    const date=kind==="petty_fund"?"":kind==="envelope"?excelDateToISO(get("envelope_due")||get("date")):excelDateToISO(get("date")),
       branch=kind==="custody_request"?"":branchOf(get("branch"));
-    if(kind!=="petty_fund"&&!validDate(date))errors.push("التاريخ غير صحيح: «"+(get("date")||"فارغ")+"». اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
+    if(kind!=="petty_fund"&&kind!=="envelope"&&!validDate(date))errors.push("التاريخ غير صحيح: «"+(get("date")||"فارغ")+"». اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
     if(kind!=="custody_request"&&!branch)errors.push("اسم الفرع أو رمزه فارغ");
-    if(validDate(date)&&isLocked(date))errors.push("شهر "+fmtMonth(date)+" مقفل، فلا يمكن الاستيراد داخله. افتح قفل الشهر أولا إن كان التصحيح مقصودا");
+    if(validDate(date)&&isLocked(date)&&!["forecast_item","envelope"].includes(kind))errors.push("شهر "+fmtMonth(date)+" مقفل، فلا يمكن الاستيراد داخله. افتح قفل الشهر أولا إن كان التصحيح مقصودا");
     if(kind==="closing"){
       const opening=parseAmountAr(get("opening"));
       if(opening==null||isNaN(opening)||opening<0)errors.push("الرصيد الافتتاحي يجب أن يكون رقما غير سالب");
@@ -1541,6 +1825,31 @@ function importPreview(rows){
           const cv=get("check"+(i+1));
           return cv===""?i<done:/^(نعم|yes|true|1)$/i.test(cv);
         })}});
+
+    }else if(kind==="forecast_item"){
+      const dirRaw=normHeader(get("forecast_direction")||get("type"));
+      const direction=/^(in|داخل|مقبوضات|receipts?)$/.test(dirRaw)?"in":/^(out|خارج|مدفوعات|payments?)$/.test(dirRaw)?"out":"";
+      const repRaw=normHeader(get("forecast_repeat"));
+      const repeat=/weekly|اسبوعي/.test(repRaw)?"weekly":/monthly|شهري/.test(repRaw)?"monthly":/once|مره واحده|^$/.test(repRaw)?"once":"";
+      const stRaw=normHeader(get("forecast_status"));
+      const status=/confirmed|موكد/.test(stRaw)?"confirmed":/done|تم فعلا/.test(stRaw)?"done":/cancelled|ملغي/.test(stRaw)?"cancelled":/expected|متوقع|^$/.test(stRaw)?"expected":"";
+      const data={id:uid("FC"),branch,date,direction,category:get("category"),amount:parseAmountAr(get("amount")),
+        confidence:get("forecast_confidence")===""?80:parseAmountAr(get("forecast_confidence")),
+        repeat,repeats:get("forecast_repeats")===""?1:parseAmountAr(get("forecast_repeats")),
+        status,owner:get("forecast_owner")||get("follow_owner"),note:get("note")};
+      const known=state.branches[branch]||newBranches[branch];if(!known)errors.push("الفرع غير معروف");
+      validateForecastData({...data,branch:Object.keys(state.branches)[0]}).forEach(m=>{if(!errors.includes(m))errors.push(m);});
+      if(errors.length){rejected.push({row:rowNo,errors});return;}
+      accepted.push({kind,sourceRow:rowNo,data});
+    }else if(kind==="envelope"){
+      const data={id:uid("ENV"),branch,name:get("envelope_name")||get("category"),
+        target:parseAmountAr(get("envelope_target")||get("amount")),
+        assigned:get("envelope_assigned")===""?0:parseAmountAr(get("envelope_assigned")),
+        dueDate:date||"",priority:get("envelope_priority")||"متوسطة",note:get("note")};
+      const known=state.branches[branch]||newBranches[branch];if(!known)errors.push("الفرع غير معروف");
+      validateEnvelopeData({...data,branch:Object.keys(state.branches)[0]}).forEach(m=>{if(!errors.includes(m))errors.push(m);});
+      if(errors.length){rejected.push({row:rowNo,errors});return;}
+      accepted.push({kind,sourceRow:rowNo,data});
     }else if(kind==="custody_request"){
       const statusRaw=normHeader(get("custody_status"));
       const statusMap={requested:"requested","مطلوب":"requested",approved:"approved","معتمد":"approved",
@@ -1614,7 +1923,7 @@ function showImportPreview(rows,name){
   const r=pendingImport;
   let html=`<h3>مراجعة البيانات قبل إضافتها — ${esc(name)}</h3><p>صفوف صحيحة: <strong>${r.accepted.length}</strong> · أخطاء: <strong>${r.rejected.length}</strong> · فروع جديدة: <strong>${Object.keys(r.newBranches).length}</strong>. لن يضاف شيء قبل أن تؤكد الإضافة.</p>`;
   if(r.accepted.length)html+='<div class="table-scroll"><table style="min-width:640px"><thead><tr><th>صف</th><th>السجل</th><th>التاريخ</th><th>الفرع</th><th>التفاصيل</th></tr></thead><tbody>'
-    +r.accepted.slice(0,30).map(x=>`<tr><td>${x.sourceRow}</td><td>${x.kind==="closing"?"إغلاق يومي":x.kind==="petty_fund"?"عهدة نثرية":x.kind==="petty_voucher"?"سند صرف عهدة":x.kind==="custody_request"?"طلب عهدة":"حركة خزينة"}</td><td>${fmtDate(x.data.date)||"—"}</td><td>${esc(x.kind==="custody_request"?(x.data.department||"—"):(state.branches[x.data.branch]||r.newBranches[x.data.branch]||x.data.branch))}</td><td class="wrap-cell">${esc(x.kind==="closing"?("افتتاحي "+fmt(x.data.opening)):x.kind==="petty_fund"?("عهدة "+x.data.name+" "+fmt(x.data.fundAmount)):x.kind==="petty_voucher"?("سند "+x.data.voucherNo+" "+fmt(x.data.amount)):x.kind==="custody_request"?("طلب عهدة "+x.data.requester+" "+fmt(x.data.amount)):(x.data.type+" "+fmt(x.data.amount)+" "+x.data.ref))}</td></tr>`).join("")
+    +r.accepted.slice(0,30).map(x=>`<tr><td>${x.sourceRow}</td><td>${x.kind==="closing"?"إغلاق يومي":x.kind==="petty_fund"?"عهدة نثرية":x.kind==="petty_voucher"?"سند صرف عهدة":x.kind==="custody_request"?"طلب عهدة":x.kind==="forecast_item"?"بند توقع":x.kind==="envelope"?"هدف توزيع":"حركة خزينة"}</td><td>${fmtDate(x.data.date||x.data.dueDate)||"—"}</td><td>${esc(x.kind==="custody_request"?(x.data.department||"—"):(state.branches[x.data.branch]||r.newBranches[x.data.branch]||x.data.branch))}</td><td class="wrap-cell">${esc(x.kind==="closing"?("افتتاحي "+fmt(x.data.opening)):x.kind==="petty_fund"?("عهدة "+x.data.name+" "+fmt(x.data.fundAmount)):x.kind==="petty_voucher"?("سند "+x.data.voucherNo+" "+fmt(x.data.amount)):x.kind==="custody_request"?("طلب عهدة "+x.data.requester+" "+fmt(x.data.amount)):x.kind==="forecast_item"?("توقع "+(x.data.direction==="in"?"داخل":"خارج")+" "+x.data.category+" "+fmt(x.data.amount)):x.kind==="envelope"?("هدف "+x.data.name+" مستهدف "+fmt(x.data.target)+" مخصص "+fmt(x.data.assigned)):(x.data.type+" "+fmt(x.data.amount)+" "+x.data.ref))}</td></tr>`).join("")
     +"</tbody></table></div>"+(r.accepted.length>30?'<p class="small muted">تعرض أول 30 صف.</p>':"");
   if(r.rejected.length)html+='<p><strong>الأخطاء مرقمة برقم الصف:</strong></p><ul>'+r.rejected.map(x=>`<li>صف ${x.row}: ${esc(x.errors.join("، "))}</li>`).join("")+"</ul>";
   $("importPreview").innerHTML=html;$("importActions").hidden=false;
@@ -1623,16 +1932,18 @@ function showImportPreview(rows,name){
 $("btnApplyImport").addEventListener("click",()=>{
   if(!pendingImport||!pendingImport.accepted.length)return;
   Object.assign(state.branches,pendingImport.newBranches);
-  let nc=0,nt=0,np=0,ncr=0;
+  let nc=0,nt=0,np=0,ncr=0,nfc=0;
   pendingImport.accepted.forEach(x=>{if(x.kind==="closing"){state.closings.push(x.data);nc++;}
     else if(x.kind==="petty_fund"){state.pettyFunds.push(x.data);np++;}
     else if(x.kind==="petty_voucher"){state.pettyVouchers.push(x.data);np++;}
     else if(x.kind==="custody_request"){state.custodyRequests.push(x.data);ncr++;}
+    else if(x.kind==="forecast_item"){state.forecastItems.push(x.data);nfc++;}
+    else if(x.kind==="envelope"){state.envelopes.push(x.data);nfc++;}
     else{state.txns.push(x.data);nt++;}});
   if(state.mode==="empty")state.mode="real";
-  audit("استيراد",pendingImportName+" — إغلاقات "+nc+" وحركات "+nt+" وعهد وسندات "+np+" وطلبات عهدة "+ncr);
+  audit("استيراد",pendingImportName+" — إغلاقات "+nc+" وحركات "+nt+" وعهد وسندات "+np+" وطلبات عهدة "+ncr+" وتوقع واهداف "+nfc);
   pendingImport=null;$("importPreview").innerHTML="";$("importActions").hidden=true;render();
-  toast("تم الاستيراد: "+nc+" إغلاق و"+nt+" حركة و"+np+" عهدة أو سند و"+ncr+" طلب عهدة.");
+  toast("تم الاستيراد: "+nc+" إغلاق و"+nt+" حركة و"+np+" عهدة أو سند و"+ncr+" طلب عهدة و"+nfc+" بند توقع او هدف.");
 });
 $("btnCancelImport").addEventListener("click",()=>{pendingImport=null;$("importPreview").innerHTML="";$("importActions").hidden=true;toast("تم إلغاء الاستيراد ولم يطبق شيء.");});
 function xmlUnescape(s){
@@ -1745,10 +2056,10 @@ function exportSheets(){
   const sum=(a,f)=>a.reduce((s,x,i)=>s+f(x,i),0);
   const calcs=cs.map(closingCalc);
   const modeLabel={sample:"بيانات SAMPLE تجريبية",empty:"فارغ",real:"بيانات فعلية"}[state.mode]||state.mode;
-  const ct=custodyTotals();
+  const ct=custodyTotals();const fc=forecastCalc();const env=envelopeCalc();
   return [
    {name:"بيانات للاستيراد",rows:[IMPORT_HEADERS]
-     .concat(unifiedRows("closing")).concat(unifiedRows("transaction")).concat(unifiedRows("petty")).concat(unifiedRows("custody"))},
+     .concat(unifiedRows("closing")).concat(unifiedRows("transaction")).concat(unifiedRows("petty")).concat(unifiedRows("custody")).concat(unifiedRows("forecast"))},
    {name:"الإغلاقات اليومية",rows:[["التاريخ","الفرع","نوع العد","رقم اخر سند","الرصيد الافتتاحي","المقبوضات","المدفوعات","التحويلات الصادرة","المبلغ المتوقع","مقبوضات غير مرحلة","مدفوعات غير مرحلة","المبلغ المتوقع المعدل","النقدية المعدودة فعليا","الفرق بعد التعديل","شيكات داخل الخزنة منفصلة","عهد خارج الخزنة","اجمالي المساءلة","الحالة","أمين الخزينة","شاهد العد","المفاتيح والاختام","المشرف","المستلم التالي","سبب العجز أو الفائض","ملحوظة التسليم","ملحوظة","بنود قائمة الإغلاق المكتملة"]]
      .concat(cs.map((c,i)=>{const k=calcs[i];return [c.date,branchName(c.branch),COUNT_TYPES[c.countType]||COUNT_TYPES.daily,c.lastVoucherNo,c.opening,k.receipts,k.payments,k.transfers,k.expected,k.unpostedReceipts,k.unpostedPayments,k.adjustedExpected,k.counted,k.diff,k.chequesInSafe,k.custodyOutside,k.accountability,
        k.status==="exact"?"مطابق":k.status==="shortage"?"عجز":"فائض",c.custodian,c.witness,c.keysSeals,c.supervisor,c.receiver,c.varianceNote,c.handoverNote,c.note,k.done];}))},
@@ -1771,6 +2082,13 @@ function exportSheets(){
        return [v.date,f?f.name:"",v.voucherNo,v.payee,v.category,v.amount,v.receipt==="yes"?"نعم":"لا",v.approvedBy,v.status,v.replenishedDate,v.note];}))},
    {name:"طلبات العهدة",rows:[["طالب العهدة","القسم","الغرض","المبلغ","تاريخ الطلب","تاريخ الاحتياج","تاريخ استحقاق التسوية","المعتمد","الحالة","المسوى","المتبقي"]]
      .concat(ct.rows.map(({r,k})=>[r.requester,r.department,r.purpose,k.amount,r.requestDate,r.neededDate,r.dueDate,r.approver,CUSTODY_STATUS[k.derivedStatus]||k.derivedStatus,k.settled,k.remaining]))},
+
+   {name:"بنود توقع النقدية",rows:[["التاريخ المتوقع","الفرع","داخل او خارج","الفئة","المبلغ","نسبة الثقة %","المرجح لكل مرة","التكرار","عدد المرات","الحالة","المسؤول","ملحوظة"]]
+     .concat((state.forecastItems||[]).map(f=>[f.date,branchName(f.branch),f.direction==="in"?"داخل":"خارج",f.category,f.amount,f.confidence,f.amount*f.confidence/100,REPEAT_LABEL[f.repeat]||f.repeat,f.repeats,FORECAST_STATUS[f.status]||f.status,f.owner,f.note]))},
+   {name:"توقع 13 اسبوعا",rows:[["الاسبوع","من","الى","رصيد اول المدة","داخل مرجح","خارج مرجح","صافي","رصيد اخر المدة","تحت حد الامان؟"]]
+     .concat(fc.weeks.map(w=>[w.week,w.from,w.to,w.start,w.inflow,w.outflow,w.net,w.end,w.below?"نعم":"لا"]))},
+   {name:"اهداف توزيع النقدية",rows:[["الهدف","الفرع","المستهدف","المخصص","المتبقي للهدف","نسبة التغطية %","تاريخ الاحتياج","الاولوية","ملحوظة"]]
+     .concat(env.rows.map(e=>[e.name,branchName(e.branch),e.target,e.assigned,e.remaining,Math.round(e.coverage*1000)/10,e.dueDate,e.priority,e.note]))},
    {name:"ملخص",rows:[["المؤشر","القيمة"],["الوضع",modeLabel],["عدد الإغلاقات",cs.length],["عدد الحركات",state.txns.length],
      ["المقبوضات",sum(state.txns,t=>t.type==="مقبوضات"?t.amount:0)],
      ["المدفوعات",sum(state.txns,t=>t.type==="مدفوعات"?t.amount:0)],
@@ -1793,6 +2111,12 @@ function exportSheets(){
      ["طلبات العهدة",ct.count],["مبلغ طلبات العهدة",ct.amount],
      ["المسوى من طلبات العهدة",ct.settled],["المتبقي من طلبات العهدة",ct.remaining],
      ["طلبات عهدة متأخرة",ct.overdue.length],
+     ["بداية توقع 13 اسبوعا",fc.asOf],["رصيد بداية التوقع",fc.opening],
+     ["داخل مرجح 13 اسبوعا",fc.totalIn],["خارج مرجح 13 اسبوعا",fc.totalOut],
+     ["ادنى رصيد متوقع",fc.lowest.end],["اسبوع ادنى رصيد",fc.lowest.week],
+     ["رصيد نهاية الاسبوع 13",fc.ending],["حد امان النقدية",fc.buffer],
+     ["اخر نقدية معدودة مجمعة",env.available],["مخصص لاهداف",env.assigned],
+     ["نقدية غير موزعة على هدف",env.unassigned],
      ["الشهور المقفلة (شهر/سنة)",state.lockedMonths.map(fmtMonth).join("، ")]]},
    {name:"فحوصات الفرق الصفري",rows:[["الفحص","النتيجة (يجب أن تكون صفرا)"]].concat(zeroChecks())}
   ];
@@ -1832,7 +2156,7 @@ $("btnExportExcel").addEventListener("click",()=>{
     "cash-treasury-daily-control-report.xls");
   toast("تم تصدير تقرير Excel منسق من "+exportSheets().length+" أوراق عمل. التواريخ خلايا تاريخ حقيقية بصيغة يوم/شهر/سنة، وورقة «بيانات للاستيراد» تعيد استيراد السجلات كما هي.");
 });
-function makeBackup(){return {app:"cash-treasury-daily-control",version:4,exportedAt:new Date().toISOString(),state};}
+function makeBackup(){return {app:"cash-treasury-daily-control",version:5,exportedAt:new Date().toISOString(),state};}
 function restoreBackup(obj){
   if(!obj||typeof obj!=="object")throw new Error("ملف نسخة غير صالح");
   if(obj.app&&obj.app!=="cash-treasury-daily-control")throw new Error("ملف نسخة من تطبيق آخر");
@@ -1861,6 +2185,15 @@ function restoreBackup(obj){
       const errs=validatePettyVoucherData(v,v.id);if(errs.length)throw new Error("سند غير صالح ("+(v.voucherNo||v.id)+"): "+errs.join("، "));
       if(!["مفتوح","مستعاض"].includes(v.status))throw new Error("حالة سند غير صالحة في النسخة");
     });
+
+    s.forecastItems.forEach(f=>{
+      if(!f.id||ids.has(f.id))throw new Error("معرف بند توقع مكرر أو مفقود");ids.add(f.id);
+      const errs=validateForecastData(f);if(errs.length)throw new Error("بند توقع غير صالح ("+(f.category||f.id)+"): "+errs.join("، "));
+    });
+    s.envelopes.forEach(e=>{
+      if(!e.id||ids.has(e.id))throw new Error("معرف هدف توزيع مكرر أو مفقود");ids.add(e.id);
+      const errs=validateEnvelopeData(e);if(errs.length)throw new Error("هدف توزيع غير صالح ("+(e.name||e.id)+"): "+errs.join("، "));
+    });
     s.custodyRequests.forEach(r=>{
       if(!r.id||ids.has(r.id))throw new Error("معرف طلب عهدة مكرر أو مفقود");ids.add(r.id);
       const errs=validateCustodyRequestData(r);if(errs.length)throw new Error("طلب عهدة غير صالح ("+(r.requester||r.id)+"): "+errs.join("، "));
@@ -1877,7 +2210,7 @@ $("fileRestore").addEventListener("change",ev=>{
   const f=ev.target.files[0];if(!f)return;
   f.text().then(t=>{
     const s=restoreBackup(JSON.parse(t));
-    if((state.closings.length||state.txns.length||state.pettyFunds.length||state.custodyRequests.length)&&state.mode!=="sample"
+    if((state.closings.length||state.txns.length||state.pettyFunds.length||state.custodyRequests.length||(state.forecastItems||[]).length||(state.envelopes||[]).length)&&state.mode!=="sample"
       &&!confirm("الاستعادة ستستبدل بياناتك الحالية. متابعة؟"))return;
     state=s;audit("استعادة نسخة احتياطية JSON",f.name);render();toast("استعيدت النسخة بنجاح.");
   }).catch(err=>toast("تعذرت الاستعادة: "+err.message)).finally(()=>ev.target.value="");

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build cash-treasury-daily-control.xlsx — SafeDay daily treasury control v4 (SAMPLE).
+"""Build cash-treasury-daily-control.xlsx — SafeDay daily treasury control v5 (SAMPLE).
 
 English companion workbook: Home first, detail sheets, Summary after the
 details, Guide last. Navy/teal identity, yellow = input, blue = formula.
@@ -103,6 +103,22 @@ CUSTODY_REQUESTS = [
      date(2026, 12, 23), date(2026, 12, 26), date(2026, 12, 30),
      None, "Requested", 0),
 ]
+FORECAST_ITEMS = [
+    ("FC1", "B1", date(2026, 12, 24), "In", "Sales Collections SAMPLE", 18000, 90, "Weekly", 13, "Expected", "Supervisor — SAMPLE"),
+    ("FC2", "B2", date(2026, 12, 25), "In", "Customer Collections SAMPLE", 9000, 70, "Weekly", 13, "Expected", "Supervisor — SAMPLE"),
+    ("FC3", "B1", date(2026, 12, 28), "Out", "Payroll SAMPLE", 22000, 100, "Monthly", 3, "Confirmed", "Supervisor — SAMPLE"),
+    ("FC4", "B3", date(2027, 1, 1), "Out", "Rent SAMPLE", 12000, 100, "Monthly", 3, "Confirmed", "Supervisor — SAMPLE"),
+    ("FC5", "B3", date(2026, 12, 26), "Out", "Purchases SAMPLE", 7000, 80, "Weekly", 13, "Expected", "Supervisor — SAMPLE"),
+    ("FC6", "B2", date(2027, 1, 5), "Out", "Major Repairs SAMPLE", 15000, 60, "Once", 1, "Expected", "Supervisor — SAMPLE"),
+]
+ENVELOPES = [
+    ("B1", "Upcoming Payroll SAMPLE", 22000, 5000, date(2026, 12, 28), "High"),
+    ("B3", "Upcoming Rent SAMPLE", 12000, 4000, date(2027, 1, 1), "High"),
+    ("B2", "Operating Reserve SAMPLE", 6000, 2500, date(2027, 1, 10), "Medium"),
+]
+FORECAST_FIRST, FORECAST_LAST = 4, 33
+OCC_FIRST, OCC_LAST = 4, 203
+ENV_FIRST, ENV_LAST = 4, 33
 FUND_FIRST, FUND_LAST = 4, 23
 VOUCHER_FIRST, VOUCHER_LAST = 4, 63
 CUSTODY_FIRST, CUSTODY_LAST = 4, 33
@@ -148,7 +164,7 @@ def setup(ws, title, widths, landscape=False):
     ws.page_setup.fitToHeight = 0
     ws.page_margins.left = ws.page_margins.right = 0.4
     ws.page_margins.top = ws.page_margins.bottom = 0.5
-    ws.oddHeader.center.text = "SafeDay — Cash Treasury Daily Control v4 (SAMPLE)"
+    ws.oddHeader.center.text = "SafeDay — Cash Treasury Daily Control v5 (SAMPLE)"
     ws.oddFooter.center.text = "Page &P of &N"
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
@@ -197,7 +213,7 @@ def build():
     # ---------- Home ----------
     home = wb.active
     home.title = "Home"
-    setup(home, "SafeDay — Cash Treasury Daily Control v4 — Home", [38, 78])
+    setup(home, "SafeDay — Cash Treasury Daily Control v5 — Home", [38, 78])
     put(home, 3, 1, "Start here", font=BOLD)
     put(home, 3, 2, "English Excel companion with fictional SAMPLE data. "
                    "Yellow cells are inputs and blue cells are live formulas. "
@@ -214,6 +230,10 @@ def build():
         ("Petty Cash Funds", "Fixed imprest amount, counted cash, open vouchers and replenishment"),
         ("Petty Cash Vouchers", "Payout vouchers with receipt, approver and status"),
         ("Custody Requests", "Request, approval, payment, settlement due date and remaining balance"),
+        ("Cash Forecast Items", "Expected in and out by expected date, confidence and repeat"),
+        ("Forecast Occurrences", "Every repeated occurrence expanded by formula from forecast items"),
+        ("13 Week Forecast", "Weekly opening, weighted in, weighted out, closing and safety buffer"),
+        ("Cash Envelopes", "Counted cash assigned to named goals, unassigned cash shown plainly"),
         ("Summary", "KPI cards in table form, branch summary and zero difference checks"),
         ("Guide", "Daily workflow, formulas and honest scope — last sheet"),
     ]
@@ -261,6 +281,15 @@ def build():
     put(ws, 20, 2, date(2026, 12, 21), YELLOW, "dd/mm/yyyy")
     put(ws, 21, 1, "To", font=BOLD)
     put(ws, 21, 2, date(2026, 12, 23), YELLOW, "dd/mm/yyyy")
+    put(ws, 24, 1, "Forecast Start", font=BOLD)
+    put(ws, 25, 1, date(2026, 12, 24), YELLOW, "dd/mm/yyyy", align=CENTER)
+    put(ws, 25, 2, "First day of the 13 week forecast")
+    put(ws, 24, 3, "Forecast Opening Cash (EGP)", font=BOLD)
+    put(ws, 25, 3, 16900, YELLOW, MONEY, align=CENTER)
+    put(ws, 25, 4, "Latest counted cash for every branch combined in SAMPLE")
+    put(ws, 26, 3, "Safety Buffer (EGP)", font=BOLD)
+    put(ws, 27, 3, 10000, YELLOW, MONEY, align=CENTER)
+    put(ws, 27, 4, "A week closing below this needs action before spending")
 
     # ---------- Daily Closings ----------
     ws = wb.create_sheet("Daily Closings")
@@ -643,6 +672,139 @@ def build():
                    font=Font(color="B42318", bold=True),
                    fill=PatternFill("solid", fgColor="FDECEA")))
 
+
+    # ---------- Cash Forecast Items ----------
+    ws = wb.create_sheet("Cash Forecast Items")
+    setup(ws, "Cash Forecast Items — Expected Date, Confidence and Repeat",
+          [10, 10, 14, 10, 30, 14, 12, 15, 12, 10, 13, 24], landscape=True)
+    put(ws, 2, 1, "Weighted Amount = Amount x Confidence %. Only Expected and "
+                  "Confirmed items enter Forecast Occurrences. Done and "
+                  "Cancelled stay visible and are excluded there.", font=BOLD)
+    header_row(ws, 3, ["Item ID", "Branch", "Expected Date", "In or Out",
+                       "Category", "Amount (EGP)", "Confidence %",
+                       "Weighted Amount", "Repeat", "Occurrences",
+                       "Status", "Owner"])
+    for r in range(FORECAST_FIRST, FORECAST_LAST + 1):
+        idx = r - FORECAST_FIRST
+        seed = FORECAST_ITEMS[idx] if idx < len(FORECAST_ITEMS) else None
+        vals = list(seed) if seed else [None] * 11
+        put(ws, r, 1, vals[0], YELLOW, align=CENTER)
+        put(ws, r, 2, vals[1], YELLOW, align=CENTER)
+        put(ws, r, 3, vals[2], YELLOW, "dd/mm/yyyy", align=CENTER)
+        put(ws, r, 4, vals[3], YELLOW, align=CENTER)
+        put(ws, r, 5, vals[4], YELLOW)
+        put(ws, r, 6, vals[5], YELLOW, MONEY)
+        put(ws, r, 7, vals[6], YELLOW, '#,##0', align=CENTER)
+        put(ws, r, 8, f'=IF($A{r}="","",F{r}*G{r}/100)', BLUE, MONEY, BOLD)
+        put(ws, r, 9, vals[7], YELLOW, align=CENTER)
+        put(ws, r, 10, vals[8], YELLOW, '#,##0', align=CENTER)
+        put(ws, r, 11, vals[9], YELLOW, align=CENTER)
+        put(ws, r, 12, vals[10], YELLOW)
+    add_validation(ws, '"In,Out"', f"D{FORECAST_FIRST}:D{FORECAST_LAST}")
+    add_validation(ws, '"Once,Weekly,Monthly"', f"I{FORECAST_FIRST}:I{FORECAST_LAST}")
+    add_validation(ws, '"Expected,Confirmed,Done,Cancelled"',
+                   f"K{FORECAST_FIRST}:K{FORECAST_LAST}")
+
+    # ---------- Forecast Occurrences ----------
+    ws = wb.create_sheet("Forecast Occurrences")
+    setup(ws, "Forecast Occurrences — Repeated Items Expanded by Formula",
+          [12, 13, 14, 10, 30, 15, 13], landscape=True)
+    put(ws, 2, 1, "One row per occurrence. Item ID and Occurrence No are the "
+                  "only inputs here. Date, direction, category and weighted "
+                  "amount look up Cash Forecast Items, so editing an item "
+                  "updates every occurrence. Weekly adds 7 days and Monthly "
+                  "uses EDATE, which keeps month ends correct.", font=BOLD)
+    header_row(ws, 3, ["Item ID", "Occurrence No", "Date", "In or Out",
+                       "Category", "Weighted Amount", "Status"])
+    occ_rows = []
+    for item in FORECAST_ITEMS:
+        for n in range(1, item[8] + 1):
+            occ_rows.append((item[0], n))
+    FI = "'Cash Forecast Items'!"
+    for r in range(OCC_FIRST, OCC_LAST + 1):
+        idx = r - OCC_FIRST
+        seed = occ_rows[idx] if idx < len(occ_rows) else (None, None)
+        put(ws, r, 1, seed[0], YELLOW, align=CENTER)
+        put(ws, r, 2, seed[1], YELLOW, '#,##0', align=CENTER)
+        m = f"MATCH($A{r},{FI}$A${FORECAST_FIRST}:$A${FORECAST_LAST},0)"
+        put(ws, r, 3,
+            f'=IF($A{r}="","",IF(INDEX({FI}$I${FORECAST_FIRST}:$I${FORECAST_LAST},{m})="Weekly",'
+            f'INDEX({FI}$C${FORECAST_FIRST}:$C${FORECAST_LAST},{m})+7*($B{r}-1),'
+            f'IF(INDEX({FI}$I${FORECAST_FIRST}:$I${FORECAST_LAST},{m})="Monthly",'
+            f'EDATE(INDEX({FI}$C${FORECAST_FIRST}:$C${FORECAST_LAST},{m}),$B{r}-1),'
+            f'INDEX({FI}$C${FORECAST_FIRST}:$C${FORECAST_LAST},{m}))))',
+            BLUE, "dd/mm/yyyy", align=CENTER)
+        put(ws, r, 4, f'=IF($A{r}="","",INDEX({FI}$D${FORECAST_FIRST}:$D${FORECAST_LAST},{m}))',
+            BLUE, align=CENTER)
+        put(ws, r, 5, f'=IF($A{r}="","",INDEX({FI}$E${FORECAST_FIRST}:$E${FORECAST_LAST},{m}))', BLUE)
+        put(ws, r, 6,
+            f'=IF($A{r}="","",IF(OR(INDEX({FI}$K${FORECAST_FIRST}:$K${FORECAST_LAST},{m})="Expected",'
+            f'INDEX({FI}$K${FORECAST_FIRST}:$K${FORECAST_LAST},{m})="Confirmed"),'
+            f'INDEX({FI}$H${FORECAST_FIRST}:$H${FORECAST_LAST},{m}),0))',
+            BLUE, MONEY)
+        put(ws, r, 7, f'=IF($A{r}="","",INDEX({FI}$K${FORECAST_FIRST}:$K${FORECAST_LAST},{m}))',
+            BLUE, align=CENTER)
+
+    # ---------- 13 Week Forecast ----------
+    ws = wb.create_sheet("13 Week Forecast")
+    setup(ws, "13 Week Cash Forecast — Detail Weeks Before Summary",
+          [10, 14, 14, 17, 16, 16, 15, 17, 20], landscape=True)
+    put(ws, 2, 1, "Opening cash and safety buffer come from Settings. "
+                  "Weighted in and out sum Forecast Occurrences inside each "
+                  "week. Scenario work stays in the web app and never "
+                  "changes these base items.", font=BOLD)
+    header_row(ws, 3, ["Week", "From", "To", "Opening Cash", "Weighted In",
+                       "Weighted Out", "Net", "Closing Cash", "Safety Buffer"])
+    OCC = "'Forecast Occurrences'!"
+    for w in range(13):
+        r = 4 + w
+        put(ws, r, 1, w + 1, BLUE, '#,##0', BOLD, CENTER)
+        put(ws, r, 2, f"=Settings!$A$25+{w * 7}", BLUE, "dd/mm/yyyy", align=CENTER)
+        put(ws, r, 3, f"=B{r}+6", BLUE, "dd/mm/yyyy", align=CENTER)
+        put(ws, r, 4, "=Settings!$C$25" if w == 0 else f"=H{r - 1}", BLUE, MONEY)
+        put(ws, r, 5,
+            f'=SUMIFS({OCC}$F${OCC_FIRST}:$F${OCC_LAST},{OCC}$D${OCC_FIRST}:$D${OCC_LAST},"In",'
+            f'{OCC}$C${OCC_FIRST}:$C${OCC_LAST},">="&B{r},{OCC}$C${OCC_FIRST}:$C${OCC_LAST},"<="&C{r})',
+            BLUE, MONEY)
+        put(ws, r, 6,
+            f'=SUMIFS({OCC}$F${OCC_FIRST}:$F${OCC_LAST},{OCC}$D${OCC_FIRST}:$D${OCC_LAST},"Out",'
+            f'{OCC}$C${OCC_FIRST}:$C${OCC_LAST},">="&B{r},{OCC}$C${OCC_FIRST}:$C${OCC_LAST},"<="&C{r})',
+            BLUE, MONEY)
+        put(ws, r, 7, f"=E{r}-F{r}", BLUE, MONEY, BOLD)
+        put(ws, r, 8, f"=D{r}+G{r}", BLUE, MONEY, BOLD)
+        put(ws, r, 9, f'=IF(H{r}<Settings!$C$27,"Below Safety Buffer","Above Safety Buffer")',
+            BLUE, align=CENTER)
+    ws.conditional_formatting.add("I4:I16",
+        CellIsRule(operator="equal", formula=['"Below Safety Buffer"'],
+                   font=Font(color="B42318", bold=True),
+                   fill=PatternFill("solid", fgColor="FDECEA")))
+
+    # ---------- Cash Envelopes ----------
+    ws = wb.create_sheet("Cash Envelopes")
+    setup(ws, "Cash Envelopes — Counted Cash Assigned to Named Goals",
+          [10, 32, 15, 15, 16, 14, 14, 12], landscape=True)
+    put(ws, 2, 1, "Assigning cash to a goal does not move it. Unassigned "
+                  "Cash in Summary = Forecast Opening Cash - Assigned. A "
+                  "negative unassigned amount means more was assigned than "
+                  "the counted cash available.", font=BOLD)
+    header_row(ws, 3, ["Branch", "Goal", "Target (EGP)", "Assigned (EGP)",
+                       "Remaining for Goal", "Coverage %", "Needed Date",
+                       "Priority"])
+    for r in range(ENV_FIRST, ENV_LAST + 1):
+        idx = r - ENV_FIRST
+        seed = ENVELOPES[idx] if idx < len(ENVELOPES) else None
+        vals = list(seed) if seed else [None] * 6
+        put(ws, r, 1, vals[0], YELLOW, align=CENTER)
+        put(ws, r, 2, vals[1], YELLOW)
+        put(ws, r, 3, vals[2], YELLOW, MONEY)
+        put(ws, r, 4, vals[3], YELLOW, MONEY)
+        put(ws, r, 5, f'=IF($B{r}="","",C{r}-D{r})', BLUE, MONEY, BOLD)
+        put(ws, r, 6, f'=IF($B{r}="","",IF(C{r}=0,0,D{r}/C{r}*100))',
+            BLUE, '#,##0.0', align=CENTER)
+        put(ws, r, 7, vals[4], YELLOW, "dd/mm/yyyy", align=CENTER)
+        put(ws, r, 8, vals[5], YELLOW, align=CENTER)
+    add_validation(ws, '"High,Medium,Low"', f"H{ENV_FIRST}:H{ENV_LAST}")
+
     # ---------- Summary (after all detail sheets) ----------
     ws = wb.create_sheet("Summary")
     setup(ws, "Summary — KPI Cards, Branch Totals and Zero Difference Checks (SAMPLE)",
@@ -682,6 +844,15 @@ def build():
         ("Custody Remaining", f"=SUM({CR}K{CUSTODY_FIRST}:K{CUSTODY_LAST})", MONEY),
         ("Overdue Custody Requests",
          f'=COUNTIFS({CR}L{CUSTODY_FIRST}:L{CUSTODY_LAST},"Overdue")', '#,##0'),
+        ("Forecast Weighted In 13 Weeks", "=SUM('13 Week Forecast'!E4:E16)", MONEY),
+        ("Forecast Weighted Out 13 Weeks", "=SUM('13 Week Forecast'!F4:F16)", MONEY),
+        ("Forecast Closing Week 13", "='13 Week Forecast'!H16", MONEY),
+        ("Lowest Forecast Closing Cash", "=MIN('13 Week Forecast'!H4:H16)", MONEY),
+        ("Weeks Below Safety Buffer",
+         '=COUNTIFS(\'13 Week Forecast\'!I4:I16,"Below Safety Buffer")', '#,##0'),
+        ("Cash Assigned to Goals", f"=SUM('Cash Envelopes'!D{ENV_FIRST}:D{ENV_LAST})", MONEY),
+        ("Unassigned Cash",
+         f"=Settings!$C$25-SUM('Cash Envelopes'!D{ENV_FIRST}:D{ENV_LAST})", MONEY),
         ("Checklist Items Complete",
          f'=COUNTIFS(\'Closing Checklist\'!D{CHK_FIRST}:D{CHK_LAST},"Yes")&" / "'
          f'&COUNTA(\'Closing Checklist\'!C{CHK_FIRST}:C{CHK_LAST})', None),
@@ -755,6 +926,13 @@ def build():
          f'+COUNTIFS({C}S{CLOSE_FIRST}:S{CLOSE_LAST},"Surprise")'
          f'+COUNTIFS({C}S{CLOSE_FIRST}:S{CLOSE_LAST},"Handover")'
          f"-COUNTA({C}A{CLOSE_FIRST}:A{CLOSE_LAST})"),
+        ("13 Week Forecast: Closing Week 13 - (Opening + Weighted In - Weighted Out)",
+         "='13 Week Forecast'!H16-(Settings!$C$25+SUM('13 Week Forecast'!E4:E16)"
+         "-SUM('13 Week Forecast'!F4:F16))"),
+        ("Cash Envelopes: Assigned + Remaining for Goals - Target",
+         f"=SUM('Cash Envelopes'!D{ENV_FIRST}:D{ENV_LAST})"
+         f"+SUM('Cash Envelopes'!E{ENV_FIRST}:E{ENV_LAST})"
+         f"-SUM('Cash Envelopes'!C{ENV_FIRST}:C{ENV_LAST})"),
         ("Checklist Complete + Incomplete - All Checklist Items",
          f'=COUNTIFS(\'Closing Checklist\'!D{CHK_FIRST}:D{CHK_LAST},"Yes")'
          f'+COUNTIFS(\'Closing Checklist\'!D{CHK_FIRST}:D{CHK_LAST},"No")'
@@ -771,7 +949,7 @@ def build():
 
     # ---------- Guide (last) ----------
     ws = wb.create_sheet("Guide")
-    setup(ws, "Guide — SafeDay Cash Treasury Daily Control v4", [34, 96])
+    setup(ws, "Guide — SafeDay Cash Treasury Daily Control v5", [34, 96])
     lines = [
         ("Purpose", "Close every branch day in one record: opening, receipts, "
                     "payments, outgoing transfers, denomination count, variance "
@@ -813,6 +991,17 @@ def build():
                              "date. The approver differs from the requester. "
                              "Remaining = Amount - Settled Amount. Paid and "
                              "unsettled after the due date shows Overdue."),
+        ("13 Week Forecast", "Record expected in and out by the date cash is "
+                             "really expected, with an honest confidence %. "
+                             "Weighted Amount = Amount x Confidence %. Review "
+                             "the lowest closing cash and the first week below "
+                             "the safety buffer before approving large spending. "
+                             "This is a manual forecast from your items, not a "
+                             "bank connection or a promise that amounts arrive."),
+        ("Cash Envelopes", "Give counted cash a named job: payroll, rent, "
+                           "reserve or deposit. Unassigned cash is shown "
+                           "plainly. Negative unassigned cash means goals were "
+                           "assigned more than the counted cash available."),
         ("Continuity", "Opening cash for a branch day equals the previous counted "
                        "cash for the same branch. Summary zero checks prove it."),
         ("New Period", "Copy the file, clear yellow input cells only, keep blue "
@@ -841,11 +1030,12 @@ def build():
                           underline="single", size=11)
     wb.active = wb["Home"]
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "SafeDay — Cash Treasury Daily Control v4"
+    wb.properties.title = "SafeDay — Cash Treasury Daily Control v5"
     wb.properties.description = (
         "Daily branch treasury control: cut off last voucher number, unposted "
         "items and adjusted expected cash, denomination counts, cheques and "
-        "custody outside the safe kept separate, daily surprise and handover "
+        "custody outside the safe kept separate, 13 week cash forecast with "
+        "confidence weighting and cash envelopes, daily surprise and handover "
         "counts with witness and keys and seals, custody requests, petty cash "
         "imprest and zero difference checks. Fictional SAMPLE data.")
     wb.save(OUT)
